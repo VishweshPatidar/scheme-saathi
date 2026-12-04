@@ -1,0 +1,95 @@
+package com.schemesaathi.backend.telegram;
+
+import java.util.List;
+import java.util.Map;
+
+import org.springframework.core.ParameterizedTypeReference;
+import org.springframework.http.MediaType;
+import org.springframework.web.client.RestClient;
+import org.springframework.web.client.RestClientException;
+import org.springframework.web.client.RestClientResponseException;
+
+import com.schemesaathi.backend.telegram.dto.TelegramResponse;
+import com.schemesaathi.backend.telegram.dto.Update;
+
+/**
+ * Minimal Telegram Bot API client: the two methods the bot needs.
+ * Every failure becomes a {@link TelegramApiException} that is safe to log.
+ */
+public class TelegramClient {
+
+	private static final ParameterizedTypeReference<TelegramResponse<List<Update>>> UPDATES =
+			new ParameterizedTypeReference<>() {
+			};
+	private static final ParameterizedTypeReference<TelegramResponse<Object>> ANY =
+			new ParameterizedTypeReference<>() {
+			};
+
+	private final RestClient rest;
+	private final String token;
+
+	/** @param rest a RestClient whose base URL is the Bot API root, e.g. https://api.telegram.org */
+	public TelegramClient(RestClient rest, String token) {
+		this.rest = rest;
+		this.token = token;
+	}
+
+	/**
+	 * Long-polls for new messages. Telegram holds the call open for up to {@code timeoutSeconds}
+	 * and returns early as soon as a message arrives.
+	 *
+	 * @param offset id of the first update to return; passing lastId + 1 confirms everything before it
+	 */
+	public List<Update> getUpdates(long offset, int timeoutSeconds) {
+		Map<String, Object> body = Map.of(
+				"offset", offset,
+				"timeout", timeoutSeconds,
+				"allowed_updates", List.of("message"));
+		List<Update> result = call("getUpdates", body, UPDATES).result();
+		return result == null ? List.of() : result;
+	}
+
+	public void sendMessage(long chatId, String text) {
+		call("sendMessage", Map.of("chat_id", chatId, "text", text), ANY);
+	}
+
+	private <T> TelegramResponse<T> call(String method, Object body,
+			ParameterizedTypeReference<TelegramResponse<T>> type) {
+		TelegramResponse<T> response;
+		try {
+			response = rest.post()
+					// Token goes in the literal path, not as a {variable}: variables are strictly
+					// encoded, which would turn the token's ':' into %3A.
+					.uri("/bot" + token + "/{method}", method)
+					.contentType(MediaType.APPLICATION_JSON)
+					.body(body)
+					.retrieve()
+					.body(type);
+		}
+		catch (RestClientResponseException e) {
+			// 4xx/5xx: Telegram usually sends {"ok":false,"description":"..."}; the description is safe to log.
+			throw new TelegramApiException(method, e.getStatusCode().value(), describe(e));
+		}
+		catch (RestClientException e) {
+			// Network error or timeout. Spring's message includes the full URL (with the token),
+			// so log only the exception type.
+			throw new TelegramApiException(method, 0, "network error (" + e.getClass().getSimpleName() + ")");
+		}
+		if (response == null || !response.ok()) {
+			int status = response == null || response.errorCode() == null ? 0 : response.errorCode();
+			throw new TelegramApiException(method, status,
+					response == null ? "empty response" : response.description());
+		}
+		return response;
+	}
+
+	private static String describe(RestClientResponseException e) {
+		try {
+			TelegramResponse<?> error = e.getResponseBodyAs(TelegramResponse.class);
+			return error == null ? null : error.description();
+		}
+		catch (RuntimeException ignored) {
+			return null; // body was not Telegram JSON (e.g. a proxy error page)
+		}
+	}
+}

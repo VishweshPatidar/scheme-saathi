@@ -1,3 +1,16 @@
 spring:
   application:
     name: backend
+
+saathi:
+  telegram:
+    # Secret from BotFather. Leave unset to start the app without polling.
+    bot-token: ${TELEGRAM_BOT_TOKEN:}
+    base-url: https://api.telegram.org
+    poll-timeout: ${TELEGRAM_POLL_TIMEOUT_S:30}s
+
+logging:
+  level:
+    # Keep at INFO or above: Spring's HTTP client logs full request URLs at DEBUG,
+    # and Telegram URLs contain the bot token.
+    org.springframework.web.client: INFO
