@@ -1,0 +1,22 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# IDEs
+.idea/
+.vscode/
+*.iml
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+
+# Eval output (commit dated baselines explicitly with git add -f)
+eval/out/
+
+# OS
+.DS_Store
+Thumbs.db
