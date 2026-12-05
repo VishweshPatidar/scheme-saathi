@@ -1,0 +1,99 @@
+{
+  "id": "pm-kisan",
+  "name": {
+    "en": "Pradhan Mantri Kisan Samman Nidhi (PM-KISAN)",
+    "hi": "प्रधानमंत्री किसान सम्मान निधि (पीएम-किसान)"
+  },
+  "aliases": [
+    "PM-KISAN",
+    "PM Kisan",
+    "PM Kisan Samman Nidhi",
+    "Kisan Samman Nidhi",
+    "Pradhan Mantri Kisan Samman Nidhi",
+    "पीएम किसान",
+    "पीएम-किसान",
+    "प्रधानमंत्री किसान सम्मान निधि",
+    "किसान सम्मान निधि",
+    "किसानों की सम्मान निधि",
+    "PM Kisan Yojana",
+    "Kisan Samman Nidhi Yojana"
+  ],
+  "level": "central",
+  "state_code": null,
+  "ministry": "Department of Agriculture and Farmers Welfare, Ministry of Agriculture and Farmers Welfare, Government of India",
+  "categories": ["agriculture"],
+  "target": {
+    "occupation": ["farmer"],
+    "gender": null,
+    "min_age": null,
+    "max_age": null
+  },
+  "sections": {
+    "overview": "With a view to provide income support to all landholding farmers' families in the country, having cultivable land, the Central Government has implemented a Central Sector Scheme, namely, \"Pradhan Mantri Kisan Samman Nidhi (PM-KISAN)\". PM Kisan is a Central Sector scheme with 100% funding from Government of India. It has become operational from 1.12.2018. The scheme aims to supplement the financial needs of all landholding farmers' families in procuring various inputs to ensure proper crop health and appropriate yields, commensurate with the anticipated farm income as well as for domestic needs.",
+    "eligibility": "A landholder farmer's family is defined as \"a family comprising of husband, wife and minor children who owns cultivable land as per land records of the concerned State/UT\". The existing land-ownership system will be used for identification of beneficiaries for calculation of benefit.\nThe benefit shall be paid to only those farmers' families whose names are entered into the land records. Exception has, however, been made for North-East States and Jharkhand in this regard.\nThe cut-off date for determination of eligibility of beneficiaries under the scheme shall be 01.02.2019 and no changes thereafter shall be considered for eligibility of benefit under the scheme for next 5 years. However, this date is not applicable when transfer of ownership of cultivable land takes place on account of succession due to death.\nIn cases of cultivable land transferred to other persons through Sale Deed, Partition Deed, Gift Deed, etc., the transferee will not be eligible under the Scheme as he / she was not the land owner as on 01.02.2019. However, in such cases even the transferor of the land will become ineligible if the family of the transferor does not have any cultivable land subsequent to such a transfer.\nState Government and UT administration will identify the farmer families which are eligible for support as per scheme guidelines.",
+    "exclusions": "The following categories of beneficiaries of higher economic status shall not be eligible for benefit under the scheme:\n(a) All Institutional Land holders; and\n(b) Farmer families in which one or more of its members belong to following categories:\n  i) Former and present holders of constitutional posts\n  ii) Former and present Ministers / State Ministers and former / present Members of Lok Sabha / Rajya Sabha / State Legislative Assemblies / State Legislative Councils, former and present Mayors of Municipal Corporations, former and present Chairpersons of District Panchayats.\n  iii) All serving or retired officers and employees of Central / State Government Ministries / Offices / Departments and their field units, Central or State PSEs and Attached offices / Autonomous Institutions under Government as well as regular employees of the Local Bodies (Excluding Multi Tasking Staff / Class IV / Group D employees)\n  iv) All superannuated / retired pensioners whose monthly pension is Rs.10,000/- or more (Excluding Multi Tasking Staff / Class IV / Group D employees)\n  v) All Persons who paid Income Tax in last assessment year.\n  vi) Professionals like Doctors, Engineers, Lawyers, Chartered Accountants, and Architects registered with Professional bodies and carrying out profession by undertaking practices.\n(c) In case of new beneficiaries being uploaded on the PM-KISAN Portal, all land holding farmers' families who are Non-resident Indians (NRIs) in terms of the provisions of the Income Tax Act, 1961 shall be excluded from any benefit under the Scheme.\nFor the purpose of exclusion State / UT Governments can certify the eligibility of the beneficiaries based on self declaration by the beneficiaries. In case of incorrect self declaration, beneficiary shall be liable for recovery of transferred financial benefit and other penal actions as per law.",
+    "benefits": "The financial benefit of Rs.6000/- per year is to be released to the eligible farmers in three installments of Rs.2000/- each every 4-month / trimester, i.e. April-July, August-November and December-March.\nThe amount due to the beneficiaries under the scheme is to be paid directly into their bank accounts through the mechanism of Direct Benefit Transfer (DBT). The destination bank can be a Schedule Bank, Post office, Rural Bank, Cooperative Bank or any other Financial Institution.\nBeneficiary would be intimated about credit of amount to his account by Short Messaging Service (SMS).",
+    "documents": "Essential farmer details entered in the PM-Kisan Portal: State, District, Sub-District/Block, Village, Farmer Name, Type of Identity - Aadhaar Number and in case Aadhaar not available, Aadhaar enrollment number with any other ID proof like Voter ID etc, Gender, Category, IFSC Code, Bank Account Number.\nOptional details: Father name, Address, Mobile Number, Date of Birth/Age, Farm-Size in Hectare, Survey Number, Khasra Number.\nFor the purpose of exclusion States have to take a self-declaration from the beneficiaries, including consent for using the Aadhaar number for verification of eligibility.\neKYC is MANDATORY for PMKISAN Registered Farmers.",
+    "how_to_apply": "Responsibility of identifying the land holder farmer family eligible for benefit under the scheme shall be of the State / UT Government. State / UT Governments are to identify the beneficiaries and upload the beneficiary details on the web portal of the scheme.\nThe PM-KISAN website's Farmers Corner has a 'New Farmer Registration' option, and 'Know Your Status' to check status.\neKYC is MANDATORY for PMKISAN Registered Farmers. Biometric-based eKYC option is now available for CSC VLE Logins, PM-KISAN Mobile Application and State Authorized User Logins.\nThe lists of eligible beneficiaries would be published at the village level. Farmers' families who are eligible but have been excluded should be provided an opportunity to represent their case. The States shall also notify State and District Level Grievance Redressal Monitoring Committees for looking into all the grievances related to implementation of the scheme.\nThe eligible farmers may apply with the village Patwaris, revenue officials or other designated officers / agencies and submit their required details to them."
+  },
+  "faq": [
+    {
+      "q": "Whether the benefits of the scheme are admissible to only Small & Marginal Farmers' (SMF) families?",
+      "a": "No. In the beginning when the PM-Kisan Scheme was launched on 24th February, 2019, its benefits were admissible only to Small & Marginal Farmers' (SMF) families, with combined landholding upto 2 hectare. The Scheme was later on revised w.e.f. 1.6.2019 and extended to all farmer families irrespective of the size of their landholdings."
+    },
+    {
+      "q": "Is any person / farmer who is not having land holding in his / her own name, but is cultivating land owned by his / her father / forefathers is eligible to get benefit under the Scheme?",
+      "a": "No. The land must be in his / her own name. If the land ownership has been transferred in his / her name on account of succession then he / she will be eligible."
+    },
+    {
+      "q": "Is any person / farmer who is cultivating a land but is not having the land holding in his / her own name, for example tenant farmers, is eligible to get benefit under the Scheme?",
+      "a": "No. Land holding is the sole criteria to avail the benefit under the Scheme."
+    },
+    {
+      "q": "If there are multiple farmers' families whose names are recorded on a single landholding whether each farmer's family is eligible to get benefit of the scheme?",
+      "a": "Each of such farmer family would be separately eligible for the benefit under the scheme upto the extent of Rs. 6000/- provided they are otherwise eligible as per scheme guidelines."
+    },
+    {
+      "q": "Whether farmers in villages situated in urban areas are eligible for the benefit of the Scheme?",
+      "a": "There is no distinction between urban and rural cultivable land under the scheme. Both are covered under the scheme, provided that land situated in urban areas is under actual cultivation."
+    },
+    {
+      "q": "Whether micro land holdings are admissible for availing the benefit of the Scheme?",
+      "a": "Micro land holdings, which are not cultivable, are excluded from the benefit under the scheme."
+    },
+    {
+      "q": "What is the cut-off date for 'minor' children becoming 'major' under the Scheme?",
+      "a": "The cut-off date for 'minor' children becoming 'major' is 01.02.2019."
+    },
+    {
+      "q": "Whether farmers may avail the benefit of the Scheme against agricultural land being used for non-agricultural purposes?",
+      "a": "No. Agricultural land being used for non-agricultural purposes will not be covered for benefit under the scheme."
+    },
+    {
+      "q": "Whether it is compulsory for beneficiaries to give their bank account details?",
+      "a": "Yes, the beneficiaries are required to provide their bank account details along with their Aadhaar number so as to credit the financial benefit under the scheme directly into their bank accounts. No benefit can be given if bank account details have not been provided."
+    },
+    {
+      "q": "What is the remedy available for eligible beneficiary if his/her name is not included in the list of beneficiaries?",
+      "a": "All such farmer families whose names are not included in the list of beneficiaries can approach the District Level Grievance Redressal Monitoring Committee in their Districts for inclusion of their names in the beneficiary list. Through the New Farmer's Registration link in the Farmers' Corner, the farmers can submit their details online. The online Form has certain mandatory fields as well self-declaration regarding the eligibility. Once the Form is filled in and submitted successfully by the farmer, the same is forwarded by an automated process to the State Nodal Officer (SNO) for verification."
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://pmkisan.gov.in/",
+      "title": "PM-Kisan Samman Nidhi (official home page)",
+      "accessed": "2026-12-05"
+    },
+    {
+      "url": "https://pmkisan.gov.in/Documents/RevisedPM-KISANOperationalGuidelines(English).pdf",
+      "title": "PM-KISAN Scheme Operational Guidelines (Revised as on 29.03.2020)",
+      "accessed": "2026-12-05"
+    },
+    {
+      "url": "https://pmkisan.gov.in/Documents/RevisedFAQ.pdf",
+      "title": "Pradhan Mantri Kisan Samman Nidhi (PM-KISAN) Frequently Asked Questions (Revised FAQ)",
+      "accessed": "2026-12-05"
+    }
+  ],
+  "last_verified": "2026-12-05"
+}
