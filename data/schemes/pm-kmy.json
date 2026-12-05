@@ -1,0 +1,101 @@
+{
+  "id": "pm-kmy",
+"name": {
+  "en": "Pradhan Mantri Kisan Maan-Dhan Yojana (PM-KMY)",
+  "hi": "प्रधानमंत्री किसान मान-धन योजना (पीएम-किसान मानधन योजना)"
+},
+"aliases": [
+  "PM-KMY",
+  "PM KMY",
+  "PM Kisan Maan-Dhan Yojana",
+  "Kisan Maan-Dhan Yojana",
+  "Pradhan Mantri Kisan Maan Dhan Yojana",
+  "PM Kisan Maan Dhan",
+  "प्रधानमंत्री किसान मान-धन योजना",
+  "प्रधानमंत्री किसान मानधन योजना",
+  "पीएम किसान मानधन योजना",
+  "किसान मानधन योजना",
+  "किसान मान-धन योजना",
+  "पीएम किसान मान-धन",
+  "किसान पेंशन योजना",
+  "छोटे और सीमांत किसानों की पेंशन योजना"
+],
+  "level": "central",
+  "state_code": null,
+  "ministry": "Department of Agriculture, Cooperation & Farmers Welfare, Ministry of Agriculture & Farmers' Welfare, Government of India",
+  "categories": ["agriculture", "pension"],
+  "target": {
+    "occupation": ["farmer"],
+    "gender": null,
+    "min_age": 18,
+    "max_age": 40
+  },
+  "sections": {
+    "overview": "The Government of India has introduced an old age pension scheme for all land holding Small and Marginal Farmers (SMFs) in the country, namely, the \"Pradhan Mantri Kisan Maan-Dhan Yojana (PM-KMY)\", as a voluntary and contributory pension scheme for the entry age group of 18 to 40 years. The Scheme is effective from the 9th August, 2019.\nThe PM-KMY is a Central Sector Scheme, administered by the Department of Agriculture, Cooperation & Farmers Welfare, Ministry of Agriculture & Farmers' Welfare, Government of India in partnership with the Life Insurance Corporation of India (LIC). The LIC shall be the Pension Fund Manager and responsible for Pension pay out.",
+    "eligibility": "All Small and Marginal Farmers (SMFs) in all States and Union Territories of the country, who are of the age of 18 years and above and upto the age of 40 years, and who do not fall within the purview of the exclusion criteria as mentioned in the guidelines, are eligible to avail the benefits of this Scheme by joining it.\n\"Small and Marginal Farmer\" or \"SMF\" means a farmer who owns cultivable land upto 2 hectare as per land records of the concerned State/UT.\nAll Small and Marginal Farmers having cultivable landholding upto 2 hectares falling in the age group of 18 to 40 years, whose names appear in the land records of States/UTs as on 01.08.2019 are eligible to get benefit under the Scheme.\nSpouses of the Small and Marginal farmers are also eligible to join the scheme separately and they will also get separate pension of Rs.3000/ when they reach the age of 60 years.",
+    "exclusions": "The following categories of farmers have been brought under the exclusion criteria:\n(i) SMFs covered under any other statuary social security schemes such as National Pension Scheme (NPS), Employees' State Insurance Corporation scheme, Employees' Fund Organization Scheme etc.\n(ii) Farmers who have opted for Pradhan Mantri Shram Yogi Maan Dhan Yojana (PM-SYM) administered by the Ministry of Labour & Employment\n(iii) Farmers who have opted for Pradhan Mantri Laghu Vyapari Maan-dhan Yojana (PM-LVM) administered by the Ministry of Labour & Employment\n(iv) Further, the following categories of beneficiaries of higher economic status shall not be eligible for benefits under the scheme:\n  (a) All Institutional Land holders; and\n  (b) Former and present holders of constitutional posts\n  (c) Former and present Ministers/ State Ministers and former/present Members of Lok Sabha/ Rajya Sabha/ State Legislative Assemblies/ State Legislative Councils, former and present Mayors of Municipal Corporations, former and present Chairpersons of District Panchayats.\n  (d) All serving or retired officers and employees of Central/ State Government Ministries/ Offices/Departments and their field units, Central or State PSEs and Attached offices/ Autonomous Institutions under Government as well as regular employees of the Local Bodies (Excluding Multi Tasking Staff / Class IV/Group D employees)\n  (e) All Persons who paid Income Tax in last assessment year.\n  (f) Professionals like Doctors, Engineers, Lawyers, Chartered Accountants, and Architects registered with Professional bodies and carrying out profession by undertaking practice.\nFor the purpose of exclusion State/UT Government can certify the eligibility of the beneficiary based on self declaration by the beneficiaries. In case of incorrect self declaration, beneficiary shall not be eligible for financial benefit under the Scheme.",
+    "benefits": "The Pradhan Mantri Kisan Maan-Dhan Yojana (PM-KMY) provides for an assured monthly pension of Rs. 3000/- to all land holding Small and Marginal Farmers (SMFs), whether male or female, on their attaining the age of 60 years.\nFarmers will have to contribute an amount between Rs.55 to Rs.200 per month in the Pension Fund till they reach the retirement date i.e. the age of 60 years. The Central Government will also make an equal contribution of the same amount in the pension fund.\nIf the farmer dies after the retirement date, the spouse will receive 50% of the pension i.e. Rs.1500 per month as Family Pension.\nIn case of unfortunate death of the farmer before retirement date, the spouse may continue in the scheme by paying the remaining contributions till the remaining age of the deceased farmer. In case of death of the farmer before retirement date, if the spouse does not wish to continue, the total contribution made by the farmer along with interest will be paid to the spouse. In case of death of the farmer before retirement date, if there is no spouse, then total contribution along with interest will be paid to the nominee.\nThe farmers who have joined the scheme may also leave the scheme later if they do not wish to continue for any reason. Their contributions to the Pension Fund will be returned to them alongwith interest. Co-contributions would not be paid to subscribers in case of pre-mature exits.\nThere is no provision for commutation of pension under any circumstances.",
+    "documents": "The Eligible SMFs desirous of joining the scheme shall visit nearest Common Service Centre (CSC) along with his Aadhaar card and bank passbook or account details.\nThe beneficiary will provide following information at the time of registration: Farmer's / Spouse's name; Farmer's / Spouse's date of birth; Bank account number; IFSC/ MICR Code; Mobile Number; Aadhaar Number; Other customer information as available in the passbook which is required for mandate registration.",
+    "how_to_apply": "The Eligible SMFs desirous of joining the scheme shall visit nearest Common Service Centre (CSC) along with his Aadhaar card and bank passbook or account details.\nThe Village Level Entrepreneur (VLE) present at the CSC shall complete the on-line registration process after taking details of Aadhaar number, name, date of birth, spouse and nominee particulars, mobile number (optional), address and a few other details. The on-line registration process includes capturing of bank account particulars and completion of an auto-debit mandate to the bank account of the subscriber for debiting contribution amount to the subscriber's bank account every month.\nThe system would generate a Pradhan Mantri Kisan Maan-Dhan (PM-KMY) Pension Card with a unique Pension Account Number prominently printed on it.\nThe enrolment at CSC Centres is free of cost and the applicant farmers / their spouse shall not have to pay any charge for the purpose.\nThe eligible beneficiaries may alternatively also enrol themselves by contacting physically the State Nodal Officers (SNOs) (or agencies designated by them) in their respective districts. The eligible beneficiaries may alternatively also enrol themselves online through links provided on the appropriate web-sites.\nThe SMFs shall have the option to allow payment of his/her voluntary contribution to the Scheme from the financial benefits received by them from the PM-KISAN Scheme, directly."
+  },
+  "faq": [
+    {
+      "q": "What is the rate of contribution by Small and Marginal Farmers under the Scheme?",
+      "a": "The rate of contribution for the eligible subscriber varies between Rs. 55/- to Rs. 200/- per month depending upon the age of entry. Monthly member's contribution by entry age (the Government contributes the same amount; superannuation age is 60 for all): age 18: Rs.55; 19: Rs.58; 20: Rs.61; 21: Rs.64; 22: Rs.68; 23: Rs.72; 24: Rs.76; 25: Rs.80; 26: Rs.85; 27: Rs.90; 28: Rs.95; 29: Rs.100; 30: Rs.105; 31: Rs.110; 32: Rs.120; 33: Rs.130; 34: Rs.140; 35: Rs.150; 36: Rs.160; 37: Rs.170; 38: Rs.180; 39: Rs.190; 40: Rs.200."
+    },
+    {
+      "q": "Whether an employee of the Central/State Government/PSU/Autonomous Organization, etc. is eligible to get the benefit under the scheme?",
+      "a": "No. Serving or retired officer and employee of Central/State Government Ministries/Departments/Offices and its field units, Central and State PSEs and Attached Offices/Autonomous Institutions under the Government as well as regular employees of the Local Bodies are not eligible to get the benefit under the scheme. However, serving or retired Multi Tasking Staff/ Class IV/Group D employee is eligible to get the benefit under the scheme, subject to fulfilment of other eligibility criteria."
+    },
+    {
+      "q": "Will any individual farmer owing more than 2 hectare of cultivable land get any benefit under the scheme?",
+      "a": "No. Any individual farmer owning more that 2 hectare of cultivable land will not be eligible to get benefit under the scheme."
+    },
+    {
+      "q": "What will happen if the beneficiary gives incorrect declaration to be an eligible subscriber of the scheme?",
+      "a": "In case of incorrect declaration, the beneficiary shall be liable to get back his contributions without any interest thereon. The Central Government's matching contribution will be stopped."
+    },
+    {
+      "q": "Does any person/farmer who is not having land holding in his name is eligible to get benefit under the scheme?",
+      "a": "No. Land holding is the criteria to be eligible to get the benefit under the scheme."
+    },
+    {
+      "q": "Can contribution to the scheme may be made from the benefits received from PM-KISAN Scheme?",
+      "a": "Yes. The SMFs shall have the option to allow payment of his/her voluntary contribution to the Scheme from the financial benefits received by them from the PM-KISAN Scheme, directly. The eligible SMFs who are desirous of using their PM-Kisan benefit for contributing for PM-KMY, will have to sign and submit an enrolment-cum-auto-debit-mandate form for giving their consent for auto-debiting their bank accounts, in which their PM-Kisan benefits are credited, so that their contributions are automatically paid."
+    },
+    {
+      "q": "What will be the due date for monthly contribution?",
+      "a": "The monthly contributions will fall due on the same day every month as enrolment date. The beneficiaries may also chose an option to pay their contributions on quarterly, 4-monthly or half-yearly basis. Such contributions will fall due on the same day of such period as the date of enrollment."
+    },
+    {
+      "q": "Whether the applicant farmers / their spouse will be charged any fee for enrolment under the Scheme?",
+      "a": "The enrolment at CSC Centres is free of cost and the applicant farmers / their spouse shall not have to pay any charge for the purpose."
+    },
+    {
+      "q": "How the subscriber will change his bank details or any other details which are not correct?",
+      "a": "A Subscriber, who desires to change the bank details or any other details which are incorrect, will approach CSC or the Village Level Entrepreneur (VLE) present at the CSC, along with PM-KMY number and Aadhaar Card. However, the Date of Birth of the Subscriber cannot be changed at any time."
+    },
+    {
+      "q": "What are the provisions relating to default in payment of contributions?",
+      "a": "If contributions remain unpaid for a period of six months, such account status would be changed to 'dormant account' and for dormant accounts demand would not be raised further. He/she will, however, be allowed to regularize his/her contribution by paying the entire outstanding dues, along with interest of the rate as determined by the Government from time to time."
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://pmkisan.gov.in/Documents/PM-KMY%20-%20Operational%20Guidelines.pdf",
+      "title": "Pradhan Mantri Kisan Maan Dhan Yojana (PM-KMY) Operational Guidelines",
+      "accessed": "2026-12-05"
+    },
+    {
+      "url": "https://pmkisan.gov.in/Documents/PM-KMY%20-%20Salient%20Features.pdf",
+      "title": "Pradhan Mantri Kisan Maan-Dhan Yojana (PM-KMY) Salient Features",
+      "accessed": "2026-12-05"
+    },
+    {
+      "url": "https://pmkisan.gov.in/Documents/PM-KMY%20-%20FAQs.pdf",
+      "title": "Pradhan Mantri Kisan Maan-Dhan Yojana (PM-KMY) Frequently Asked Questions",
+      "accessed": "2026-12-05"
+    }
+  ],
+  "last_verified": "2026-12-05"
+}
