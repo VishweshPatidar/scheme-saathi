@@ -11,7 +11,8 @@ Full phased plan (contracts, schema, env vars, slices): `docs/PLAN.md`. Summary 
 - Postgres 16 + pgvector via `docker-compose.yml`.
 
 ## Hard rules
-- **Never invent scheme data.** Eligibility rules, amounts, dates and URLs come only from `data/schemes/*.json`, which the owner writes and verifies from official sources. Code and prompts must not generate, fill in or "improve" them.
+- **Never invent scheme data.** Eligibility rules, amounts, dates and URLs come only from `data/schemes/*.json`, which the owner verifies from official sources. Code and prompts must not generate, fill in or "improve" them.
+- **Drafts:** Claude may draft `data/schemes/_draft-<id>.json` files, but only from official pages the owner names and Claude actually read, never from memory. Fields a page does not state are left out, not guessed. Claude reports which page and sentence each field came from, and leaves `last_verified` empty. The owner checks every field, sets `last_verified` and renames the file to `<id>.json`. Only then does it count as verified data.
 - Answers cite sources from the data (the model never writes URLs) and always end with a "please verify on the official site" line added by the backend.
 - Hosted APIs only (no local ML models). Provider, base URL and model are env-configurable. Free tiers only: enforce `GLOBAL_DAILY_LIMIT`.
 - Minimum data: Telegram user id, language, consent time, optional coarse profile bands. Logs use HMAC `user_ref`, never raw ids. `/delete` removes everything for a user.
