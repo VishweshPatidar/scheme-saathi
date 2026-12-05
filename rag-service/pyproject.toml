@@ -1,0 +1,4 @@
+# Only test-runner settings for now. Dependencies live in requirements*.txt.
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
