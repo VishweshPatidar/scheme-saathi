@@ -12,6 +12,12 @@ One file per scheme: `data/schemes/<id>.json`. The bot answers **only** from the
    ```
    Expected: `OK 1 scheme(s)`. Any `ERROR` line names the file and the field to fix.
 
+## Drafts from Claude
+Claude can draft a file from official pages you name. The draft is saved as `_draft-<id>.json`, so the validator skips it and it can never reach the bot.
+1. Check every field against the page Claude cites for it. Fix or delete anything you can't confirm.
+2. Set `last_verified` to today's date (Claude leaves it empty).
+3. Rename the file to `<id>.json` and run the validator.
+
 ## Fields
 | Field | Required | Rule |
 |---|---|---|
