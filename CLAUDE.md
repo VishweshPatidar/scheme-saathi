@@ -48,3 +48,5 @@ Later / out of scope: deployment and hosting, CI, WhatsApp, frontend, Kafka, scr
 
 ## Commands (PowerShell)
 - Backend build + tests: `cd backend; .\mvnw.cmd verify`
+- Python tests: `cd rag-service; .\.venv\Scripts\python -m pytest`
+- Validate scheme data: `cd rag-service; .\.venv\Scripts\python -m ingest.validate ..\data\schemes`

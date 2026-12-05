@@ -1,0 +1,37 @@
+{
+  "id": "scheme-id-in-lowercase",
+  "name": {
+    "en": "Official English name",
+    "hi": "आधिकारिक हिंदी नाम"
+  },
+  "aliases": ["short name", "common spelling", "हिंदी नाम"],
+  "level": "central",
+  "state_code": null,
+  "ministry": "Ministry name from the official site",
+  "categories": ["agriculture"],
+  "target": {
+    "occupation": [],
+    "gender": null,
+    "min_age": null,
+    "max_age": null
+  },
+  "sections": {
+    "overview": "What the scheme is, in 2-3 sentences, from the official source.",
+    "eligibility": "Who can apply, copied or closely paraphrased from the official source.",
+    "exclusions": "Who cannot apply, if the source lists exclusions. Otherwise delete this line.",
+    "benefits": "What the beneficiary gets, with amounts exactly as the source states them.",
+    "documents": "Documents needed, if the source lists them. Otherwise delete this line.",
+    "how_to_apply": "Steps to apply, from the official source."
+  },
+  "faq": [
+    { "q": "A question answered on the official FAQ page", "a": "The official answer" }
+  ],
+  "sources": [
+    {
+      "url": "https://official-site.gov.in/page-you-used",
+      "title": "Title of that page",
+      "accessed": "2026-12-04"
+    }
+  ],
+  "last_verified": "2026-12-04"
+}

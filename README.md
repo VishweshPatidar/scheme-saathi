@@ -2,7 +2,7 @@
 
 Telegram bot that answers questions about Indian government schemes in Hindi and English, using only verified scheme data and citing official sources.
 
-Current state: the backend runs a Telegram **echo bot** (S1.2). Questions are not answered yet.
+Current state: the backend runs a Telegram **echo bot** (S1.2), and a validator checks scheme data files (S2.1). Questions are not answered yet.
 
 ## Requirements
 - Java 21
@@ -30,5 +30,29 @@ Run only **one** instance per token. A second one makes Telegram return HTTP 409
 |---|---|---|
 | `TELEGRAM_BOT_TOKEN` | *(unset)* | Bot token. Unset means the app starts without polling. |
 | `TELEGRAM_POLL_TIMEOUT_S` | `30` | Long-poll window in seconds. |
+
+## Scheme data and validator
+Scheme files live in `data/schemes/`, one `<id>.json` per scheme. The authoring guide is [data/schemes/README.md](data/schemes/README.md).
+
+One-time setup (creates a private Python environment in `rag-service\.venv`):
+```powershell
+cd rag-service
+python -m venv .venv
+.\.venv\Scripts\python -m pip install -r requirements-dev.txt
+```
+
+Validate the scheme files:
+```powershell
+cd rag-service
+.\.venv\Scripts\python -m ingest.validate ..\data\schemes
+```
+Expected: `OK N scheme(s)`, or `ERROR <file>: <field>: <problem>` lines and exit code 1.
+
+Run the Python tests:
+```powershell
+cd rag-service
+.\.venv\Scripts\python -m pytest
+```
+Expected: `20 passed`.
 
 See `CLAUDE.md` for architecture, rules and roadmap, and `docs/PLAN.md` for the full plan.

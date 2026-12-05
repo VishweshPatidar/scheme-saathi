@@ -1,0 +1,2 @@
+# Runtime dependencies. Pin exact versions so every machine gets the same behaviour.
+pydantic==2.14.4
