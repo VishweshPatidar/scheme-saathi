@@ -78,6 +78,16 @@
     }
   ],
   "sources": [
+    { 
+      "url": "https://jansuraksha.gov.in/Files/PMSBY/ENGLISH/Rules.pdf", 
+      "title": "Rules for the Pradhan Mantri Suraksha Bima Yojana (with effect from 1.6.2022)", 
+      "accessed": "2026-12-06" 
+    },
+    { 
+      "url": "https://jansuraksha.gov.in/Files/PMSBY/ENGLISH/FAQ.pdf", 
+      "title": "FAQs on Pradhan Mantri Suraksha Bima Yojana (PMSBY)", 
+      "accessed": "2026-12-06" 
+    },
     {
       "url": "https://www.jansuraksha.in/pmsbyScheme",
       "title": "Pradhan Mantri Suraksha Bima Yojana (PMSBY) - JanSuraksha portal",
@@ -91,5 +101,5 @@
       "allow_non_gov": true
     }
   ],
-  "last_verified": "2024-12-06"
+  "last_verified": "2026-12-06"
 }
