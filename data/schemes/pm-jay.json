@@ -1,0 +1,129 @@
+{
+  "id": "pm-jay",
+  "name": {
+  "en": "Ayushman Bharat Pradhan Mantri Jan Arogya Yojana (AB PM-JAY)",
+  "hi": "आयुष्मान भारत प्रधानमंत्री जन आरोग्य योजना (आयुष्मान भारत पीएम-जय)"
+},
+"aliases": [
+  "PM-JAY",
+  "PMJAY",
+  "AB PM-JAY",
+  "Ayushman Bharat",
+  "Ayushman Card",
+  "Pradhan Mantri Jan Arogya Yojana",
+  "National Health Protection Scheme",
+  "NHPS",
+  "आयुष्मान भारत",
+  "आयुष्मान भारत योजना",
+  "प्रधानमंत्री जन आरोग्य योजना",
+  "प्रधानमंत्री जन आरोग्य",
+  "आयुष्मान कार्ड",
+  "पीएम जन आरोग्य योजना",
+  "आयुष्मान भारत पीएम जय",
+  "बुजुर्गों के लिए आयुष्मान योजना",
+  "स्वास्थ्य बीमा योजना",
+  "Ayushman Yojana",
+  "Ayushman Bharat Yojana"
+],
+  "level": "central",
+  "state_code": null,
+  "ministry": "National Health Authority (NHA), Ministry of Health and Family Welfare, Government of India",
+  "categories": ["health", "insurance"],
+  "target": {
+    "occupation": [],
+    "gender": null,
+    "min_age": null,
+    "max_age": null
+  },
+  "sections": {
+    "overview": "The second component under Ayushman Bharat is the Pradhan Mantri Jan Arogya Yojana, or PM-JAY as it is popularly known. This scheme was launched on 23rd September 2018 in Ranchi, Jharkhand by the Hon'ble Prime Minister of India, Shri Narendra Modi. Ayushman Bharat PM-JAY is the largest health assurance scheme in the world, aiming to provide a health cover of Rs. 5 lakh per family per year for secondary and tertiary care hospitalization to over 12 crore poor and vulnerable families (approximately 55 crore beneficiaries) that form the bottom 40% of the Indian population. The households included are based on the deprivation and occupational criteria of the Socio-Economic Caste Census 2011 (SECC 2011) for rural and urban areas respectively. PM-JAY was earlier known as the National Health Protection Scheme (NHPS) before being renamed. It subsumed the then existing Rashtriya Swasthya Bima Yojana (RSBY), which had been launched in 2008. The coverage under PM-JAY also includes families that were covered under RSBY but are not present in the SECC 2011 database. PM-JAY is fully funded by the Government, and the cost of implementation is shared between the Central and State Governments.",
+    "eligibility": "PM-JAY has been rolled out for the bottom 40 per cent of poor and vulnerable population. In absolute numbers, this is close to 12 crore households. The inclusion of households is based on the deprivation and occupational criteria of the Socio-Economic Caste Census 2011 (SECC 2011) for rural and urban areas, respectively. This number also includes families that were covered in the RSBY but were not present in the SECC 2011 database.\nRural Beneficiaries:\nD1- Only one room with kucha walls and kucha roof\nD2- No adult member between ages 16 to 59\nD3- Households with no adult male member between ages 16 to 59\nD4- Disabled member and no able-bodied adult member\nD5- SC/ST households\nD7- Landless households deriving a major part of their income from manual casual labour\nUrban Beneficiaries: For urban areas, the following 11 occupational categories of workers are eligible for the scheme: Ragpicker; Beggar; Domestic worker; Street vendor/ Cobbler/hawker / other service provider working on streets; Construction worker/ Plumber/ Mason/ Labour/ Painter/ Welder/ Security guard/ Coolie and other head-load worker; Sweeper/ Sanitation worker/ Mali; Home-based worker/ Artisan/ Handicrafts worker/ Tailor; Transport worker/ Driver/ Conductor/ Helper to drivers and conductors/ Cart puller/ Rickshaw puller; Shop worker/ Assistant/ Peon in small establishment/ Helper/Delivery assistant / Attendant/ Waiter; Electrician/ Mechanic/ Assembler/ Repair worker; Washer-man/ Chowkidar.\nEven though PM-JAY uses the SECC as the basis of eligibility of households, many States are already implementing their own health insurance schemes with a set of beneficiaries already identified. Thus, States have been provided the flexibility to use their own database for PM-JAY. However, they will need to ensure that all the families eligible based on the SECC database are also covered.\nOnly families whose name is on the list are entitled for the benefits of PM-JAY. Additionally, any family that has an active RSBY card as of 28 February 2018 is covered. There is no capping on family size and age of members.\nSenior citizens: All senior citizens aged 70 or above, regardless of economic status, are eligible for free medical treatment up to ₹5 lakh under this scheme. The only eligibility criterion is that the individual must be aged 70 years or above, as determined by the age recorded in their Aadhaar card, regardless of economic status. If only the birth year is recorded in Aadhaar, January 1st of the year following the recorded birth year will be considered as the date of birth.",
+    "exclusions": "As per government rules, citizens who benefit from any other government health scheme must choose either their existing scheme benefits or those under AB PM-JAY. This means if you have CGHS, you must choose between CGHS and Ayushman Bharat PM-JAY, as benefits from both schemes cannot be availed simultaneously.\nOnce your parents choose the AB PM-JAY scheme and surrender their existing government health insurance, they cannot switch back. This is a one-time option and cannot be reversed.",
+    "benefits": "It provides a cover of Rs. 5 lakh per family per year for secondary and tertiary care hospitalization across public and private empanelled hospitals in India.\nPM-JAY provides cashless access to healthcare services for the beneficiary at the point of service — the hospital.\nIt covers up to 3 days of pre-hospitalization and 15 days of post-hospitalization expenses such as diagnostics and medicines.\nThere is no restriction on family size, age, or gender.\nAll pre-existing conditions are covered from day one.\nBenefits of the scheme are portable across the country, i.e., a beneficiary can visit any empanelled public or private hospital in India to avail cashless treatment.\nThe cover under the scheme includes all expenses incurred on the following components of treatment: Medical examination, treatment, and consultation; Pre-hospitalization; Medicine and medical consumables; Non-intensive and intensive care services; Diagnostic and laboratory investigations; Medical implantation services (where necessary); Accommodation benefits; Food services; Complications arising during treatment; Follow-up care for up to 15 days after hospitalization.\nThe benefits of INR 5,00,000 are on a family floater basis, which means that it can be used by one or all members of the family.\nSenior citizens aged 70 or above: the additional ₹5 lakh coverage is only for family members aged 70 or above. The rest of the family will continue to receive their existing ₹5 lakh coverage. The ₹5 lakh coverage is provided on a family basis. There is no waiting period for any disease or treatment, so coverage starts immediately.",
+    "documents": "At the time of admission to the hospital, beneficiaries should carry ration card or any other government recognized photo identity document like Aadhaar etc.\nSenior citizens (70 or above): Aadhaar is the only document needed for enrolment in the AB PMJAY Senior Citizen Scheme. Aadhaar-based e-KYC is mandatory for the enrolment and issuance of Ayushman cards for eligible senior citizens.",
+    "how_to_apply": "PM-JAY is an entitlement-based mission. There is no enrolment process. Families who are identified by the government on the basis of deprivation and occupational criteria using the SECC database both in rural and urban areas are entitled for PM-JAY.\nTo checkout if you are a beneficiary, you can login here using your mobile number. If you are already a beneficiary, please login using member id to get self service portal. (Beneficiary portal: beneficiary.nha.gov.in)\nA dedicated PM-JAY family identification number will be allotted to eligible families. Additionally, an e-card will also be given to beneficiary at the time of hospitalization.\nServices under the scheme can be availed at all public hospitals and empaneled private health care facilities. Beneficiaries can also call the helpline number at 14555.\nSenior citizens (70 or above): the beneficiary can apply for the Ayushman Bharat Senior Citizen Scheme through our website portal - www.beneficiary.nha.gov.in and the Ayushman App (available for Android on the Google Play Store). After enrolling the first family member aged 70 or above, you can add other family members aged 70 or above under the scheme using the \"Add Member\" feature on our enrolment portal.\nGrievances: The aggrieved parties can submit grievances through offline (letter) or through an online portal (https://cgrms.pmjay.gov.in) developed by NHA. Other communication channels like telephone call, fax, e-mails, and SMS are also accepted for registering a grievance. The National Call Centre (14555 / 1800 111 565) is also integrated to the Grievance Portal. At any level, the grievance should be addressed within 30 days of receipt."
+  },
+  "faq": [
+    {
+      "q": "Will beneficiaries have to pay anything to get covered under this scheme?",
+      "a": "No. All eligible beneficiaries can avail free services for secondary and tertiary hospital care for identified packages under PM-JAY at public hospitals and empaneled private hospitals. Beneficiaries will have cashless and paperless access to health services under PM-JAY."
+    },
+    {
+      "q": "Can those families whose names are not on the list avail the benefits under PM-JAY?",
+      "a": "In this phase, no additional new families can be added under PM-JAY. However, names of additional family members can be added for those families whose names are already on the SECC list."
+    },
+    {
+      "q": "What happens if I fall ill during my travel or when I am out of my district or state?",
+      "a": "The scheme will have portability of benefits across the country. Beneficiary can avail services all across the implementing States/UTs. You can call helpline number 14555 for details."
+    },
+    {
+      "q": "Both my parents are over 70 years old. Do I need to enrol each of them separately in the AB PMJAY Senior Citizen Scheme?",
+      "a": "No, separate enrolments aren't needed. After enrolling the first family member aged 70 or above, you can add other family members aged 70 or above under the scheme using the \"Add Member\" feature on our enrolment portal."
+    },
+    {
+      "q": "Will senior citizens receive a separate Ayushman card?",
+      "a": "Yes, a distinct Ayushman card will be issued to all eligible senior citizens aged 70 years and above."
+    },
+    {
+      "q": "My father is over 70 years old and earns more than ₹50,000 per month from his business. Is he eligible for this scheme?",
+      "a": "Yes, there is no income limit set by the government for eligibility under this scheme. Any Indian citizen aged 70 or above is eligible, irrespective of income."
+    },
+    {
+      "q": "Both my paternal and maternal grandparents are over 70 years old. Will they each receive ₹5 lakh coverage under PM-JAY?",
+      "a": "No, the ₹5 lakh coverage is provided on a family basis. Both your grandparents will be covered, but the ₹5 lakh annual limit is shared between them as part of the same family."
+    },
+    {
+      "q": "My family is already a beneficiary of Ayushman Bharat. Will my father, who is over 70 years old, receive the additional top-up benefit?",
+      "a": "Yes, your father is eligible for the additional top-up benefit. However, he will need to redo his Aadhaar eKYC."
+    },
+    {
+      "q": "My family is an Ayushman Bharat beneficiary. Will we all now get a cover of ₹10 lakh under this scheme?",
+      "a": "No, the additional ₹5 lakh coverage is only for family members aged 70 or above. The rest of the family will continue to receive their existing ₹5 lakh coverage."
+    },
+    {
+      "q": "My father is over 70 years of age, and I have health insurance for him through a private company. Will my father still be a beneficiary under PM-JAY?",
+      "a": "Yes, your father is eligible for PM-JAY coverage even if he has private health insurance."
+    },
+    {
+      "q": "My parents are over 70 years of age and covered under ESIC. Will they still be beneficiaries under PM-JAY?",
+      "a": "Yes, your parents are eligible for PM-JAY coverage even if they are covered under ESIC."
+    },
+    {
+      "q": "I am a retired government employee above 70 years old and have a CGHS card. Can I also enrol myself in this scheme?",
+      "a": "Yes, you are eligible. However, as per government rules, citizens who benefit from any other government health scheme must choose either their existing scheme benefits or those under AB PM-JAY. This means if you have CGHS, you must choose between CGHS and Ayushman Bharat PM-JAY, as benefits from both schemes cannot be availed simultaneously."
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://pmjay.nha.gov.in/about-ayushman-bharat",
+      "title": "About Ayushman Bharat - AB PM-JAY, National Health Authority",
+      "accessed": "2026-12-06"
+    },
+    {
+      "url": "https://pmjay.nha.gov.in/criteria-coverage",
+      "title": "Criteria/Coverage - AB PM-JAY, National Health Authority",
+      "accessed": "2026-12-06"
+    },
+    {
+      "url": "https://pmjay.nha.gov.in/SupportSystem",
+      "title": "Support Systems (Grievance Redressal, Call Centre) - AB PM-JAY, National Health Authority",
+      "accessed": "2026-12-06"
+    },
+    {
+      "url": "https://pmjay.nha.gov.in/strapi/uploads/AB_PMJAY_FA_Qs_ed45d95556.pdf",
+      "title": "AB PM-JAY: FAQs",
+      "accessed": "2026-12-06"
+    },
+    {
+      "url": "https://pmjay.nha.gov.in/strapi/uploads/English_FA_Qs_related_to_the_benefits_for_senior_citizens_7596c43be0.pdf",
+      "title": "FAQs related to the benefits for senior citizens under the AB-PMJAY scheme",
+      "accessed": "2026-12-06"
+    },
+    {
+      "url": "https://beneficiary.nha.gov.in/",
+      "title": "PMJAY - Beneficiary Portal",
+      "accessed": "2026-12-06"
+    }
+  ],
+  "last_verified": "2026-06-12"
+}
