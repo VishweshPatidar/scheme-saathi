@@ -1,0 +1,82 @@
+{
+  "id": "pmjjby",
+  "name": {
+  "en": "Pradhan Mantri Jeevan Jyoti Bima Yojana (PMJJBY)",
+  "hi": "प्रधानमंत्री जीवन ज्योति बीमा योजना (पीएमजेजेबीवाई)"
+},
+"aliases": [
+  "PMJJBY",
+  "PM Jeevan Jyoti Bima Yojana",
+  "Jeevan Jyoti Bima Yojana",
+  "Pradhan Mantri Jeevan Jyoti Bima Yojana",
+  "PM Life Insurance Scheme",
+  "Jeevan Jyoti Bima",
+  "प्रधानमंत्री जीवन ज्योति बीमा योजना",
+  "प्रधानमंत्री जीवन ज्योति बीमा",
+  "पीएम जीवन ज्योति बीमा योजना",
+  "जीवन ज्योति बीमा योजना",
+  "जीवन ज्योति योजना",
+  "जीवन बीमा योजना",
+  "दो लाख रुपये जीवन बीमा",
+  "PM Jeevan Jyoti Yojana",
+  "Jeevan Jyoti Insurance Scheme"
+],
+  "level": "central",
+  "state_code": null,
+  "categories": ["insurance"],
+  "target": {
+    "occupation": [],
+    "gender": null,
+    "min_age": 18,
+    "max_age": 50
+  },
+  "sections": {
+    "overview": "PMJJBY is an insurance scheme offering life insurance cover for death due to any reason.\nIt is a one-year cover, renewable from year to year.\nThe scheme is offered / administered through LIC and other Life insurance companies willing to offer the product on similar terms with necessary approvals and tie ups with Banks / Post office for this purpose.\nParticipating banks/ Post office are free to engage any such life insurance company for implementing the scheme for their subscribers.",
+    "eligibility": "Individual bank/ Post office account holders of the participating banks/ Post office aged between 18 years (completed) and 50 years (age nearer birthday) who give their consent to join / enable auto-debit, as per the above modality, will be enrolled into the scheme.\nAll individual (single or joint) account holders of participating banks / Post office, in the age group of 18 to 50 years are entitled to join. In case of multiple accounts held by an individual in one or different banks / Post offices, the person is eligible to join the scheme through one bank / Post office account only.\nAll bank account holders other than institutional account holders are eligible for subscribing to PMJJBY scheme.\nAny NRI having an eligible bank account with a bank branch located in India is eligible for purchase of PMJJBY cover subject to fulfilment of the terms and conditions relating to the scheme. However, in case a claim arises, the claim benefit will be paid to the beneficiary/ nominee only in Indian currency.",
+    "exclusions": "For subscribers, insurance cover shall not be available for death (other than due to accident) occurring during the first 30 days from the date of enrolment into the scheme (lien period) and in case of death (other than due to accident) during lien period, no claim would be admissible.\nThe assurance on the life of the member shall terminate / be restricted accordingly on any of the following events:\nOn attaining age 55 years (age near birth day), subject to annual renewal up to that date (entry, however, will not be possible beyond the age of 50 years).\nClosure of account with the Bank or insufficiency of balance to keep the insurance in force.\nIn case a member is covered through more than one account and premium is received by insurance company inadvertently, insurance cover will be restricted to Rs. 2 Lakh and the premium paid for duplicate insurance(s) shall be liable to be forfeited.",
+    "benefits": "Rs.2 lakh is payable on a subscriber's death due to any cause.\nThe premium payable is Rs.436/- per annum per subscriber.\nFor those getting enrolled under PMJJBY for the first time during the middle of the policy period, payment of pro-rata premium is allowed as under;\nFor enrolment in June, July and August – Full annual premium of Rs.436/- is payable.\nFor enrolment in September, October, and November – pro rata premium of Rs. 342/- is payable.\nFor enrolment in December, January and February – pro rata premium of Rs. 228/- is payable.\nFor enrolment in March, April and May – pro rata premium of Rs. 114/- is payable.\nHowever, full year's premium @ Rs 436/- is payable at the time of renewal under the scheme.\nThe premium may be revised based on annual claims experience.\nThe cover shall be for one-year period stretching from 1st June to 31st May of every year.",
+    "documents": "There is a enrollment form and some proof that are required. The details of the same can be found on the link PMJJBY Application Form.\nThe schemes are linked closely to KYC verified bank accounts.",
+    "how_to_apply": "The schemes are linked closely to KYC verified bank accounts. There are two methods of enrollment into the schemes.\nFor a customer direct journey, Once an individual inputs the basic details of the bank account, the requisite data is automatically fetched from the Banks through secure integration. All basic documentation needs to be updated at the bank.\nIn case of a bank assisted journey, the customer has to submit a duly filled in consent -cum-declaration form for enrollments to his bank/post office branch alongwith the required documents.\nThe premium will be deducted from the account holder's bank / Post office account through 'auto debit' facility in one instalment, as per the consent given by the subscriber at the time of enrolment.\nIn case of a claim, the claimant has to submit the duly filled in and signed claim form along with relevant documents to the bank /post office branch in which the subscriber was enrolled and the premium was debited.\nClaims will be settled by the Insurer linked/tied up with the partner Bank."
+  },
+  "faq": [
+    {
+      "q": "Can individuals who leave the scheme re-join?",
+      "a": "Individuals who exit the scheme at any point may re-join the scheme in future years by paying the appropriate premium. However, for such subscribers, insurance benefit shall not be available for death (due to any cause other than accident) occurring during the first 30 days from the date of enrolment into the scheme"
+    },
+    {
+      "q": "Will this cover be in addition to cover under any other insurance scheme the subscriber may be covered under?",
+      "a": "Yes."
+    },
+    {
+      "q": "Can all holders of a joint bank account join the scheme through the said account?",
+      "a": "In case of a joint account, all holders of the said account can join the scheme provided they satisfy its eligibility criteria and pay the appropriate premium."
+    },
+    {
+      "q": "Does the PMJJBY cover death resulting from natural calamities such as earthquake, flood and other convulsions of nature? What about coverage from suicide / murder?",
+      "a": "All these events are covered as PMJJBY covers death due to any reason."
+    },
+    {
+      "q": "Why is there no maturity benefit or surrender value, which is available in normal life insurance policies?",
+      "a": "The cover under PMJJBY is for death only and hence benefit will accrue only to nominee. PMJJBY is a pure term insurance policy, which covers only mortality with no investment component. The pricing is also accordingly low when compared to other life insurance policies where maturity benefits, surrender value etc. are available."
+    },
+    {
+      "q": "Who would be the Master policy holder for the scheme?",
+      "a": "Participating Banks/ Post office are the Master policy holders for the scheme."
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.jansuraksha.in/pmjjbyScheme",
+      "title": "Pradhan Mantri Jeevan Jyoti Bima Yojana (PMJJBY) - JanSuraksha portal",
+      "accessed": "2026-12-06",
+      "allow_non_gov": true
+    },
+    {
+      "url": "https://www.jansuraksha.in/FAQs",
+      "title": "Frequently Asked Questions - JanSuraksha portal",
+      "accessed": "2026-12-06",
+      "allow_non_gov": true
+    }
+  ],
+  "last_verified": "2024-12-06"
+}

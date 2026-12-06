@@ -1,0 +1,95 @@
+{
+  "id": "pmsby",
+  "name": {
+  "en": "Pradhan Mantri Suraksha Bima Yojana (PMSBY)",
+  "hi": "प्रधानमंत्री सुरक्षा बीमा योजना (पीएमएसबीवाई)"
+},
+"aliases": [
+  "PMSBY",
+  "PM Suraksha Bima Yojana",
+  "Suraksha Bima Yojana",
+  "Pradhan Mantri Suraksha Bima Yojana",
+  "PM Accident Insurance Scheme",
+  "प्रधानमंत्री सुरक्षा बीमा योजना",
+  "पीएम सुरक्षा बीमा योजना",
+  "सुरक्षा बीमा योजना",
+  "प्रधानमंत्री दुर्घटना बीमा योजना",
+  "दुर्घटना बीमा योजना",
+  "दुर्घटना बीमा",
+  "दो लाख रुपये दुर्घटना बीमा",
+  "एक लाख रुपये दुर्घटना बीमा",
+  "PMSBY Yojana",
+  "PM Suraksha Yojana",
+  "Suraksha Bima"
+],
+  "level": "central",
+  "state_code": null,
+  "categories": ["insurance"],
+  "target": {
+    "occupation": [],
+    "gender": null,
+    "min_age": 18,
+    "max_age": 70
+  },
+  "sections": {
+    "overview": "PMSBY is an Accident Insurance Scheme offering accidental death and disability cover for death or disability on account of an accident.\nIt is a one-year cover, renewable from year to year.\nThe scheme is offered / administered through Public sector general insurance companies and other General insurance companies willing to offer the product on similar terms with necessary approvals and tie ups with Banks / Post office for this purpose.\nParticipating banks/ Post office are free to engage any such general insurance company for implementing the scheme for their subscribers.",
+    "eligibility": "Individual bank/ Post office account holders of the participating banks/ Post office aged between 18 and 70 years who give their consent to join / enable auto-debit, as per the above modality, will be enrolled into the scheme.\nAll individual (single or joint) account holders of participating banks / Post office, in the age group of 18 to 70 years are entitled to join. In case of multiple accounts held by an individual in one or different banks / Post offices, the person is eligible to join the scheme through one bank / Post office account only.\nAll bank account holders other than institutional account holders are eligible for subscribing to PMSBY scheme.\nAny NRI having an eligible bank account with a bank branch located in India is eligible for purchase of PMSBY cover subject to fulfillment of the terms and conditions relating to the scheme. However, in case a claim arises, the claim benefit will be paid to the beneficiary/ nominee only in Indian currency.",
+    "exclusions": "While death due to suicide is not covered, that from murder is covered.\nPMSBY covers deaths due to accident as confirmed by documentary evidence only.\nThe accident cover of the member shall terminate / be restricted accordingly on any of the following events:\nOn attaining 70 years or the end of the policy tenure of the subscriber already enrolled in the scheme.\nClosure of account with the Bank or insufficiency of balance to keep the insurance in force.\nIn case a member is covered through more than one account and premium is received by the insurance company inadvertently, insurance cover will be restricted to one account and the premium shall be liable to be forfeited.",
+    "benefits": "Rs. 2 lakh is payable on member's death due to accident.\nRs. 2 lakh is payable for Total and irrecoverable loss of both eyes or loss of use of both hands or feet or loss of sight of one eye and loss of use of hand or foot.\nRs. 1 lakh is payable for Total and irrecoverable loss of sight of one eye or loss of use of one hand or foot.\nPremium: Rs. 20/- per annum per member. However the premium may be revised based on annual claims experience.\nThe cover shall be for one-year period stretching from 1st June to 31st May of every year.\nAccident means a sudden, unforeseen and involuntary event caused by external, violent and visible means.\nNatural calamities being in the nature of accidents, any death / disability (as defined under PMSBY) resulting from such natural calamities is also covered under PMSBY.",
+    "documents": "There is a enrollment form and some proof that are required. The details of the same can be found on the link PMSBY Application Form.\nThe schemes are linked closely to KYC verified bank accounts.\nIn case of incidents like road, rail and similar vehicular accidents, drowning, death involving any crime etc, the accident should be reported to police. In case of incidents like snake bite, fall from tree etc, the cause should be supported by immediate hospital record.",
+    "how_to_apply": "The schemes are linked closely to KYC verified bank accounts. There are two methods of enrollment into the schemes.\nFor a customer direct journey, Once an individual inputs the basic details of the bank account, the requisite data is automatically fetched from the Banks through secure integration. All basic documentation needs to be updated at the bank.\nIn case of a bank assisted journey, the customer has to submit a duly filled in consent -cum-declaration form for enrollments to his bank/post office branch alongwith the required documents.\nThe premium will be deducted from the account holder's bank / Post office account through 'auto debit' facility in one instalment, as per the option given, at the time of enrolment under the scheme. However, in cases where auto debit takes place after 1st June, the cover shall commence from the date of auto debit of premium by Bank/ Post office.\nIn case of a claim, the claimant has to submit the duly filled in and signed claim form along with relevant documents to the bank /post office branch in which the subscriber was enrolled and the premium was debited.\nIn case of death of the account holder/subscriber who enrolled in the scheme, claim can be filed by the nominee/appointee as per the enrolment form or by the legal heir/s in case nominee is pre-deceased.\nDisability claim will be credited in the bank account of the insured bank account holder / subscriber. Death claim will be remitted to the bank account of the nominee / legal heir(s).\nClaims will be settled by the Insurer linked/tied up with the partner Bank."
+  },
+  "faq": [
+    {
+      "q": "Is there any provision for reimbursement of hospitalisation expenses following accident resulting in death or disablement?",
+      "a": "No."
+    },
+    {
+      "q": "What benefit will be payable if a person suffers partial disability without irrecoverable loss of sight of one eye or loss of use of one hand or foot?",
+      "a": "No benefit will be payable."
+    },
+    {
+      "q": "Will the family get insurance benefit if the account holder commits suicide?",
+      "a": "No."
+    },
+    {
+      "q": "Is it necessary to report accidents to Police and obtain FIR for claiming benefits under the policy?",
+      "a": "In case of incidents like road, rail and similar vehicular accidents, drowning, death involving any crime etc, the accident should be reported to police. In case of incidents like snake bite, fall from tree etc, the cause should be supported by immediate hospital record."
+    },
+    {
+      "q": "If the insured is missing and death is not confirmed, will the legal heirs get benefit of insurance?",
+      "a": "PMSBY covers deaths due to accident as confirmed by documentary evidence only."
+    },
+    {
+      "q": "Can an account holder get claim from more than one bank where he has enrolled and premium has been debited?",
+      "a": "No. The insured/ nominee shall be eligible for one claim only."
+    },
+    {
+      "q": "Will this cover be in addition to cover under any other insurance scheme the subscriber may be covered under?",
+      "a": "Yes."
+    },
+    {
+      "q": "Can all holders of a joint bank account join the scheme through the said account?",
+      "a": "In case of a joint account, all holders of the said account can join the scheme provided they satisfy its eligibility criteria and pay the premium at the rate of Rs.20 per person per annum through auto-debit."
+    },
+    {
+      "q": "Can individuals who leave the scheme re-join?",
+      "a": "Individuals who exit the scheme at any point may re-join the scheme in future years by paying the annual premium, subject to conditions that may be laid down. However, risk cover would start from the date of auto debit of premium from the subscriber's account."
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.jansuraksha.in/pmsbyScheme",
+      "title": "Pradhan Mantri Suraksha Bima Yojana (PMSBY) - JanSuraksha portal",
+      "accessed": "2026-12-06",
+      "allow_non_gov": true
+    },
+    {
+      "url": "https://www.jansuraksha.in/FAQs",
+      "title": "Frequently Asked Questions - JanSuraksha portal",
+      "accessed": "2026-12-06",
+      "allow_non_gov": true
+    }
+  ],
+  "last_verified": "2024-12-06"
+}
