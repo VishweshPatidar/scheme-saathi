@@ -1,0 +1,103 @@
+{
+  "id": "pmay-g",
+  "name": {
+    "en": "Pradhan Mantri Awaas Yojana - Gramin (PMAY-G)",
+    "hi": "प्रधान मंत्री आवास योजना-ग्रामीण"
+  },
+  "aliases": [
+    "PMAY-G",
+    "PMAYG",
+    "Pradhan Mantri Awaas Yojana - Gramin",
+    "Pradhan Mantri Awaas Yojana-Gramin",
+    "प्रधान मंत्री आवास योजना-ग्रामीण"
+  ],
+  "level": "central",
+  "state_code": null,
+  "ministry": "Ministry of Rural Development (Department of Rural Development)",
+  "categories": [
+    "housing"
+  ],
+  "target": {
+    "occupation": [],
+    "gender": null,
+    "min_age": null,
+    "max_age": null
+  },
+  "sections": {
+    "overview": "Pradhan Mantri Awaas Yojana - Gramin (PMAY-G) is the flagship rural housing programme implemented by the Ministry of Rural Development, Government of India, aimed at achieving the national commitment of providing \"Housing for All\" in rural India.\nTo fill the gaps in previous rural housing plans and to fulfil the government's promise of \"Housing for All\" by 2022, the Indira Awaas Yojana was revamped into Pradhan Mantri Awaas Yojana – Gramin (PMAY-G). The Prime Minister launched this on November 20, 2016.\nPradhan Mantri Awaas Yojana- Gramin (PMAY-G) is being implemented w.e.f. 1st April, 2016.\nPMAY-G aims to provide pucca houses with basic amenities to all eligible houseless households and households living in kutcha and dilapidated house in rural areas.\nPMAY-G envisages construction of quality houses by the beneficiaries themselves using locally available construction materials, using appropriate house design typologies and through trained rural masons.",
+    "eligibility": "The universe of eligible beneficiaries under PMAY-G will include all the houseless and households living in zero, one or two room with kutcha wall and kutcha roof (kutcha houses) as per SECC data subject to the exclusion process described in Annexure-I. Additional beneficiaries may be drawn from Awaas+ List.\nTo ensure that assistance is targeted at those who are genuinely deprived, and that the selection is objective and verifiable, the housing deprivation parameters in the SECC 2011 data and Awaas+ lists will be used for identifying households and then verified by the Gram Sabhas.\nThe PMAY-G eligibility questionnaire on the official portal treats a household as meeting the initial eligibility criteria straight away if any of these vulnerable conditions apply: Does not have any shelter / is homeless; Is destitute / living on alms; Engaged in manual scavenging; Belongs to a Particularly Vulnerable Tribal Group (PVTG); Has legally released bonded labourers.\nThe households in the PWL of PMAY-G residing in the areas falling within notified planning/ development area under the jurisdiction of an Industrial Development Authority or municipal authority (where the benefits of PMAY-Urban are/ will be available) will be eligible for a house under PMAY-G only if the house has been sanctioned before the change in status of the area from rural to urban.\nThe questionnaire also requires that the household resides in a rural area and resides in a kutcha house or is houseless.",
+    "exclusions": "The PMAY-G eligibility questionnaire on the official portal (current exclusion standards) treats a household as not eligible if any of the following apply:\nYou or any member of your household own a pucca house.\nYour existing house has more than 2 rooms with a pucca roof.\nYou or any member of your household own a motorized three-wheeler or four-wheeler.\nYou or any member of your household own mechanized three/four-wheeler agricultural equipment.\nYou or any member of your household hold a Kisan Credit Card (KCC) with a credit limit of ₹50,000 or above.\nYou or any member of your household is a Government employee.\nYour household owns any non-agricultural enterprises registered with the Government.\nAny member of your household is earning more than ₹15,000 per month.\nYou or any member of your household is paying income tax.\nYou or any member of your household is paying professional tax.\nYour household owns 2.5 acres or more of irrigated land with at least 1 irrigation equipment.\nYour household owns 5 acres or more of unirrigated land.\nIf the inclusion has been done based on wrong facts or if the household has constructed a pucca house or has been allotted a house under any government scheme or permanently migrated since the time of the survey or has died leaving no successor, the Gram Sabha/ Village Sabha or the lowest unit of local self-government as recognized by the respective State/UT Panchayat Act, shall delete the name of such household from the system generated priority list.\nIn the final PWL uploaded on AwaasSoft, it is likely that there are some beneficiaries who have now availed the benefits from other schemes of the Government or might have constructed their pucca house from their own funds. Such households are ineligible for availing PMAY-G assistance and are required to be removed from the PWL of PMAY-G using the \"Remand Module\".",
+    "benefits": "Under PMAY-G, the beneficiary is provided unit assistance of Rs.1.20 lakh in plain areas and 1.30 lakh in Hill states, North-Eastern States, Difficult Areas and IAP districts for construction of a pucca house.\nHill States/UTs: The States of Himachal Pradesh and Uttarakhand and Union Territories of Jammu and Kashmir & Ladakh are included in this category.\nIn addition to the unit assistance, up to 90/95 persondays of unskilled labour during house construction is provided for under Mahatma Gandhi NREGS.\nHouses sanctioned under PMAY-G are also eligible to receive assistance of Rs. 12,000/- for the construction of a toilet from the Swachh Bharat Mission (G), MGNREGS or any other dedicated source of financing.\nThe minimum size of a house is to be 25 square meter, including a dedicated area for hygienic cooking.\nThe beneficiaries of PMAY-G, in addition to being provided financial assistance, are also offered technical assistance in the construction of quality house.\nIf the beneficiary so chooses, he/she will be facilitated to avail loan of up to Rs.70,000/- from Financial Institutions.\nConvergence with other Government schemes for provision of basic amenities viz., toilet, drinking water, electricity, clean & efficient cooking fuel, treatment of solid and liquid waste etc.\nAll Payments/Transfer of assistance to beneficiaries to be done only electronically to their Bank/Post office accounts that are linked to Aadhaar with consent.",
+    "documents": "During the registration, the details of bank account, name of the nominee, MGNREGS Job Card number have to be mandatorily entered. In addition, the mobile numbers wherever available, and Aadhar number, with the consent of the beneficiary, shall also be seeded on AwaasSoft.",
+    "how_to_apply": "Beneficiaries are identified from the SECC 2011 data and Awaas+ lists and verified by the Gram Sabha:\nSeparate priority lists, satisfying the principles of prioritization enunciated in para 4.2, will be generated for SC, ST and Others for each Gram Panchayat / Village Sabha or lowest unit of local self-government as recognized by the respective State/UT Panchayat Act, subject to availability of eligible households.\nThe Gram Sabha/Village Sabha or the lowest unit of local self-government as recognized by the respective State/UT Panchayat Act, will verify the facts based on which the household has been identified as eligible.\nAfter disposal of all the cases of a Gram Panchayat, by the Appellate Committee, the Gram Panchayat wise final Permanent Waitlist for each category with a distinct rank for each household, will be published. The list will be published on the notice board of the Gram Panchayat and advertised widely.\nThe Annual Select List shall begin with the top households in the approved Permanent Wait List and be restricted to the target assigned for each category to the Gram Panchayat for that year.\nThe issue of sanction in favour of the beneficiary shall also be communicated through SMS to the beneficiary. The beneficiary can either collect the sanction order from the Block Office or download it from the PMAY-G website using his PMAY-G ID.\nThe first instalment shall be released to the beneficiary electronically to the registered bank / post office account of the beneficiary within a week (7 working days) from the date of issue of sanction order.\nThe house shall be constructed by the beneficiary himself/herself under PMAY-G or get the house constructed under his/her supervision. No contractor should be engaged by the State in construction of houses.\nThe construction of house should be completed within 12 months from the date of sanction.\nCitizens can directly verify eligibility, track registered application status in the Permanent Wait List (PWL), and monitor installment releases.\nIf a household does not appear to be eligible under the current PMAY-G exclusion standards, the portal advises: Please review the official scheme framework guidelines or contact your Gram Panchayat / Block Development Office for clarification."
+  },
+  "faq": [
+    {
+      "q": "How are households prioritised within the eligible list?",
+      "a": "There will be multi-layered prioritization within the universe of eligible PMAY-G beneficiaries. Priority will be first assigned on the basis of parameters reflecting housing deprivation in each category viz., SC/ST and Others. To begin with, households will be prioritized based on houselessness, followed by the number of rooms; zero, one and two rooms, in that order.\nWithin the above priority groups, households that fulfil the criteria of \"compulsory inclusion\" are accorded the highest priority. Inter se priority within the two sub groups viz. households which are automatically included and otherwise, will be determined based on their cumulative deprivation scores. The scores will be calculated from the socio-economic parameters given below with each having equal weight.\ni. Households with no adult member between age 16 to 59\nii. Female headed households with no adult male member between age 16 to 59\niii. Households with no literate adult above 25 years\niv. Households with any member with disability and no able-bodied adult member\nv. Landless Households deriving the major part of their income from manual casual labour\nHouseholds with higher deprivation scores will be ranked higher within the sub groups."
+    },
+    {
+      "q": "How is a tie between households with the same deprivation score decided?",
+      "a": "The Gram Sabha / Village Sabha or the lowest unit of local self-government will rank the households by according priority on the basis of the following parameters:\ni) Households with widows and next-of-kin of members of defence/paramilitary /police forces killed in action;\nii) Households where a member is suffering from leprosy or cancer and People living with HIV (PLHIV).\niii) Households with a single girl child.\niv) Beneficiary families of the Scheduled Tribes and Other Traditional Forest Dwellers (Recognition of Forest Rights) Act, 2006, commonly known as Forest Rights Act.\nv) Transgender persons."
+    },
+    {
+      "q": "How can I complain if my household was wrongly deleted or ranked?",
+      "a": "After the lists have been suitably publicized for seven days, a window period of fifteen days would be provided for submission of complaints regarding deletion or change in ranking without following due procedure. The complaints may be collected by any village level functionary/official appointed by the State/UT and thereafter forwarded to the Competent Authority for further processing or the aggrieved party may submit his/her complaint directly to the Competent Authority.\nThe State/UT Government shall constitute a three-member Appellate Committee at the District level. The Appellate Committee will consider the complaints with the report, against deletion or change in ranking and resolve the same within a fixed period of time.\nAny citizen whose name is wrongfully excluded or who notices ineligible entries can submit an appeal to the Block Development Officer (BDO) or District Appellate Committee, or file a grievance online via the national CPGRAMS Public Grievance Portal (Centralised Public Grievance Redress and Monitoring System)."
+    },
+    {
+      "q": "How are other grievances under PMAY-G handled?",
+      "a": "There shall be a grievance redressal mechanism set up at different levels of administration viz., Gram Panchayat, Block, District and the State. The official who is designated at each level would be responsible for disposing off the grievance / complaint within a period of 15 days from the date of receipt of the grievance / complaint. The details of the designated grievance redressal official (including name, telephone number and address) at each level for addressing the grievance and the procedure to file the grievance should be clearly displayed in each Panchayat."
+    },
+    {
+      "q": "In whose name is the PMAY-G house allotted?",
+      "a": "Allotment of house shall be made in the name of the woman or jointly in the name of the husband and wife, except in the case of a widower/unmarried /separated person/ transgender. In case of landless households, the State shall facilitate registration of land in the name of the woman or jointly in the name of husband & wife except in the case of a widower/unmarried /separated person/transgender. In the case of beneficiaries selected under the quota for persons with disabilities, the allotment should only be in the name of such person."
+    },
+    {
+      "q": "What if the beneficiary has no land?",
+      "a": "In case of landless beneficiary the State shall ensure that the beneficiary is provided land from the government land or any other land including public land (Panchayat common land, community land or land belonging to other local authorities)."
+    },
+    {
+      "q": "What if the beneficiary is old or has a disability and cannot build the house?",
+      "a": "In cases where the beneficiary is old or infirm or a person with disability and is therefore not in a position to get the house constructed on his / her own, such houses shall be taken up as a part of the mason training program. In case there are still some beneficiaries left out, the State /UT Governments shall ensure that such beneficiaries are assisted through the Gram Panchayats or a ground level programme functionary to get their house constructed.\nThe MGNREGS unskilled labour may be availed by the beneficiary himself/ herself, and in case where the beneficiary has exhausted his/her 100 days under MGNREGS, or if the beneficiary is old/person with disability and for some reasons unable to work by himself / herself, the labour may be contributed by another worker seeking work under MGNREGS."
+    },
+    {
+      "q": "How is the assistance paid in instalments?",
+      "a": "The States/UTs shall, in the beginning of the financial year, decide the total number of instalments and the amount in each instalment to be paid to the beneficiary for house construction. There shall be a minimum of 3 instalments. All States/UTs must mandatorily pay the first instalment at the time of sanction. In order to track the progress of construction of the house, the 2nd instalment should be mapped to either Foundation or Plinth Level and the 3rd instalment should be mapped to either Windowsill / Lintel / Roof cast level."
+    },
+    {
+      "q": "How is the cost of PMAY-G shared between the Centre and States?",
+      "a": "The cost under PMAY-G is shared between Centre and the States in the ratio of 60:40. In the case of North-Eastern Region (NER) States, two Hill States viz., Himachal Pradesh and Uttarakhand and Union Territory of Jammu & Kashmir, the sharing pattern is in the ratio of 90:10. Centre provides 100% share in respect of other Union Territories (UTs)."
+    },
+    {
+      "q": "What are difficult areas under PMAY-G?",
+      "a": "Difficult areas: Those areas where due to reasons of poor availability of materials, poor connectivity, adverse geo-morphological and climatic conditions the cost of construction is higher. The classification of an area as difficult within a State, is to be done by the State Governments through the use of a methodology based on objective criteria and should have separate and higher provisions in the State Schedule of Rates."
+    },
+    {
+      "q": "Can more than one PMAY-G beneficiary build a multi-storeyed house together?",
+      "a": "Under PMAY-G, there is no bar on construction of more than one storeyed houses /multi-storeyed buildings for more than one PMAY-G beneficiaries combined together. However, in case of land belonging to one of the beneficiaries, his/ her consent (with written agreement to protect the rights of the non-land-owning beneficiaries) would be essential for such construction."
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.dord.gov.in/offerings/schemes-and-services/details/pradhan-mantri-awaas-yojana-gramin-pmay-g-gM3cTNtQWa",
+      "title": "Pradhan Mantri Awaas Yojana - Gramin (PMAY-G) - Department of Rural Development",
+      "accessed": "2026-12-07"
+    },
+    {
+      "url": "https://pmayg.dord.gov.in/netiayHome/about.aspx",
+      "title": "About Us - Pradhan Mantri Awaas Yojana - Gramin, Ministry of Rural Development",
+      "accessed": "2026-12-07"
+    },
+    {
+      "url": "https://pmayg.dord.gov.in/netiayHome/questions.html",
+      "title": "PMAY-G Eligibility Questionnaire - Pradhan Mantri Awaas Yojana - Gramin, Ministry of Rural Development",
+      "accessed": "2026-12-07"
+    },
+    {
+      "url": "https://pmayg.dord.gov.in/netiayHome/Uploaded/Guidelines-English_Book_Final.pdf",
+      "title": "Framework for Implementation of Pradhan Mantri Awaas Yojana- Gramin (PMAY-G) (2022), Ministry of Rural Development",
+      "accessed": "2026-12-07"
+    }
+  ],
+  "last_verified": "2026-12-07"
+}
