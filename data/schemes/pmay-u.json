@@ -1,0 +1,141 @@
+{
+  "id": "pmay-u",
+  "name": {
+  "en": "Pradhan Mantri Awas Yojana - Urban 2.0 (PMAY-U 2.0)",
+  "hi": "प्रधानमंत्री आवास योजना - शहरी 2.0 (पीएमएवाई-यू 2.0)"
+},
+"aliases": [
+  "PMAY-U",
+  "PMAY-U 2.0",
+  "PMAYU",
+  "PMAYU 2.0",
+  "PMAY (U) 2.0",
+  "PMAY (U)",
+  "PMAY Urban",
+  "PMAY Urban 2.0",
+  "Pradhan Mantri Awas Yojana - Urban",
+  "Pradhan Mantri Awas Yojana - Urban 2.0",
+  "Pradhan Mantri Awas Yojana-Urban 2.0",
+  "Pradhan Mantri Awas Yojana (Urban) 2.0",
+  "PM Awas Yojana Urban",
+  "PM Awas Yojana Urban 2.0",
+  "प्रधानमंत्री आवास योजना शहरी",
+  "प्रधानमंत्री आवास योजना - शहरी",
+  "प्रधानमंत्री आवास योजना शहरी 2.0",
+  "प्रधानमंत्री आवास योजना - शहरी 2.0",
+  "पीएम आवास योजना शहरी",
+  "पीएम आवास योजना शहरी 2.0",
+  "पीएमएवाई-यू",
+  "पीएमएवाई-यू 2.0",
+  "शहरी आवास योजना",
+  "शहरी गरीबों के लिए आवास योजना"
+],
+  "level": "central",
+  "state_code": null,
+  "ministry": "Ministry of Housing and Urban Affairs",
+  "categories": [
+    "housing"
+  ],
+  "target": {
+    "occupation": [],
+    "gender": null,
+    "min_age": null,
+    "max_age": null
+  },
+  "sections": {
+    "overview": "Pradhan Mantri Awas Yojana - Urban 2.0 (PMAY-U 2.0) – ‘Housing for All’ Mission for urban areas will be implemented for 5 years from 01.09.2024 to provide Central Assistance to all eligible beneficiaries/households/ implementing agencies through States/Union Territories (UTs)/Primary Lending Institutions (PLIs) to construct, purchase or rent a house at an affordable cost.\nThe PMAY-U 2.0 will be implemented through four verticals as under:\n1. Beneficiary Led Construction (BLC)\n2. Affordable Housing in Partnership (AHP)\n3. Affordable Rental Housing (ARH)\n4. Interest Subsidy Scheme (ISS)\nThe Beneficiaries can choose from any one of the four verticals of the Scheme with the help of State/UTs/ULBs/PLIs or by submitting online application through Unified Web Portal of the PMAY-U 2.0.\nPMAY-U 2.0 covers all statutory towns as per Census 2011 and towns notified subsequently. It also includes Notified Planning Areas and areas within the jurisdiction of Industrial Development Authorities, Special Area Development Authorities, Urban Development Authorities, or any such Authority under State legislation entrusted with urban planning and regulation functions.",
+    "eligibility": "A beneficiary family will comprise of husband, wife, unmarried sons and/or unmarried daughters. Families belonging to EWS/LIG/MIG segments, living in urban areas, should not own a pucca house [(an all-weather dwelling unit)] either in his/her name or in the name of any member of his/her family in any part of India.\nEWS households are defined as households with an annual income of up to ₹3 lakh. LIG is defined as households with an annual income from ₹3 lakh up to ₹6 lakh. MIG is defined as households with an annual income from ₹6 lakh up to ₹9 lakh. States/UTs shall have the flexibility to redefine the annual income criteria of EWS as per prevailing conditions with concurrence of MoHUA.\nAll eligible beneficiaries (including family members) should have an Aadhaar/ Aadhaar Virtual ID integrated with the details of beneficiaries.\nPreference under the Scheme will be given to Widows, single women, Persons with Disabilities, Senior Citizens, Transgenders, persons belonging to Scheduled Castes/ Scheduled Tribes, Minorities and other weaker and vulnerable sections of the society. Special focus will be given to Safai Karmi, Street Vendors identified under PMSVANidhi Scheme and different artisans under Pradhan Mantri-Vishwakarma Scheme, Anganwadi workers, building and other construction workers, residents of slums/chawls and other groups identified during operation of PMAY-U 2.0.\nIt would also be ensured that if a pucca house has been provided to the parents of any eligible beneficiary under the previous housing schemes then, he/she will be considered only after other eligible families/beneficiaries whose parents have not availed any benefit under the previous housing schemes are included in the list of beneficiaries.\nBeneficiary Led Construction (BLC): The BLC vertical of the Scheme shall provide financial assistance to individual eligible families belonging to EWS categories to construct new pucca houses (an all-weather dwelling unit) on their own available land. In the case of landless beneficiaries, States/UTs at their own expense may provide heritable, but non-transferable land rights (pattas) to the family, making them eligible beneficiaries under the BLC vertical.\nAffordable Housing in Partnership (AHP): Affordable Housing in Partnership (AHP) vertical shall provide Central Assistance to EWS beneficiaries for owning a pucca house being built in different partnerships by States/UTs/Cities/Private Agencies.\nAffordable Rental Housing (ARH): ARH vertical will create adequate rental housing for EWS/LIG beneficiaries including urban migrants/homeless/destitute/industrial workers/working women/construction workers/, urban poor (street vendors, rickshaw pullers, other service providers etc.), migrants working with market/trade associations, educational/health institutions, hospitality sector, /contractual employees/ amongst others.\nInterest Subsidy Scheme (ISS): The beneficiary can find out their eligibility based on the following eligibility parameters under ISS at unified web portal:\ni. Undertaking on not owning a house anywhere in India except for the one being acquired/constructed\nii. Declaration on not availing benefit under any housing schemes in last 20 years\niii. Household income is not exceeding ₹9 lakh per annum\niv. Home loan is not more than ₹25 lakh\nv. House value is not more than ₹35 lakh\nvi. Carpet area of the house is not more than 120sqm\nSubsidy will be provided on home loans sanctioned and disbursed on 01.09.2024 or after to eligible beneficiaries of EWS/LIG and MIG for purchase/ re-purchase/construction of houses.",
+    "exclusions": "The beneficiary who has been allotted house under any of the housing scheme of Central Government, State/UT Government and Local Self Government in last 20 years in urban or rural areas, shall not be eligible to seek benefit under PMAY-U 2.0.\nThe houses sanctioned under PMAY-U which got curtailed by Central Sanctioning and Monitoring Committee (CSMC) after 31.12.2023 due to any reason on the recommendation of States/UTs, shall not be sanctioned in PMAY-U 2.0 to those beneficiaries.\nThe beneficiaries may avail benefit in PMAY-G or PMAY-U 2.0 as per their jurisdiction.\nWhether the families living in Urban areas, who are constructing a house in the rural area are eligible for claiming the ISS subsidy under PMAYU2.0? No. The families living in urban area and want to construct a house in a rural area cannot avail the benefit of interest subsidy on their home loan under ISS vertical of Pradhan Mantri Awas Yojana-Urban 2.0. Such families may apply for scheme benefit under Pradhan Mantri Awas Yojana-Grameen.\nCan NRIs apply for the scheme, if they meet all other eligibility criteria? No, the scheme is available for citizens of India.\nEnhancement, extension, and renovation of the existing house are not permissible under the Scheme.\nExclusion (Ineligibility) Criteria under ISS:\ni. The subsidy under the scheme will be provided only once for a property. If it is sold to someone else, the purchaser can’t take benefit of ISS on this property.\nii. If two or more family members take combined or separate loan on same property, they will be treated as same family for calculation of family income and benefit.\niii. In case a borrower has taken a housing loan from one PLI and later on switches to another PLI for balance transfer, such beneficiary will not be eligible to claim the benefit of interest subsidy again. If a person has not claimed interest subsidy from first PLI, he/she shall not be eligible after balance transfer.\niv. Only loan up to ₹25 lakh with the house value up to ₹35 lakh will be eligible for subsidy under this vertical. If the family income or property value as assessed by PLI for sanction of loan is higher than eligibility limit, loan will not be eligible for subsidy.\nv. In case of any false declaration on income level by a beneficiary who has already availed the scheme benefit, he/she would be liable for legal proceedings under applicable laws.\nwill a beneficiary get loan for purchasing a land for building house for claiming subsidy under ISS? No, subsidy will not be provided for purchasing a land.",
+    "benefits": "A fixed amount of Central Assistance is provided by Government of India under different verticals and mandatory State share has been provisioned under the scheme as mentioned below:\nBLC & AHP — Assam, Arunachal Pradesh, Meghalaya, Manipur, Mizoram, Nagaland, Tripura, Sikkim, Himachal Pradesh, Uttarakhand, UTs of Jammu and Kashmir, Puducherry and Delhi: Central Govt. - ₹2.25 lakh per unit State Govt. - Min. ₹0.25 lakh per unit\nBLC & AHP — All other UTs: Central Govt. - ₹2.50 lakh per unit\nBLC & AHP — All other States: Central Govt. - ₹1.50 lakh per unit State Govt. - Min. ₹1.00 lakh per unit\nISS: Home Loan Subsidy – up to ₹1.80 lakh (Actual Release) per unit by Government of India as Central Sector Scheme\nState/UT share shall be mandatory under PMAY-U 2.0. Apart from the minimum State Share, the State Governments may also provide additional top-up share to increase affordability. However, a minimum beneficiary share of 25% of the house cost/project cost shall be made mandatory.\nBeneficiary Led Construction (BLC): The beneficiaries under this vertical may be allowed to construct all-weather pucca house of minimum 30 sqm. and maximum of 45 sqm. carpet area, conforming to the building safety and design standards provided in National Building Code (NBC). The new pucca house constructed under this vertical shall have combination of at least two rooms, kitchen, and a toilet/bathroom.\nCentral Assistance shall be released in three instalments of 40:40:20 ratio, considering physical progress of construction of house, through Direct Benefit Transfer (DBT) mode to the bank account of beneficiary identified in projects through States/UTs.\nIt shall be mandatory for the States/UTs to provide their matching share and remaining cost for construction of the house will be borne by the beneficiary.\nAffordable Housing in Partnership (AHP): This vertical is a supply side intervention where affordable houses of 30-45 sqm carpet area will be constructed by Public/Private Agencies and made available for allotment to the eligible beneficiaries of EWS category.\nInterest Subsidy Scheme (ISS): A maximum release of interest subsidy of ₹1.80 lakh having maximum NPV of ₹1.50 lakh (at Discount Rate of 8.5%) shall be provided to eligible beneficiaries having a loan tenure of more than five years. Households having income up to ₹9 lakh, loan value up to ₹25 lakh for property value up to ₹35 lakh would be eligible for a subsidy at 4.0 % on first ₹8 lakh for a tenure up to 12 years. The carpet area of houses under this component shall be up to 120 sqm. Subsidy to the beneficiaries will be released in 5 equal yearly instalments.\nSubsidy amount is not fixed, and it is depended on the loan amount. However, maximum Interest Subsidy limit is permissible upto ₹ 1.80 lakh only for loan amount of ₹8 lakh given for a tenure of 12 years. In case if the loan amount is below ₹8 lakh or tenure is below 12 years then the subsidy amount shall be reduced and calculated on pro-rate basis. A beneficiary may take loan above ₹8 lakh to maximum ₹25 lakh, but the subsidy will not be granted for loans above ₹8 lakh.\nThe subsidy under ISS will be credited upfront into the home loan account of the beneficiary and the principal outstanding shall be reduced proportionately to the subsidy amount credited. This shall result in reduced EMI/loan tenure of the eligible beneficiaries.\nSubsidy will be released in 5 yearly instalments through DBT in loan accounts provided loan is standard and live at the time of release of subsidy and more than 50% principal is outstanding.\nPLIs will not take any processing charge from the beneficiary for housing loans up to the eligible loan amount under the Scheme.\nThe houses constructed/ acquired/purchased with Central Assistance under the Scheme should be in the name of the female head of the household or in the joint name of the male head of the household and his wife and only in cases when there is no adult female member in the family, the house can be in the name of male member of the household. In cases where the applicant is a widower, unmarried, separated person, or transgender, the house will be made in the individual’s name. In case of death of beneficiary(s), the legal heir of the beneficiary will get the benefit under the scheme.\nUnder the scheme, there shall be a mandatory lock-in period of five years from the date of completion of house under BLC, possession of house under AHP and disbursal of first instalment of home loan under ISS verticals and the beneficiary shall not be allowed to sell/ transfer the house during the lock-in period.",
+    "documents": "The beneficiary need to submit copy of their Adhar Card, bank account details, undertaking for meeting eligibility criteria as per prescribed format, land ownership documents in case of BLC or any other documents specified by the States/UTs/ULBs/PLIs.\nThe Following documents required for availing of benefits under the BLC vertical:\na. Proof of Identity (Aadhaar card, PAN, voter ID, Passport etc.)\nb. Proof of address (ration card, utility bills, etc.)\nc. Income certificate\nd. Land ownership documents\ne. An affidavit stating the beneficiary does not own a pucca house\nDocuments for availing ISS benefit may include Proof of identity (Aadhaar card & PAN card), Proof of address, Income certificate, any other documents as specified by MoHUA or PLIs.\nFor identification as an EWS/LIG/MIG beneficiary under the Scheme, an individual loan applicant will submit self-certificate/affidavit as proof of income.",
+    "how_to_apply": "The beneficiaries meeting the eligibility criteria defined under the scheme, may submit the application in defined format through Unified Web Portal of the PMAY-U 2.0, Common Service Centres (CSC) or by visiting the concerned Urban Local Bodies/Municipalities they are residing in.\nBeneficiary Led Construction (BLC): Beneficiaries desirous of availing this assistance shall approach the ULBs/ Implementing Agencies or register their demand through Unified Web Portal with necessary documents, including ownership proof of land and submit the application.\nInterest Subsidy Scheme (ISS): The beneficiary interested to avail subsidy will be required to register their demand and provide the PLI details for home loan through Unified Web Portal.\nCan a beneficiary apply for getting subsidy under ISS directly through Primary Lending Institutions (PLIs)? No, the beneficiary will have to apply through unified web portal of PMAY-U 2.0 only for getting the benefit of ISS vertical.\nThe applicant can check their application status such as registration, due-diligence, approval of claim and subsidy release date and amount etc by using their unique user code/Application ID/registered mobile number by visiting the unified web portal or through mobile application.\nComplaints of received during the implementation of PMAY-U 2.0 scheme is forwarded to the concerned State/UT for appropriate action. Additionally, Centralised Public Grievance Redress and Monitoring System (CPGRAMS) is available to the citizens to lodge their grievances to the public authorities on any subject related to service delivery including PMAY-U 2.0. Apart from this, the applicants also have option of filling complaint through PMAY-U 2.0 portal for redressal of grievance.\nCONTACT US Phone No: 011-23060484, 011-23063620 011-23063567, 011-23061827 WhatsApp No: +91 8810389745"
+  },
+  "faq": [
+    {
+      "q": "What is the definition of a pucca house under PMAY-U 2.0?",
+      "a": "A 'Pucca' house is defined as an all-weather dwelling unit having roof and wall are made up of sturdy, modern, and durable materials like burnt bricks, stones packed with cement or lime, cement concrete, timber, Galvanized Iron (GI) sheets, asbestos sheets, machine-made tiles etc. regardless of whether the floor is Kutcha."
+    },
+    {
+      "q": "What is the admissible house size under various verticals of PMAY-U 2.0?",
+      "a": "Houses upto 45 sqm, 60 sqm, 120 sqm carpet area will be supported under BLC/AHP, ARH, ISS verticals respectively. The Scheme will support construction of houses of not less than 30 sqm carpet area along with basic infrastructure."
+    },
+    {
+      "q": "What are the basic facilities provided in a pucca house under PMAY-U 2.0?",
+      "a": "A pucca house under PMAY-U 2.0 will mandatorily have basic facilities such as kitchen, toilet, electricity and water connection."
+    },
+    {
+      "q": "What are provisions under PMAY-U 2.0 for beneficiaries who don’t have land and are houseless?",
+      "a": "In the case of landless beneficiaries, States/UTs at their own expense may provide heritable, but non-transferable land rights (pattas) to the family, making them eligible beneficiaries under the BLC vertical. Further the beneficiaries can also avail benefits under Affordable Housing in Partnership (AHP) and Interest Subsidy Scheme (ISS) verticals of PMAY-U 2.0 as per their choice and eligibility any one of the vertical."
+    },
+    {
+      "q": "Can a beneficiary take loan for less than 12 years and still be eligible for taking the subsidy?",
+      "a": "Yes, but the tenure of the loan should be at least 5 years to be eligible for taking the subsidy."
+    },
+    {
+      "q": "Under what circumstances a subsidy be denied to an active loan account of the beneficiary?",
+      "a": "The subsidy for a beneficiary shall not be released if the beneficiary Loan account is NPA or principal loan amount outstanding is less than 50%."
+    },
+    {
+      "q": "Are \"land purchase + construction\" loans eligible for subsidies under the ISS scheme?",
+      "a": "Yes, provided, a loan given for land purchase and construction shall be limited to ₹25 lakh only and the cost of land plus construction cost shall not exceed ₹35 lakh and the size of the house constructed shall not exceed 120 sqm."
+    },
+    {
+      "q": "Will the subsidy under ISS be applicable for repair work or incremental construction activity such as addition of kitchen, bathroom etc on an existing house?",
+      "a": "No"
+    },
+    {
+      "q": "Will the beneficiary of informal sector be eligible to get the subsidy under ISS?",
+      "a": "Yes, informal workers such as street vendor, small shop owners, service providers, drivers, watch man etc meeting the eligibility criteria of the scheme, will be eligible for loan subsidy."
+    },
+    {
+      "q": "Can customer close the loan within 5 years of his completed house through own source of payment?",
+      "a": "Subsidy shall discontinue in the event of pre-closure of loan within lock in period (5 years) and partial subsidy credited will be recovered from the beneficiary."
+    },
+    {
+      "q": "Will any single unmarried (woman/man) be eligible for subsidy?",
+      "a": "As per scheme guidelines, a beneficiary family will comprise of husband, wife, unmarried sons and/or unmarried daughters. A single unmarried beneficiary (woman/man) will be treated as part of a family and will not be considered as separate family. Under the scheme, the benefit is provided to the family/household and not to the individual, but single unmarried beneficiary may take a loan to purchase/construct or acquire a house in his/her name or along with any family member. However, to avail the benefit of subsidy, the parents of the beneficiary should have not availed the benefit under PMAY-U/PMAY-U 2.0 and family consisting of parents and unmarried sons/daughter should be otherwise eligible for PMAY-U 2.0"
+    },
+    {
+      "q": "Are dependent parents of the borrower or spouse included in the definition of \"beneficiary family\"?",
+      "a": "Yes."
+    },
+    {
+      "q": "If a family member owns a vacant plot, does this disqualify them from availing of the scheme?",
+      "a": "No."
+    },
+    {
+      "q": "Is it mandatory to submit caste certificate in SC and ST Category?",
+      "a": "PMAY-U 2.0 is providing housing for all eligible beneficiaries. Further Preference under the Scheme will be given to Widows, single women, Persons with Disabilities, Senior Citizens, Transgenders, persons belonging to Scheduled Castes/ Scheduled Tribes, Minorities and other weaker and vulnerable sections of the society. However, the proof of persons belonging to the preference group is required for records."
+    },
+    {
+      "q": "The Aadhaar details of deceased parents is mandatory or not, to avail the PMAY-U 2.0 benefit",
+      "a": "No, Aadhaar details of deceased parents are not mandatory to provide. However, the applicant is required to provide their names in personal detail at Unified Web Portal while filling the Application form. Eg: if the applicant father is dead, then the applicant can choose the option as “late” under ‘Father’s name as per Aadhaar’ and provide father’s name."
+    },
+    {
+      "q": "Do an Divorcee/ deserted/ destitute woman has to provide Aadhaar details of husband to avail the benefit under PMAY-U 2.0?",
+      "a": "No. If the applicant comes under divorcee / destitute/ deserted category, she is not required to provide the Aadhaar details of husband. However, she has to upload the Legal Separation Certificate (Issued by Court of law/ abandonment certificate issued by concerned Competent Authority.)"
+    },
+    {
+      "q": "Will students be able to get accommodation under ARH?",
+      "a": "Yes, Students from EWS/LIG categories can avail the benefit of ARH."
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://pmaymis.gov.in/PMAYMIS2_2024/img/Operational-Guidelines-of-PMAY-U-2.pdf",
+      "title": "Pradhan Mantri Awas Yojana (Urban) 2.0: Scheme Guidelines, September 2024 - Ministry of Housing and Urban Affairs",
+      "accessed": "2026-12-07"
+    },
+    {
+      "url": "https://pmaymis.gov.in/PMAYMIS2_2024/PmayFAQ.aspx",
+      "title": "Support/Frequently Asked Questions (FAQs) - PMAY-U 2.0, Ministry of Housing and Urban Affairs",
+      "accessed": "2026-12-07"
+    },
+    {
+      "url": "https://pmaymis.gov.in/PMAYMIS2_2024/PmayDefault.aspx",
+      "title": "PMAY-U 2.0 Home - Housing For All, Ministry of Housing and Urban Affairs",
+      "accessed": "2026-12-07"
+    }
+  ],
+  "last_verified": "2026-12-07"
+}
