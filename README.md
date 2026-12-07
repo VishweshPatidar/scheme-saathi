@@ -2,7 +2,7 @@
 
 Telegram bot that answers questions about Indian government schemes in Hindi and English, using only verified scheme data and citing official sources.
 
-Current state: the backend runs a Telegram **echo bot** (S1.2), and a validator checks scheme data files (S2.1). Questions are not answered yet.
+Current state: the backend runs a Telegram **echo bot** (S1.2), a validator checks scheme data files (S2.1), and another checks the golden question set (S2.2). Questions are not answered yet.
 
 ## Requirements
 - Java 21
@@ -54,5 +54,20 @@ cd rag-service
 .\.venv\Scripts\python -m pytest
 ```
 Expected: `20 passed`.
+
+## Golden question set
+`eval/golden.jsonl` holds the evaluation questions, one JSON object per line (format in `docs/PLAN.md`, section 6). The target is 40 questions: 20 Hindi, 20 English. Every `expected_scheme_ids` entry must have a verified file in `data/schemes`, and every `must_include` value must appear in that scheme's data.
+
+Validate it (from the repository root, using the rag-service environment):
+```powershell
+rag-service\.venv\Scripts\python eval\validate_golden.py
+```
+Expected while the set is incomplete: `WARN` lines about the language/type mix, then `OK N question(s) (hi X, en Y)`. Real problems print `ERROR line N (gNNN): ...` and exit with code 1.
+
+Run its tests:
+```powershell
+rag-service\.venv\Scripts\python -m pytest eval
+```
+Expected: `21 passed`.
 
 See `CLAUDE.md` for architecture, rules and roadmap, and `docs/PLAN.md` for the full plan.
