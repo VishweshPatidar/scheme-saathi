@@ -1,0 +1,121 @@
+{
+  "id": "pm-sym",
+  "name": {
+  "en": "Pradhan Mantri Shram Yogi Maan-dhan Yojana (PM-SYM)",
+  "hi": "प्रधानमंत्री श्रम योगी मानधन योजना (पीएम-एसवाईएम)"
+},
+"aliases": [
+  "PM-SYM",
+  "PMSYM",
+  "PM Shram Yogi Maan-dhan",
+  "PM Shram Yogi Maandhan",
+  "Pradhan Mantri Shram Yogi Maan-dhan",
+  "Pradhan Mantri Shram Yogi Maandhan",
+  "Pradhan Mantri Shram Yogi Maandhan Yojana",
+  "Pradhan Mantri Shram Yogi Maan-Dhan Yojana",
+  "प्रधानमंत्री श्रम योगी मानधन योजना",
+  "प्रधानमंत्री श्रम योगी मान-धन योजना",
+  "पीएम श्रम योगी मानधन योजना",
+  "पीएम श्रम योगी मान-धन",
+  "पीएम-एसवाईएम",
+  "पीएमएसवाईएम",
+  "श्रम योगी मानधन योजना",
+  "श्रम योगी मान-धन योजना",
+  "असंगठित श्रमिक पेंशन योजना",
+  "unorganised workers pension scheme"
+],
+  "level": "central",
+  "state_code": null,
+  "ministry": "Ministry of Labour and Employment",
+  "categories": [
+    "pension"
+  ],
+  "target": {
+    "occupation": [],
+    "gender": null,
+    "min_age": 18,
+    "max_age": 40
+  },
+  "sections": {
+    "overview": "Government of India has introduced a pension scheme for unorganised workers namely Pradhan Mantri Shram Yogi Maan-dhan (PM-SYM) to ensure old age protection for Unorganised Workers.\nPM-SYM is a voluntary and contributory pension scheme on a 50:50 basis where prescribed age-specific contribution shall be made by the beneficiary and the matching contribution by the Central Government as per the chart.\nPM-SYM will be a Central Sector Scheme administered by the Ministry of Labour and Employment and implemented through Life Insurance Corporation of India and CSC eGovernance Services India Limited (CSC SPV). LIC will be the Pension Fund Manager and responsible for Pension pay out.",
+    "eligibility": "The unorganized workers mostly engaged as home based workers, street vendors, mid-day meal workers, head loaders, brick kiln workers, cobblers, rag pickers, domestic workers, washer men, rickshaw pullers, landless laborer's, own account workers, agricultural workers, construction workers, beedi workers, handloom workers, leather workers, audio- visual workers and similar other occupations whose monthly income is Rs 15,000/ per month or less and belong to the entry age group of 18-40 years. They should not be covered under New Pension Scheme (NPS), Employees' State Insurance Corporation (ESIC) scheme or Employees' Provident Fund Organisation (EPFO). Further, he/she should not be an income tax payer.\nNo separate proof of age or the income has to be given. Self Certification and providing of the Aadhaar number will be the basis for enrollment. However in case of any false declaration, may attract appropriate penalty.\nThere are no minimum educational qualifications necessary for joining the Scheme.",
+    "exclusions": "Under the scheme any worker who is covered under any statutory Social Security Scheme such as NPS, ESIC, EPFO and an income tax payee is not entitled to join the scheme.\nAfter the death of subscriber as well as his/her spouse, the entire corpus will be credited back to the fund.\nFamily pension is applicable only to spouse.",
+    "benefits": "(i) Minimum Assured Pension: Each subscriber under the PM-SYM, shall receive minimum assured pension of Rs 3000/- per month after attaining the age of 60 years.\n(ii) Family Pension: During the receipt of pension, if the subscriber dies, the spouse of the beneficiary shall be entitled to receive 50% of the pension received by the beneficiary as family pension. Family pension is applicable only to spouse.\n(iii) If a beneficiary has given regular contribution and died due to any cause (before age of 60 years), his/her spouse will be entitled to join and continue the scheme subsequently by payment of regular contribution or exit the scheme as per provisions of exit and withdrawal.\nMatching contribution by the Central Government: For example, if a person enters the scheme at an age of 29 years, he is required to contribute Rs 100/ – per month till the age of 60 years an equal amount of Rs 100/- will be contributed by the Central Government.\nThe applicants between the age group of 18 to 40 years will have to make monthly contributions ranging between Rs 55 to Rs 200 per month till they attain the age of 60.\nOn attaining the age of 60 years, the subscriber will get the assured monthly pension of Rs.3000/- with benefit of family pension, as the case may be.\nThere will be no administrative cost to the beneficiary as it is a purely Social Security Scheme of Government of India.",
+    "documents": "The subscriber will be required to have a mobile phone, savings bank account and Aadhaar number.\nHe/ She should possess Aadhaar card and Savings Bank Account / Jan Dhan account number with IFSC.\nThe beneficiary has to provide Aadhar card, savings bank passbook and a Self-Certified form along with consent form for auto-debit facility.",
+    "how_to_apply": "The eligible subscriber may visit the nearest Common Services Centres (CSC eGovernance Services India Limited (CSC SPV)) and get enrolled for PM-SYM using Aadhaar number and savings bank account/ Jan-Dhan account number on self-certification basis.\nThe enrolment will be carried out by all the Common Services Centres. The unorganized workers may visit their nearest CSC along with their Aadhaar Card and Savings Bank account passbook/Jandhan account and get registered themselves for the Scheme. Contribution amount for the first month shall be paid in cash for which they will be provided with a receipt.\nThe subscriber's contributions to PM-SYM shall be made through 'auto-debit' facility from his/ her savings bank account/ Jan- Dhan account. The subscriber is required to contribute the prescribed contribution amount from the age of joining PM-SYM till the age of 60 years.\nAll the branch offices of LIC, the offices of ESIC/EPFO and all Labour offices of Central and State Governments will facilitate the unorganized workers about the Scheme, its benefits and the procedure to be followed, at their respective centres."
+  },
+  "faq": [
+    {
+      "q": "How much is the monthly contribution under PM-SYM for each entry age?",
+      "a": "Entry age specific monthly contribution (superannuation age 60): member's monthly contribution / Central Govt's matching monthly contribution (Rs):\nAge 18: 55 / 55\nAge 19: 58 / 58\nAge 20: 61 / 61\nAge 21: 64 / 64\nAge 22: 68 / 68\nAge 23: 72 / 72\nAge 24: 76 / 76\nAge 25: 80 / 80\nAge 26: 85 / 85\nAge 27: 90 / 90\nAge 28: 95 / 95\nAge 29: 100 / 100\nAge 30: 105 / 105\nAge 31: 110 / 110\nAge 32: 120 / 120\nAge 33: 130 / 130\nAge 34: 140 / 140\nAge 35: 150 / 150\nAge 36: 160 / 160\nAge 37: 170 / 170\nAge 38: 180 / 180\nAge 39: 190 / 190\nAge 40: 200 / 200"
+    },
+    {
+      "q": "What are the exit and withdrawal provisions of PM-SYM?",
+      "a": "Considering the hardships and erratic nature of employability of these workers, the exit provisions of scheme have been kept flexible. Exit provisions are as under:\n(i) In case subscriber exits the scheme within a period of less than 10 years, the beneficiary's share of contribution only will be returned to him with savings bank interest rate.\n(ii) If subscriber exits after a period of 10 years or more but before superannuation age i.e. 60 years of age, the beneficiary's share of contribution along with accumulated interest as actually earned by fund or at the savings bank interest rate whichever is higher.\n(iii) If a beneficiary has given regular contributions and died due to any cause, his/ her spouse will be entitled to continue the scheme subsequently by payment of regular contribution or exit by receiving the beneficiary's contribution along with accumulated interest as actually earned by fund or at the savings bank interest rate whichever is higher.\n(iv) If a beneficiary has given regular contributions and become permanently disabled due to any cause before the superannuation age, i.e. 60 years, and unable to continue to contribute under the scheme, his/ her spouse will be entitled to continue the scheme subsequently by payment of regular contribution or exit the scheme by receiving the beneficiary's contribution with interest as actually earned by fund or at the savings bank interest rate whichever is higher.\n(v) After the death of subscriber as well as his/her spouse, the entire corpus will be credited back to the fund.\n(vi) Any other exit provision, as may be decided by the Government on advice of NSSB."
+    },
+    {
+      "q": "What happens in case of death before the start of pension?",
+      "a": "In such an event, if a beneficiary has given regular contribution and died due to any cause, his/her spouse will be entitled to join and continue the scheme subsequently by payment of regular contribution for the remaining period. On completion of the contribution period, the spouse will receive a monthly pension of Rs. 3000/-."
+    },
+    {
+      "q": "What is the mode of contribution?",
+      "a": "Primarily, the mode of contribution is on monthly basis by auto-debit. However, it will also have provisions of quarterly, half yearly and yearly contribution. First contribution is to be paid in cash at Common Service Centre."
+    },
+    {
+      "q": "What happens if a subscriber has not paid the contribution continuously?",
+      "a": "If a subscriber has not paid the contribution continuously he/she will be allowed to regularize his contribution by paying entire outstanding dues, along with penalty charges, if any, decided by the Government."
+    },
+    {
+      "q": "Whether nomination facility is there?",
+      "a": "Yes, under the scheme, nomination facility is available. Beneficiary can nominate any one as nominee under the scheme."
+    },
+    {
+      "q": "Whether any nomination facility (other than spouse) is available after the death of the beneficiary?",
+      "a": "Spouse, if living, will automatically be the beneficiary of family pension on information of death and production of death certificate."
+    },
+    {
+      "q": "What happens if the worker joins this Scheme as an Unorganized worker and he joins the organized sector, gets enrolled under EPFO and again comes back to the Unorganized sector?",
+      "a": "In case the worker moves from the unorganized sector to the organized sector, in such an event, the beneficiary can continue with scheme however the Govt. contribution will stop and the member will have to pay additional amount equal to the Govt. Share. Alternatively, he may withdraw his contribution with interest."
+    },
+    {
+      "q": "Where can I raise a grievance or get help about PM-SYM?",
+      "a": "To address any grievances related to the scheme, subscriber can contact at customer care number 1800 267 6888 which will be available on 24*7 basis. Web portal/ app will also have the facility for registering the complaints. The Maandhan portal also lists Helpline: 14434."
+    },
+    {
+      "q": "पीएम-एसवाईएम में मैंडेट पंजीकरण और ऑटो-डेबिट रिटर्न के क्या शुल्क हैं?",
+      "a": "पीएम-एसवाईएम के अंतर्गत यह सभी लाभार्थियों को सूचित किया जाता है:\nमैंडेट पंजीकरण के लिए कोई शुल्क नहीं है।\nबैंक खाते में अपर्याप्त राशि के कारण ऑटो-डेबिट रिटर्न के लिए पेनल्टी की राशि केवल रु. 10/- है।\nयदि पीएम एसवाईएम में योगदान और ऑटो डेबिट रिटर्न चार्ज की अनुमोदित राशि से अधिक अथवा इन शुल्कों के अलावा कोई शुल्क काटा जाता है या पूर्व में काटा गया है तो कृपया 14434 हेल्पडेस्क नंबर पर सूचित करें।"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.labour.gov.in/offerings/schemes-and-services/details/pm-sym-QTOzATMtQWa",
+      "title": "PM Shram Yogi Maan-dhan - Ministry of Labour & Employment",
+      "accessed": "2026-12-07"
+    },
+    {
+      "url": "https://maandhan.in/show_content.php?lang=1&level=1&ls_id=28&lid=28&page=6",
+      "title": "PM-SYM - Maandhan portal (Ministry of Labour & Employment)",
+      "accessed": "2026-12-07",
+      "allow_non_gov": true
+    },
+    {
+      "url": "https://maandhan.in/show_content.php?lang=1&level=1&ls_id=79&lid=63&page=74",
+      "title": "FAQs of PM-SYM - Maandhan portal (Ministry of Labour & Employment)",
+      "accessed": "2026-12-07",
+      "allow_non_gov": true
+    },
+    {
+      "url": "https://maandhan.in/",
+      "title": "Maandhan portal - Ministry of Labour & Employment",
+      "accessed": "2026-12-07",
+      "allow_non_gov": true
+    },
+    {
+      "url": "https://maandhan.in/show_content.php?lang=1&level=1&ls_id=107&lid=91&page=105",
+      "title": "PM-SYM Charges (bank charges notice) - Maandhan portal (Ministry of Labour & Employment)",
+      "accessed": "2026-12-07",
+      "allow_non_gov": true
+    }
+  ],
+  "last_verified": ""
+}
