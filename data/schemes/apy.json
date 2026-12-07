@@ -1,0 +1,171 @@
+{
+  "id": "apy",
+ "name": {
+  "en": "Atal Pension Yojana (APY)",
+  "hi": "अटल पेंशन योजना (एपीवाई)"
+},
+"aliases": [
+  "APY",
+  "Atal Pension Yojana",
+  "Atal Pension Scheme",
+  "Atal Pension",
+  "अटल पेंशन योजना",
+  "अटल पेंशन",
+  "एपीवाई",
+  "अटल पेंशन स्कीम",
+  "बुढ़ापे की पेंशन योजना",
+  "वृद्धावस्था पेंशन योजना",
+  "60 साल के बाद पेंशन",
+  "पांच हजार रुपये पेंशन योजना",
+  "Atal Pension Yojana Scheme",
+  "Atal Pension Scheme India"
+],
+  "level": "central",
+  "state_code": null,
+  "ministry": "Ministry of Finance (Department of Financial Services)",
+  "categories": [
+    "pension"
+  ],
+  "target": {
+    "occupation": [],
+    "gender": null,
+    "min_age": 18,
+    "max_age": 40
+  },
+  "sections": {
+    "overview": "Atal Pension Yojana (APY), is a voluntary pension scheme launched by the Government of India for all Citizens of India, especially the poor, the under-privileged and the workers in the unorganised sector.\nUnder the APY, a minimum guaranteed pension of Rs. 1,000/- or 2,000/- or 3,000/- or 4,000 or 5,000/- per month will start after attaining the age of 60 years, depending on the contributions made by the subscribers for their chosen pension amount.\nAPY is being administered by the Pension Fund Regulatory and Development Authority (PFRDA) under the overall administrative and institutional architecture of the National Pension System (NPS).\nThe Government launched the Atal Pension Yojana (APY) to encourage the workers in unorganized sector to voluntarily save for their retirement. The Scheme provides a defined pension, depending on the contribution and its period.\nThe minimum age of joining APY is 18 years and maximum age is 40 years. Therefore, minimum period of contribution by any subscriber under APY would be 20 years or more.",
+    "eligibility": "APY is open to all citizens of India who fulfil the following eligibility criteria:\n(i) The age of an individual should be between 18 and 40 years.\n(ii) He / She should have a savings bank account/ post office savings bank account.\n(iii) From 1st October, 2022, any Indian citizen who is or has been an income-tax payer under the Income-tax Act, 1961, as on the date of application will not be eligible to open a new APY account.\nA person can join APY till his/ her 40th birthday. For example, if person 'X' becomes 40 years old on 1st January 2023, then, he/she is eligible to join APY till 1st January 2023 and becomes ineligible from 2nd January 2023 to join the scheme.\nAn individual can open only one APY account. Multiple APY accounts are not permitted. However, all the eligible family members of the subscribers falling under the age bracket of 18-40 years can open their individual APY Account.",
+    "exclusions": "Yes, voluntary exit under APY before 60 years of age is permitted. On voluntary exit, the subscriber shall only be refunded the contributions made by him along with accrued income earned on his contributions (after deducting the account maintenance charges).\nIn the case of those subscribers who had joined the scheme before 31st March 2016 and had received Government Co-Contribution, they shall not receive the Government co-contribution and the accrued income earned on the same, if opted for Voluntary exit before 60 years.\nThe scheme is open to the Indian citizens only. Hence, if a subscriber becomes non-citizen of the country, the APY account will be closed and the net actual interest earned on his contributions (after deducting the account maintenance charges) will be refunded, whereas, the Government co-contribution, and the interest earned on the Government co-contribution, if provided, shall not be returned to such subscribers.\nA minor cannot open an APY account.",
+    "benefits": "(i) Central Government guaranteed minimum pension amount: Each subscriber under APY shall receive a Central Government guaranteed minimum pension of Rs.1000 per month or Rs.2000 per month or Rs.3000 per month or Rs.4000 per month or Rs.5000 per month, after the age of 60 years until death.\n(ii) Central Government guaranteed minimum pension amount to the spouse: After the subscriber's demise, the spouse of the subscriber shall be entitled to receive the same pension amount as that of the subscriber until the death of the spouse.\n(iii) Return of the pension wealth to the nominee of the subscriber: After the demise of both the subscriber and the spouse, the nominee of the subscriber shall be entitled to receive the pension wealth, as accumulated till age 60 of the subscriber.\nThe subscribers are required to contribute the prescribed contribution amount from the age of joining APY till age 60 to enjoy the triple benefits.\nThe minimum pension would be guaranteed by the Government, i.e., if the accumulated corpus based on contributions earns a lower than estimated return on investment and is inadequate to provide the minimum guaranteed pension, the Central Government would fund such inadequacy. Alternatively, if the returns on investment are higher, the subscribers would get enhanced pensionary benefits.\nOn completion of 60 years, the subscriber will get the guaranteed minimum monthly pension, or higher monthly pension, depending on the investment returns.\nIn case of death of the subscriber before 60 years:\nOption 1: In case of the death of the subscriber before 60 years, an option will be available to the spouse of the subscriber to continue contribution in the APY account of the subscriber (which can be maintained in the spouse's name) for the remaining vesting period of the deceased subscriber (till the original subscriber would have attained the age of 60 years). The spouse of the subscriber shall be entitled to receive a lifelong pension from this account. Such APY account would be in addition to the APY account which the spouse would be maintaining in his/ her own name, if any.\nOption 2: The entire accumulated corpus till date under APY will be returned to the spouse / nominee of the subscriber.\nIn case of unmarried subscribers, the entire corpus will be returned to the nominee of the subscriber.\nIn exceptional circumstances, i.e., in the event of the death of beneficiary or specified illnesses, as mentioned in the Pension Fund Regulatory and Development Authority (Exits and Withdrawals under the National Pension System) Regulations, 2015, before the age of 60 years, the accumulated pension wealth till date would be given to the nominee or the subscriber, as the case may be.\nTax benefits available under NPS scheme are also applicable to APY as per Notification No. 7 /2016, F.No.173/394/2015-ITA-I dated 19th Feb, 2016. The Subscriber opting for new tax regime, may refer the provisions of new tax regime.\nState Governments are enabled to provide additional voluntary co-contribution to APY subscribers of their State.",
+    "documents": "The savings bank account/ post office savings bank account is mandatory for joining APY.\nIt is mandatory to provide nomination and spouse details while opening of APY account.\nIt is desirable (not mandatory) to provide Aadhaar Number for proper identification of the subscriber at the time of enrolment. However, Aadhar details are to be submitted in due course of time, if not submitted at the time of enrolment.\nThe prospective applicants may provide a mobile number to the bank during their enrolments under APY to receive periodic updates on their APY account as well as on the scheme.",
+    "how_to_apply": "An APY account can be opened by filling out the APY Registration Form, which is available at bank branches and post offices. After filling it out, submit the form to the corresponding bank branch or post office.\nAlternatively, an interested subscriber can join online through eAPY.\nThe scheme is being implemented through Public Sector Banks, Private Banks, Regional Rural Banks, Small Finance Banks, Payments Banks, Co-operative Banks and Department of Posts.\nApproach the bank branch/ post office where the individual's savings bank account is held or open a savings account in bank or post office if the individual doesn't have one.\nSubscriber can join APY through a bank branch/post-office or through digital onboarding platform provided by banks.\nThe eligible individual can enrol under APY through e-APY wherein the individual's details are fetched as per Aadhar and individual submits the details through e-sign facility.\nThe contributions can be made at monthly / quarterly / half yearly intervals through auto debit facility from savings bank account/ post office savings bank account of the subscriber.\nTo draw the pension, the subscriber will submit the request to the associated bank/Post office branch for drawing the monthly pension. Upon successful submission and processing of the request, the subscriber will start receiving the monthly pension until death.\nVoluntary exit (Exit before 60 Years of age): For closure of APY accounts a duly filled \"Account Closure Form (Voluntary Exit)\" and other relevant documents are to be submitted to the concerned APY-SP branch. Subscriber should not close the savings bank account linked with APY account even though the APY account gets closed as the closure proceeds which the subscriber is due to receive, will be transferred to the APY linked savings bank account.\nExit due to Death: The claimant may submit the duly filled \"APY Closure Form (Death)\" along with a copy of the death certificate to the concerned APY-SP branch."
+  },
+  "faq": [
+    {
+      "q": "How much is the monthly contribution under APY for each age and pension amount?",
+      "a": "Monthly contribution (Rs.) by age at entry, for a minimum guaranteed pension of Rs. 1000 / 2000 / 3000 / 4000 / 5000 per month:\nAge 18 (vesting period 42 years): 42 / 84 / 126 / 168 / 210\nAge 19 (vesting period 41 years): 46 / 92 / 138 / 183 / 228\nAge 20 (vesting period 40 years): 50 / 100 / 150 / 198 / 248\nAge 21 (vesting period 39 years): 54 / 108 / 162 / 215 / 269\nAge 22 (vesting period 38 years): 59 / 117 / 177 / 234 / 292\nAge 23 (vesting period 37 years): 64 / 127 / 192 / 254 / 318\nAge 24 (vesting period 36 years): 70 / 139 / 208 / 277 / 346\nAge 25 (vesting period 35 years): 76 / 151 / 226 / 301 / 376\nAge 26 (vesting period 34 years): 82 / 164 / 246 / 327 / 409\nAge 27 (vesting period 33 years): 90 / 178 / 268 / 356 / 446\nAge 28 (vesting period 32 years): 97 / 194 / 292 / 388 / 485\nAge 29 (vesting period 31 years): 106 / 212 / 318 / 423 / 529\nAge 30 (vesting period 30 years): 116 / 231 / 347 / 462 / 577\nAge 31 (vesting period 29 years): 126 / 252 / 379 / 504 / 630\nAge 32 (vesting period 28 years): 138 / 276 / 414 / 551 / 689\nAge 33 (vesting period 27 years): 151 / 302 / 453 / 602 / 752\nAge 34 (vesting period 26 years): 165 / 330 / 495 / 659 / 824\nAge 35 (vesting period 25 years): 181 / 362 / 543 / 722 / 902\nAge 36 (vesting period 24 years): 198 / 396 / 594 / 792 / 990\nAge 37 (vesting period 23 years): 218 / 436 / 654 / 870 / 1087\nAge 38 (vesting period 22 years): 240 / 480 / 720 / 957 / 1196\nAge 39 (vesting period 21 years): 264 / 528 / 792 / 1054 / 1318\nAge 40 (vesting period 20 years): 291 / 582 / 873 / 1164 / 1454\nReturn of indicative corpus amount to the nominee: Rs. 1.7 Lakh / Rs. 3.4 Lakh / Rs. 5.1 Lakh / Rs. 6.8 Lakh / Rs. 8.5 Lakh respectively."
+    },
+    {
+      "q": "How much is the quarterly contribution under APY for each age and pension amount?",
+      "a": "Quarterly contribution (Rs.) by age at entry, for a minimum guaranteed pension of Rs. 1000 / 2000 / 3000 / 4000 / 5000 per month:\nAge 18 (vesting period 42 years): 127 / 254 / 381 / 507 / 634\nAge 19 (vesting period 41 years): 139 / 278 / 417 / 553 / 689\nAge 20 (vesting period 40 years): 151 / 302 / 453 / 598 / 749\nAge 21 (vesting period 39 years): 163 / 326 / 489 / 649 / 812\nAge 22 (vesting period 38 years): 178 / 353 / 535 / 707 / 882\nAge 23 (vesting period 37 years): 193 / 384 / 580 / 767 / 960\nAge 24 (vesting period 36 years): 211 / 420 / 628 / 837 / 1045\nAge 25 (vesting period 35 years): 230 / 456 / 683 / 909 / 1136\nAge 26 (vesting period 34 years): 248 / 495 / 743 / 988 / 1235\nAge 27 (vesting period 33 years): 272 / 538 / 809 / 1075 / 1347\nAge 28 (vesting period 32 years): 293 / 586 / 882 / 1172 / 1465\nAge 29 (vesting period 31 years): 320 / 640 / 960 / 1277 / 1598\nAge 30 (vesting period 30 years): 350 / 698 / 1048 / 1395 / 1743\nAge 31 (vesting period 29 years): 381 / 761 / 1145 / 1522 / 1903\nAge 32 (vesting period 28 years): 417 / 834 / 1250 / 1664 / 2081\nAge 33 (vesting period 27 years): 456 / 912 / 1368 / 1818 / 2271\nAge 34 (vesting period 26 years): 498 / 997 / 1495 / 1990 / 2489\nAge 35 (vesting period 25 years): 547 / 1093 / 1640 / 2180 / 2724\nAge 36 (vesting period 24 years): 598 / 1196 / 1794 / 2392 / 2990\nAge 37 (vesting period 23 years): 658 / 1317 / 1975 / 2627 / 3283\nAge 38 (vesting period 22 years): 725 / 1450 / 2174 / 2890 / 3612\nAge 39 (vesting period 21 years): 797 / 1595 / 2392 / 3183 / 3980\nAge 40 (vesting period 20 years): 879 / 1758 / 2636 / 3515 / 4391\nReturn of indicative corpus amount to the nominee: Rs. 1.7 Lakh / Rs. 3.4 Lakh / Rs. 5.1 Lakh / Rs. 6.8 Lakh / Rs. 8.5 Lakh respectively."
+    },
+    {
+      "q": "How much is the half-yearly contribution under APY for each age and pension amount?",
+      "a": "Half-yearly contribution (Rs.) by age at entry, for a minimum guaranteed pension of Rs. 1000 / 2000 / 3000 / 4000 / 5000 per month:\nAge 18 (vesting period 42 years): 256 / 512 / 769 / 1025 / 1281\nAge 19 (vesting period 41 years): 281 / 561 / 842 / 1116 / 1391\nAge 20 (vesting period 40 years): 305 / 610 / 915 / 1208 / 1513\nAge 21 (vesting period 39 years): 329 / 659 / 988 / 1312 / 1641\nAge 22 (vesting period 38 years): 360 / 714 / 1080 / 1428 / 1781\nAge 23 (vesting period 37 years): 390 / 775 / 1171 / 1550 / 1940\nAge 24 (vesting period 36 years): 427 / 848 / 1269 / 1690 / 2111\nAge 25 (vesting period 35 years): 464 / 921 / 1379 / 1836 / 2294\nAge 26 (vesting period 34 years): 500 / 1001 / 1501 / 1995 / 2495\nAge 27 (vesting period 33 years): 549 / 1086 / 1635 / 2172 / 2721\nAge 28 (vesting period 32 years): 592 / 1184 / 1781 / 2367 / 2959\nAge 29 (vesting period 31 years): 647 / 1293 / 1940 / 2581 / 3227\nAge 30 (vesting period 30 years): 708 / 1409 / 2117 / 2819 / 3520\nAge 31 (vesting period 29 years): 769 / 1537 / 2312 / 3075 / 3844\nAge 32 (vesting period 28 years): 842 / 1684 / 2526 / 3362 / 4204\nAge 33 (vesting period 27 years): 921 / 1842 / 2764 / 3673 / 4588\nAge 34 (vesting period 26 years): 1007 / 2013 / 3020 / 4020 / 5027\nAge 35 (vesting period 25 years): 1104 / 2209 / 3313 / 4405 / 5503\nAge 36 (vesting period 24 years): 1208 / 2416 / 3624 / 4832 / 6040\nAge 37 (vesting period 23 years): 1330 / 2660 / 3990 / 5308 / 6632\nAge 38 (vesting period 22 years): 1464 / 2928 / 4393 / 5839 / 7297\nAge 39 (vesting period 21 years): 1611 / 3221 / 4832 / 6430 / 8041\nAge 40 (vesting period 20 years): 1775 / 3551 / 5326 / 7101 / 8871\nReturn of indicative corpus amount to the nominee: Rs. 1.7 Lakh / Rs. 3.4 Lakh / Rs. 5.1 Lakh / Rs. 6.8 Lakh / Rs. 8.5 Lakh respectively."
+    },
+    {
+      "q": "Can an Income-tax payer open new APY account?",
+      "a": "No, from 1st October 2022, any citizen who is or has been an income-tax payer (Income-tax Act,1961), shall not be eligible to open new APY account."
+    },
+    {
+      "q": "Any effect on existing APY subscribers or subscribers joining APY on or before 30th September, 2022 who are income-tax payers?",
+      "a": "No. The subscribers, who have joined on or before 30th September, 2022, irrespective of their income tax payee status, are eligible to continue their Atal Pension Yojana account and make contributions for availing of benefits provided under the scheme."
+    },
+    {
+      "q": "Today a customer is a non-tax payer and post subscription he becomes Tax payer, can such subscriber continue with APY?",
+      "a": "Yes, the customer should not be an income-tax payer on the date of making an application for registration under APY. If on a later date, he or she becomes an income-tax payer then there shall not be any effect on their APY account. All such APY subscribers can continue their APY account and contributions to it for availing of benefits provided under the scheme."
+    },
+    {
+      "q": "If later on it is found that the customer is an Income-tax payer and his APY is to be closed. Will any penalty be levied on the customer in this regard?",
+      "a": "No. There will not be any penalty on the subscriber. However, the APY account of such subscriber shall be closed and accumulated pension wealth would be given back to the subscriber, as stipulated under the gazette notification dated 10th August 2022."
+    },
+    {
+      "q": "If the subscriber is Tax payer, can he/ she open the APY account in his/ her spouse's name?",
+      "a": "Yes, if the APY subscriber is an income taxpayer, his/her spouse who is not an income taxpayer and satisfies other eligibility conditions can open their APY account."
+    },
+    {
+      "q": "Whether an employee of Central/State Government or Public Sector Undertaking and/ or a NPS subscriber can subscribe to APY?",
+      "a": "Yes, any Indian citizen, who satisfies the eligibility conditions, can join APY irrespective of his/her employment status with Govt./Public Sector, for availing of benefits guaranteed by Government of India under the scheme. Further, an existing NPS subscriber can also subscribe to APY, if he/she meets the basic eligibility criteria, for availing benefits guaranteed by the Government of India under the scheme."
+    },
+    {
+      "q": "Whether NRI is eligible to open APY Account?",
+      "a": "Yes, any NRI who satisfies the eligibility conditions is eligible to open APY account."
+    },
+    {
+      "q": "Is there any provision of default nominee or blood relation?",
+      "a": "If the subscriber is unmarried they can nominate any other person as nominee but they have to provide spouse details after marriage. If married, the spouse will be the default nominee. The Aadhaar details of spouse and nominees may be provided."
+    },
+    {
+      "q": "What will happen if the contribution gets delayed?",
+      "a": "Subscriber will be charged overdue interest for the delayed period in case the APY contribution gets delayed beyond the due date. For each delayed monthly contribution, the Banks are required to collect Rs.1 of every Rs.100 contribution, or part thereof, per month. The overdue interest collected will be credited to the APY account of the subscriber and it will remain as part of the pension corpus of the subscriber."
+    },
+    {
+      "q": "What will happen if required or sufficient amount is not maintained in the savings bank account for contribution on the due date?",
+      "a": "In case of inadequate balance in the saving account of the subscriber till the last date of the month / last date of the first month in a quarter / last day of the first month in a half year, as the case may be, it will be treated as a default and contribution will have to be paid in the subsequent month along with overdue interest for delayed contributions. More than one monthly / quarterly / half yearly contribution can be recovered subject to the availability of the funds."
+    },
+    {
+      "q": "What will happen to APY account in case of non-contribution?",
+      "a": "An APY account never gets closed due to non-payment of contributions by the subscriber. Further, the subscriber can regularize his/ her account at any point of time by paying contributions for the overdue period along with the overdue interest. However, the deductions would continue to be made in the subscriber's APY account for account maintenance charges and other related charges on a periodic basis till it becomes zero."
+    },
+    {
+      "q": "Will there be any option to increase or decrease the monthly contribution for higher or lower pension amounts?",
+      "a": "Yes, a subscriber can opt to decrease or increase pension amount during the course of the accumulation phase, once a financial year. For subscribers who are of the age of 40 years and below, for upgrading the pension amount, the subscribers need not to pay the differential amount of contribution. As per the Refixation method, contribution is to be paid based on current age and new pension amount, whereas in the case of down gradation, the excess amount of contribution collected from the subscriber would be refunded to the subscribers along with the returns generated. For upgradation or down gradation, other than error cases, the subscribers would be required to pay a fee of Rs. 50, which will be shared equally by PoP-APY and CRA."
+    },
+    {
+      "q": "If I am an existing subscriber of APY, can I change my monthly auto debit facility to quarterly or half yearly as per my convenience?",
+      "a": "Yes, the subscriber can change the mode (monthly/ quarterly/half yearly) of auto debit facility once in a year."
+    },
+    {
+      "q": "What are the fee and charges involved in maintaining the APY account?",
+      "a": "Central Recordkeeping Agency (CRA): PRA opening charges Rs. 15; annual PRA maintenance cost per account Rs. 20; charge per transaction free. For upgradation or down gradation: Rs. 50 (shared equally by PoP and CRA)."
+    },
+    {
+      "q": "How the contributions are invested in APY?",
+      "a": "The contributions under APY are invested as per the investment guidelines prescribed by PFRDA for APY. The contributions thus collected are invested and the funds are managed by the Pension Funds namely SBI Pension Fund Pvt. Ltd, LIC Pension Fund Ltd and UTI Retirement Solution Ltd."
+    },
+    {
+      "q": "Will I get any statement of transactions?",
+      "a": "Yes, the physical statement of APY account will be provided to the subscribers annually at the registered address by CRA."
+    },
+    {
+      "q": "Is there any helpline number dedicated to APY where queries related to APY can be addressed?",
+      "a": "Yes, the Toll-Free Helpline numbers for APY are: PFRDA's toll free no. 1800-110-069 (For prospective subscribers); CRA's toll free no. 1800-889-1030 (For existing subscribers)."
+    },
+    {
+      "q": "Is migration from NPS Lite/ Swavalamban Scheme to APY possible?",
+      "a": "The Swavalamban/NPS Lite Subscribers between 18 to 40 years of age are eligible to migrate to APY. The eligible Swavalamban subscribers who wish to migrate to APY shall fill up the enrollment form for migration to APY and submit the same along with the copy of PRAN card to the nearest PoP-APY for registration. Also, the subscriber can use eAPY facility to opt for migrating from NPS Lite/ Swavalamban to APY."
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://financialservices.gov.in/atal-pension-yojana-apy",
+      "title": "Atal Pension Yojana (APY) - Department of Financial Services, Ministry of Finance",
+      "accessed": "2026-12-07"
+    },
+    {
+      "url": "https://pfrda.org.in/web/pfrda/schemes/atal-pension-yojana-apy",
+      "title": "Atal Pension Yojana (APY) - Pension Fund Regulatory and Development Authority (PFRDA)",
+      "accessed": "2026-12-07",
+      "allow_non_gov": true
+    },
+    {
+      "url": "https://www.npscra.proteantech.in/nsdl/faq/Final_APY_FAQs_English_18.10.2023.pdf",
+      "title": "Frequently Asked Questions - Atal Pension Yojana (APY FAQs, 18.10.2023)",
+      "accessed": "2026-12-07",
+      "allow_non_gov": true
+    },
+    {
+      "url": "https://www.npscra.proteantech.in/nsdl/scheme-details/APY_Subscriber_Information_Brochure-English.pdf",
+      "title": "Atal Pension Yojana (APY) - Subscriber Information Brochure (English), Protean CRA",
+      "accessed": "2026-12-07",
+      "allow_non_gov": true
+    },
+    {
+      "url": "https://www.npscra.proteantech.in/nsdl/scheme-details/APY_Subscriber_Information_Brochure-Hindi.pdf",
+      "title": "अटल पेंशन योजना (एपीवाई) - अभिदाता सूचना विवरणिका (Hindi brochure), Protean CRA",
+      "accessed": "2026-12-07",
+      "allow_non_gov": true
+    },
+    {
+      "url": "https://jansuraksha.gov.in/Files/APY/English/Rules.pdf",
+      "title": "Atal Pension Yojana notification, Ministry of Finance (DFS), F. No. 16/1/2015-PR, 16 October 2015",
+      "accessed": "2026-12-07"
+    },
+    {
+      "url": "https://jansuraksha.gov.in/Files/APY/English/Notification-APY-22.03.2016.pdf",
+      "title": "Atal Pension Yojana amendment notification, 22 March 2016 (spouse option to continue contribution)",
+      "accessed": "2026-12-07"
+    }
+  ],
+  "last_verified": "2026-12-07"
+}
