@@ -36,5 +36,26 @@ services:
     mem_limit: 384m
     restart: unless-stopped
 
+  rag-service:
+    build: ./rag-service
+    environment:
+      # A password with characters like @ : / must be URL-encoded here; letters and digits are fine.
+      DATABASE_URL: postgresql://${POSTGRES_USER:-saathi}:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}@db:5432/${POSTGRES_DB:-saathi}
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+    depends_on:
+      db:
+        condition: service_healthy
+    # Published on localhost only: the eval scripts and you can call it; the backend uses the service name.
+    ports:
+      - "127.0.0.1:8000:8000"
+    healthcheck:
+      # The slim image has no curl, so use Python's standard library to call /health.
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    mem_limit: 256m
+    restart: unless-stopped
+
 volumes:
   db-data:

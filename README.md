@@ -2,7 +2,7 @@
 
 Telegram bot that answers questions about Indian government schemes in Hindi and English, using only verified scheme data and citing official sources.
 
-Current state: the backend runs a Telegram **echo bot** (S1.2) on top of Postgres + pgvector with Flyway migrations, all started with Docker Compose (S1.3). A validator checks scheme data files (S2.1), and another checks the golden question set (S2.2). Questions are not answered yet.
+Current state: the backend runs a Telegram **echo bot** (S1.2) on top of Postgres + pgvector with Flyway migrations, all started with Docker Compose (S1.3). The Python **rag-service** runs with a `/health` endpoint that checks the database (S3.1). A validator checks scheme data files (S2.1), and another checks the golden question set (S2.2). Questions are not answered yet.
 
 ## Requirements
 - Java 21
@@ -21,7 +21,7 @@ notepad .env
 ```powershell
 docker compose up -d --build
 ```
-Expected: `db` becomes `healthy`, then `backend` starts. Check:
+Expected: `db` becomes `healthy`, then `backend` and `rag-service` start. Check:
 ```powershell
 docker compose ps
 ```
@@ -33,6 +33,15 @@ The log shows `Successfully applied 1 migration` on the first start (later start
 docker compose exec db psql -U saathi -d saathi -c "\dt"
 ```
 Expected: `app_user`, `chat_session`, `flyway_schema_history`, `query_log`, `scheme`, `scheme_chunk`, `user_profile`.
+
+Check the rag-service:
+```powershell
+Invoke-RestMethod http://localhost:8000/health
+```
+Expected: `status: ok, db: ok`. If the database is down it answers HTTP 503 with `status: degraded, db: error`, and recovers by itself once the database is back. Its logs are one JSON object per line:
+```powershell
+docker compose logs rag-service
+```
 
 Stop with `docker compose down` (data is kept in the `db-data` volume; `docker compose down -v` deletes it).
 
@@ -89,7 +98,22 @@ Run the Python tests:
 cd rag-service
 .\.venv\Scripts\python -m pytest
 ```
-Expected: `27 passed`.
+Expected: `40 passed`.
+
+## Run the rag-service outside Docker (for development)
+Start the database (`docker compose up -d db`), then:
+```powershell
+cd rag-service
+$env:DATABASE_URL = 'postgresql://saathi:<POSTGRES_PASSWORD from .env>@localhost:5432/saathi'
+.\.venv\Scripts\python -m uvicorn app.main:create_app --factory --port 8000
+```
+Expected log line: `"msg": "rag-service started"`. Without `DATABASE_URL` it stops at once with `ConfigError: DATABASE_URL is required`. Install the new packages first if your `.venv` predates S3.1: `.\.venv\Scripts\python -m pip install -r requirements-dev.txt`.
+
+| Env var | Default | Meaning |
+|---|---|---|
+| `DATABASE_URL` | *(required)* | Postgres URL. Compose builds it from the `POSTGRES_*` values. URL-encode characters like `@ : /` in the password. |
+| `LOG_LEVEL` | `INFO` | `DEBUG`, `INFO`, `WARNING` or `ERROR`. |
+| `DB_POOL_MAX` | `4` | Most database connections the service keeps open (1-20). |
 
 ## Golden question set
 `eval/golden.jsonl` holds the evaluation questions, one JSON object per line (format in `docs/PLAN.md`, section 6). The target is 60 questions: 30 Hindi, 30 English, with every scheme covered at least once. Every `expected_scheme_ids` entry must have a verified file in `data/schemes`, and every `must_include` value must appear in that scheme's data.

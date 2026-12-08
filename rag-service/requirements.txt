@@ -1,2 +1,8 @@
 # Runtime dependencies. Pin exact versions so every machine gets the same behaviour.
 pydantic==2.14.4
+# Web framework for /health, /ask, /retrieve (like Spring MVC) and the server that runs it (like embedded Tomcat).
+fastapi==0.165.2
+uvicorn==0.56.0
+# Postgres driver (like JDBC; "binary" ships the C library, no compiler needed) and its connection pool (like HikariCP).
+psycopg[binary]==3.3.10
+psycopg-pool==3.3.4

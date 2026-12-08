@@ -1,3 +1,5 @@
 # Development-only tools (tests). Includes the runtime dependencies too.
 -r requirements.txt
 pytest==9.2.0
+# Needed by FastAPI's TestClient, which calls the app in-process without a real server.
+httpx==0.29.0
