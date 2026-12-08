@@ -56,7 +56,7 @@ cd rag-service
 Expected: `27 passed`.
 
 ## Golden question set
-`eval/golden.jsonl` holds the evaluation questions, one JSON object per line (format in `docs/PLAN.md`, section 6). The target is 40 questions: 20 Hindi, 20 English. Every `expected_scheme_ids` entry must have a verified file in `data/schemes`, and every `must_include` value must appear in that scheme's data.
+`eval/golden.jsonl` holds the evaluation questions, one JSON object per line (format in `docs/PLAN.md`, section 6). The target is 60 questions: 30 Hindi, 30 English, with every scheme covered at least once. Every `expected_scheme_ids` entry must have a verified file in `data/schemes`, and every `must_include` value must appear in that scheme's data.
 
 Validate it (from the repository root, using the rag-service environment):
 ```powershell

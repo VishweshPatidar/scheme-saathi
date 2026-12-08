@@ -149,8 +149,8 @@ def test_empty_file_is_an_error(tmp_path, schemes):
 def test_incomplete_mix_only_warns(tmp_path, schemes):
     report = run(tmp_path, schemes, item())
     assert report.ok
-    assert "1 question(s); the target is 40" in report.warnings
-    assert "lang hi: 0 of 20" in report.warnings
+    assert "1 question(s); the target is 60" in report.warnings
+    assert "lang hi: 0 of 30" in report.warnings
 
 
 def test_main_exit_codes(tmp_path, schemes, capsys):

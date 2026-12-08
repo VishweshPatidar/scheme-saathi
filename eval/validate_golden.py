@@ -28,9 +28,9 @@ from pydantic import BaseModel, ConfigDict, Field, StringConstraints, Validation
 REPO_ROOT = Path(__file__).resolve().parent.parent
 
 # Targets from docs/PLAN.md section 6. Only used for warnings.
-TARGET_TOTAL = 40
-TARGET_LANG = {"hi": 20, "en": 20}
-TARGET_TYPE = {"lookup": 14, "discovery": 10, "eligibility": 8, "followup": 3, "no_answer": 5}
+TARGET_TOTAL = 60
+TARGET_LANG = {"hi": 30, "en": 30}
+TARGET_TYPE = {"lookup": 22, "discovery": 15, "eligibility": 12, "followup": 5, "no_answer": 6}
 
 # The bot rejects questions longer than this (PLAN section 7), so a longer golden question
 # could never be asked.
