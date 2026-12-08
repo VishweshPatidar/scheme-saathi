@@ -1,0 +1,95 @@
+{
+  "id": "pm-vishwakarma",
+  "name": {
+    "en": "PM Vishwakarma",
+    "hi": "पीएम विश्वकर्मा"
+  },
+  "aliases": [
+    "PM Vishwakarma",
+    "PM Vishwakarma Scheme",
+    "PM Vishwakarma Yojana",
+    "Pradhan Mantri Vishwakarma Scheme",
+    "PM Vishwakarma Kaushal Samman",
+    "Vishwakarma Yojana",
+    "Vishwakarma Scheme",
+    "Artisan Loan Scheme",
+    "पीएम विश्वकर्मा",
+    "पीएम विश्वकर्मा योजना",
+    "प्रधानमंत्री विश्वकर्मा योजना",
+    "विश्वकर्मा योजना"
+  ],
+  "level": "central",
+  "state_code": null,
+  "ministry": "Ministry of Micro, Small & Medium Enterprises",
+  "categories": [
+    "business",
+    "loans",
+    "skills"
+  ],
+  "target": {
+    "occupation": [
+      "artisan"
+    ],
+    "gender": null,
+    "min_age": 18,
+    "max_age": null
+  },
+  "sections": {
+    "overview": "PM Vishwakarma is a Central Sector Scheme launched by Ministry of Micro, Small and Medium Enterprises to provide holistic and end-to-end support to artisans and craftspeople through access to collateral free credit, skill training, modern tools, incentive for digital transactions and market linkage support.\nThe objectives of the scheme are as given below:\n1. To enable the recognition of artisans and craftspeople as Vishwakarma making them eligible to avail all the benefits under the Scheme.\n2. To provide skill upgradation to hone their skills and make relevant and suitable training opportunities available to them.\n3. To provide support for better and modern tools to enhance their capability, productivity, and quality of products.\n4. To provide the intended beneficiaries an easy access to collateral free credit and reduce the cost of credit by providing interest subvention.\n5. To provide incentives for digital transaction to encourage the digital empowerment of these Vishwakarmas.\n6. To provide a platform for brand promotion and market linkages to help them access new opportunities for growth.",
+    "eligibility": "An artisan or craftsperson working with hands and tools and engaged in one of the family-based traditional trades specified in Para 2.3, in the unorganized or informal sector, on self-employment basis, shall be eligible for registration under PM Vishwakarma.\nCarpenter (Suthar), Boat Maker, Armourer, Blacksmith (Lohar), Hammer and Tool Kit Maker, Locksmith, Goldsmith (Sunar), Potter (Kumhaar), Sculptor (Moortikar)/ stone carver / Stone breaker, Cobbler (Charmkar)/ Shoesmith/ Footwear artisan, Mason (Raajmistri), Basket Maker/ Basket Waver: Mat maker/ Coir Weaver/ Broom maker, Doll & Toy Maker (Traditional), Barber (Naai), Garland Maker (Malakaar), Washerman (Dhobi), Tailor (Darzi) and Fishing Net Maker.\nNote: (*) Also includes manufacture of Bronze, Brass, Copper, Dias, Utensils, Figurines, etc.\nThe minimum age of the beneficiary should be 18 years on the date of registration.\nThe beneficiary should be engaged in the trades concerned on the date of registration and should not have availed loans under similar credit-based schemes of Central Government or State Government for self-employment/ business development, e.g. PMEGP, PM SVANidhi, MUDRA, in the past 5 years. However, the beneficiaries of MUDRA and SVANidhi who have fully repaid their loan, will be eligible under PM Vishwakarma. This period of 5 years will be calculated from the date of sanction of the loan.\nThe registration and benefits under the Scheme shall be restricted to one member of the family. For availing benefits under the Scheme, a ‘family’ is defined as consisting of the husband, wife and unmarried children.",
+    "exclusions": "A person in government service and his/her family members shall not be eligible under the Scheme.\nA person who has availed PMEGP loan cannot apply for PM Vishwakarma. A person having outstanding PM SVanidhi or Mudra loan also can’t apply. However, those who have repaid PM SVanidhi or Mudra loans can apply for PM Vishwakarma.",
+    "benefits": "1. Recognition: Recognition as Vishwakarma through Certificate and ID Card\n2. Skilling:\na. Skill Verification followed by 5-7 days (40 hours) Basic Training\nb. Interested candidates can also enroll for 15 days (120 hours) Advanced Training\nc. Training Stipend: Rs 500 per day\n3. Toolkit Incentive: Rs 15,000 grant\n4. Credit Support:\na. Collateral free Enterprise Development Loans: Rs 1 lakh (First Tranche for 18 months repayment) & Rs 2 lakh (Second Tranche for 30 months repayment)\nb. Concessional Rate of Interest: 5% to be charged from the beneficiary with Interest Subvention cap of 8% to be paid by MoMSME\nc. Credit Guarantee fees to be borne by GoI\n5. Incentive for Digital Transaction: Re 1 per transaction for maximum upto100 transactions (monthly)\n6. Marketing Support: National Committee for Marketing (NCM) will provide services such as Quality Certification, Branding & Promotion, E-commerce linkage, Trade Fairs advertising, publicity and other marketing activities.\nThe PM Vishwakarma Certificate and ID Card will be provided digitally as well as in physical form to the beneficiaries.\nBoard and lodging during the training will be provided free of cost and wage compensation support will be provided in the form of Rs. 500 stipend per day.\nTraining stipend will be credited to the beneficiaries’ bank account through DBT mode after training completion and certification by MSDE.\nA toolkit incentive of upto Rs. 15,000 will be provided to the beneficiary after Skill Assessment at the start of Basic Training. The incentive will be disbursed to the beneficiaries through e-RUPI/ e-vouchers which can be utilized at designated centres to procure improved toolkits.\nThe beneficiary must have undergone Skill Assessment and completed Basic Training to be eligible to avail first tranche of credit support of upto Rs 1 lakh under the Scheme.\nThe second loan tranche will be available to beneficiaries who have availed the 1st tranche and maintained a standard loan account and have adopted digital transactions in their business or have undergone Advanced Training. They should have repaid the first loan tranche before availing the second tranche.\nNo collateral security is required.\nYes, the loans are eligible for guarantee coverage under the Scheme and the beneficiary is not required to pay any guarantee fee for the loans.\nNo prepayment penalty shall be charged from artisans and craftspeople after 6 months of loan disbursement.\nAn amount of Re. 1 per eligible digital transaction (upto maximum 100 eligible transactions monthly) will be credited to the beneficiary’s bank account in DBT mode through Aadhaar Payment Bridge System (APBS). Here, eligible transaction means a digital pay-out or receipt in the bank account of the beneficiary.",
+    "documents": "Documents or information: The beneficiary needs to produce documents like Aadhaar, mobile number, bank details, ration card for the registration.\nIn case of a beneficiary not having a ration card, he/she is required to produce Aadhaar numbers of all family members.\nIf beneficiary does not have bank account, they will be first required to open a bank account for which handholding shall be done by the CSC.\nAdditional documents or information: The beneficiaries may be required to provide additional documents or information as per the requirements prescribed by the MoMSME.",
+    "how_to_apply": "Any individual willing to avail the benefits of the Scheme, may register on the portal www.pmvishwakarma.gov.in.\nBesides the above, any eligible person, not covered under e-Shram database shall also be eligible to enrol in the Scheme by making an online application through CSCs or online self-application on the PM Vishwakarma Portal.\nThe beneficiary can apply either directly or with the help of the CSCs through Village Level Entrepreneurs (VLEs) or Enumerators.\nThere shall be no fee or charge for enrolment under PM Vishwakarma. The entire cost of enrolment through CSC, registration and issue of certificate/ID card under the Scheme shall be borne by the Government.\nAll registrations under PM Vishwakarma will be Aadhaar-based and the authentication will be through biometric. Notification to beneficiaries on disbursement of incentives will be done through SMS.\nThere will be a three-tier verification and approval process for the registration of beneficiaries:\nStage 1: Verification at Gram Panchayat or ULB level\nStage 2: Vetting and Recommendation by the District Implementation Committee\nStage 3: Approval by the Screening Committee\nYou can visit your nearest Common Service Centres, MSME-Development and Facilitation Offices (MSME-DFO) or District Industry Centres (DIC), and for resolving queries regarding the scheme. Also, you may write on pm-vishwakarma@dcmsme.gov.in"
+  },
+  "faq": [
+    {
+      "q": "I already have availed first tranche of loan under PM Vishwakarma. When will I be eligible for second tranche of loan?",
+      "a": "The second Loan Tranche of upto Rs. 2,00,000/- will be available to skilled beneficiaries who maintain a standard loan account and have adopted digital transactions in their business or have undergone Advanced Skill Training."
+    },
+    {
+      "q": "Can I receive the toolkits incentive without attending skill training programmes?",
+      "a": "No, a toolkit incentive of upto Rs. 15,000 will be provided to the beneficiary after Skill Verification at the start of Basic Training."
+    },
+    {
+      "q": "Can a government employee apply for PM Vishwakarma?",
+      "a": "No, neither a government employee, nor anyone in his family can apply for PM Vishwakarma"
+    },
+    {
+      "q": "How many members of a family can apply for PM Vishwakarma?",
+      "a": "Only one member from a family can apply for PM Vishwakarma."
+    },
+    {
+      "q": "Can a person who has availed PMEGP, PM SVanidhi or PM Mudra loan apply for PM Vishwakarma?",
+      "a": "A person who has availed PMEGP loan cannot apply for PM Vishwakarma. A person having outstanding PM SVanidhi or Mudra loan also can’t apply. However, those who have repaid PM SVanidhi or Mudra loans can apply for PM Vishwakarma."
+    },
+    {
+      "q": "Can a beneficiary of PM Vishwakarma apply for PMEGP?",
+      "a": "Yes but only upon repayment of the loan taken under PM Vishwakarma, a person can avail PMEGP."
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://pmvishwakarma.gov.in/",
+      "title": "PM Vishwakarma portal (Scheme Objectives, Eligibility Criteria, Eligible Trades, Scheme Benefits)",
+      "accessed": "2026-12-08"
+    },
+    {
+      "url": "https://pmvishwakarma.gov.in/Home/FAQ",
+      "title": "PM Vishwakarma - Frequently Asked Questions",
+      "accessed": "2026-12-08"
+    },
+    {
+      "url": "https://pmvishwakarma.gov.in/cdn/MiscFiles/eng_v30.0_PM_Vishwakarma_Guidelines_final.pdf",
+      "title": "PM Vishwakarma Scheme Guidelines (v30.0)",
+      "accessed": "2026-12-08"
+    }
+  ],
+  "enrolment": {
+    "status": "uncertain",
+    "evidence": "No. Of Applicants Successfully Registered (Target Already Achieved In September 2025)",
+    "source_url": "https://pmvishwakarma.gov.in/",
+    "checked": "2026-12-08"
+  },
+  "last_verified": "2026-12-08"
+}
