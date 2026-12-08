@@ -1,0 +1,66 @@
+{
+  "id": "kcc",
+  "name": {
+    "en": "Kisan Credit Card (KCC) Scheme",
+    "hi": "किसान क्रेडिट कार्ड योजना"
+  },
+  "aliases": [
+    "KCC",
+    "Kisan Credit Card",
+    "Kisan Credit Card Scheme",
+    "KCC loan",
+    "KCC Yojana",
+    "Kisan Credit Card Yojana",
+    "Flexi KCC",
+    "Farmer Credit Card",
+    "Crop Loan Card",
+    "Kisan Credit Card Loan",
+    "किसान क्रेडिट कार्ड",
+    "केसीसी",
+    "किसान क्रेडिट कार्ड योजना",
+    "केसीसी लोन",
+    "किसान क्रेडिट कार्ड ऋण"
+  ],
+  "level": "central",
+  "state_code": null,
+  "ministry": "Ministry Of Agriculture and Farmers Welfare",
+  "categories": [
+    "agriculture",
+    "loans"
+  ],
+  "target": {
+    "occupation": [
+      "farmer"
+    ],
+    "gender": null,
+    "min_age": null,
+    "max_age": null
+  },
+  "sections": {
+    "overview": "These Directions are issued with a view to laying down the framework for adequate and timely credit support from the banking system to be provided under the KCC Scheme to meet the working capital and investment credit needs of borrowers engaged in agriculture and allied activities, through a composite facility, requiring simple and standard procedure.\nThe Directions shall be applicable to loans sanctioned under the KCC Scheme with effect from January 01, 2027. Loans sanctioned prior to the said date shall continue to be governed by the extant guidelines till maturity / next renewal.\nThe Kisan Credit Card (KCC) Scheme, introduced in 1998, was designed to simplify and expedite farmers’ access to short-term institutional credit for crop production.\nThe revised KCC offers a RuPay-enabled card with flexible withdrawals, digital payments, and one-time documentation, making access to credit simple and efficient. It covers cultivation, post-harvest needs, allied, and non-farm activities, and is implemented through commercial, regional rural, and cooperative banks to ensure broad outreach.",
+    "eligibility": "The following shall be eligible to avail credit for working capital requirements for cultivation of crops:\n(1) Farmers (individual / joint borrowers), who are owner cultivators;\n(2) Tenant farmers, oral lessees, and sharecroppers; and\n(3) Self-Help Groups (SHGs) and Joint Liability Groups (JLGs) of farmers / cultivators including tenant farmers, oral lessees, and sharecroppers.\nThe following borrowers shall be eligible to avail credit for working capital requirements for allied activities.\n(1) Animal husbandry farmers, fishers, fish farmers and farmers (including tenant farmers and sharecroppers), undertaking allied activities as per para 8(2) as individual / joint borrowers; and\n(2) SHGs / JLGs of individuals as above.\n“Marginal farmer” means a farmer with landholding of up to one hectare.\n“Small farmer” means a farmer with landholding of more than one hectare and up to two hectares.",
+    "benefits": "Under the KCC Scheme, banks shall extend credit to eligible borrowers for their farming and other needs as indicated below in the form of a composite facility with a tenure of six years:\n(1) Short term credit requirements for cultivation of crops;\n(2) Short term credit requirements for allied activities\n(3) Post-harvest / post- production expenses;\n(4) Consumption requirements of farmer household;\n(5) Expenses for maintenance of assets related to agriculture and allied activities, soil testing, real time weather forecasts / other technological support services and organic / good agricultural practices or similar relevant certification;\n(6) Crop insurance, accident insurance, health insurance and asset insurance;\n(7) Produce marketing loans; and\n(8) Investment requirements for agriculture and allied activities.\nThe short-term component of the KCC limit for the purposes of crop cultivation and allied activities shall be in the nature of revolving cash credit facility. There shall be no restriction on the number of debits and credits.\nMarginal farmers shall also be eligible for a flexible credit limit of ₹10,000 to ₹50,000 (as Flexi KCC) as per assessment of the bank without relating it to the value of the land.\nBanks shall waive collateral security and margin requirements for agricultural loans including loans for allied activities up to ₹2 lakh per borrower.\nIn case of KCC loans against hypothecation of crops / stock and involving tie-up arrangements for recovery, banks may waive collateral security for loans up to a limit of ₹3 lakh.\nThe term-loan component shall be repayable within a period of six years depending on the type of activity / investment, as per the bank’s credit policy applicable for investment credit.\nProcessing fees, inspection charges and other charges shall be as per the bank’s policy on applicable charges and applicable regulatory guidelines, if any.\nIn 2025–26, the Government of India enhanced the Kisan Credit Card (KCC) lending limit, which includes:\nthe crop loan limit under MISS, which has been raised from Rs 3 lakh to Rs 5 lakh.\nthe credit limit for fisheries and allied activities has been increased from Rs 2 lakh to Rs 5 lakh\nShort-term agri-loans up to Rs 3 lakh are available at 7% interest, with an additional 3% subvention for timely repayment, reducing the effective rate to 4%.\nRisk Mitigation Support: To mitigate risks arising from natural calamities, interest is not charged for up to 1 year, extendable to 5 years in cases of severe disasters.",
+    "documents": "Application Form.\nTwo Passport Size Photographs.\nID proof such as Driving License / Aadhar Card / Voter Identity Card / Passport.\nAddress Proof such as Driving License, Aadhar Card.\nProof of landholding duly certified by the revenue authorities.\nCropping pattern (Crops grown) with acreage.\nAny other document as per sanction.\nBanks shall obtain a one-time documentation including land record / tenancy certificate / equivalent certificate as per their credit policy at the time of application for fresh loan.\nIn case of loans to sharecroppers and oral lessees, banks shall accept certificates provided by local administration / panchayati raj institutions regarding the cultivation of crops by such borrowers. Where there are difficulties in getting certification regarding identity and occupational status of sharecroppers and oral lessees, banks shall accept an affidavit submitted by such borrowers giving their occupational status (i.e., details of land tilled / crops grown), for loans up to ₹50,000.",
+    "how_to_apply": "A simplified one-page KCC application form has been introduced, with basic applicant details pre-filled from banks’ PM-KISAN records, and farmers are required to submit copies of land records and information on the crops cultivated.\nThe form is widely disseminated through national newspaper advertisements and made available for download on the websites of all Scheduled Commercial Banks (SCBs), the Department of Agriculture and Farmers Welfare (agricoop.gov.in), and the PM-KISAN portal (pmkisan.gov.in).\nCommon Service Centres (CSCs) have been authorized to assist in completing and digitally transmitting applications to the concerned bank branches, thereby expanding outreach.\nVisit the website of the bank you wish to apply for the kisan credit card scheme.\nFrom the list of options, choose the Kisan Credit Card.\nOn clicking the option of ‘Apply’, the website will redirect you to the application page.\nFill the form with the required details and click on ‘Submit’.\nOn doing so, an application reference number will be sent. If you are eligible, the bank will get back to you for the further process within 3-4 working days."
+  },
+  "faq": [],
+  "sources": [
+    {
+      "url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13522&Mode=0",
+      "title": "Reserve Bank of India [Commercial Banks - Kisan Credit Card (KCC) Scheme] Directions, 2026 (June 19, 2026)",
+      "accessed": "2026-12-08",
+      "allow_non_gov": true
+    },
+    {
+      "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2238004",
+      "title": "PIB Backgrounder: Kisan Credit Card: Fueling Growth in Agriculture (11 March 2026)",
+      "accessed": "2026-12-08"
+    },
+    {
+      "url": "https://www.myscheme.gov.in/schemes/kcc",
+      "title": "myScheme - Kisan Credit Card",
+      "accessed": "2026-12-08"
+    }
+  ],
+  "last_verified": "2026-12-08"
+}
