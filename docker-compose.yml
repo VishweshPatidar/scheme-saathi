@@ -1,0 +1,40 @@
+# Local stack for development and the private beta. Values come from .env (copy .env.example).
+#   docker compose up -d --build        start everything
+#   docker compose up -d db             only the database (for mvnw spring-boot:run or tests on the host)
+
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-saathi}
+      POSTGRES_USER: ${POSTGRES_USER:-saathi}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    # Published on localhost only, so the host can run the backend or rag-service outside compose.
+    ports:
+      - "127.0.0.1:5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    mem_limit: 256m
+    restart: unless-stopped
+
+  backend:
+    build: ./backend
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/${POSTGRES_DB:-saathi}
+      DB_USER: ${POSTGRES_USER:-saathi}
+      DB_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
+      TELEGRAM_POLL_TIMEOUT_S: ${TELEGRAM_POLL_TIMEOUT_S:-30}
+    depends_on:
+      db:
+        condition: service_healthy
+    mem_limit: 384m
+    restart: unless-stopped
+
+volumes:
+  db-data:

@@ -1,6 +1,15 @@
 spring:
   application:
     name: backend
+  datasource:
+    # Defaults match docker-compose.yml with the db port published on localhost.
+    # Inside compose, DB_URL points at the db service instead.
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/saathi}
+    username: ${DB_USER:saathi}
+    password: ${DB_PASSWORD:}
+  flyway:
+    # Migrations in src/main/resources/db/migration run at startup, before polling begins.
+    locations: classpath:db/migration
 
 saathi:
   telegram:
