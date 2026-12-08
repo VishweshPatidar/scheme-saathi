@@ -20,6 +20,8 @@ from pydantic import ValidationError
 from ingest.scheme_model import DEFAULT_DOMAIN_ALLOWLIST, Scheme
 
 STALE_AFTER = timedelta(days=180)
+# Enrolment can open or close at any time, so it gets a shorter re-check window.
+ENROLMENT_STALE_AFTER = timedelta(days=90)
 
 
 @dataclass
@@ -70,6 +72,16 @@ def validate_file(path: Path, today: date, domain_allowlist: tuple[str, ...], re
             f"{name}: last_verified {scheme.last_verified} is more than "
             f"{STALE_AFTER.days} days old; re-check the official source"
         )
+    if scheme.enrolment is not None:
+        checked = scheme.enrolment.checked
+        if checked > today:
+            report.errors.append(f"{name}: enrolment.checked {checked} is in the future")
+            return
+        if today - checked > ENROLMENT_STALE_AFTER:
+            report.warnings.append(
+                f"{name}: enrolment.checked {checked} is more than "
+                f"{ENROLMENT_STALE_AFTER.days} days old; re-check whether enrolment is open"
+            )
     report.schemes.append(scheme)
 
 

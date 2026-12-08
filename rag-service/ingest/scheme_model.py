@@ -95,6 +95,23 @@ class Source(StrictModel):
         return self
 
 
+class Enrolment(StrictModel):
+    """A warning that new applications may not be accepted right now.
+
+    Only for schemes where an official page says, or suggests, that enrolment is closed.
+    There is deliberately no "open" value: the data never promises that applications are accepted.
+    Leave the whole block out when nothing like that is known.
+    """
+
+    status: Literal["closed", "uncertain"]
+    # The exact official sentence this status rests on, so the status is never a guess.
+    evidence: NonEmpty
+    # Must be one of the scheme's sources (checked in Scheme below).
+    source_url: NonEmpty
+    # When you last checked the enrolment status; it changes faster than eligibility rules.
+    checked: date
+
+
 class Scheme(StrictModel):
     id: Annotated[str, StringConstraints(pattern=r"^[a-z0-9]+(-[a-z0-9]+)*$")]
     name: Name
@@ -107,6 +124,7 @@ class Scheme(StrictModel):
     sections: Sections
     faq: list[Faq] = []
     sources: Annotated[list[Source], Field(min_length=1)]
+    enrolment: Enrolment | None = None
     last_verified: date
 
     @field_validator("id", mode="before")
@@ -122,4 +140,11 @@ class Scheme(StrictModel):
             raise ValueError("state schemes need a state_code, e.g. 'MP'")
         if self.level == "central" and self.state_code is not None:
             raise ValueError("central schemes must have state_code: null")
+        return self
+
+    @model_validator(mode="after")
+    def enrolment_source_is_listed(self) -> "Scheme":
+        # The evidence must come from a page that is already cited and checked like the others.
+        if self.enrolment is not None and self.enrolment.source_url not in {s.url for s in self.sources}:
+            raise ValueError("enrolment.source_url must be one of the urls in sources")
         return self

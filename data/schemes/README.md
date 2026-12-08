@@ -32,6 +32,7 @@ Claude can draft a file from official pages you name. The draft is saved as `_dr
 | `sections.overview`, `exclusions`, `documents` | no | add when the source has them |
 | `faq` | no | only questions answered on an official page |
 | `sources` | yes, at least one | `https` URL on a `gov.in` or `nic.in` domain, page title, date you read it |
+| `enrolment` | no | only when an official page says or suggests new applications are **not** accepted: `status` (`closed` or `uncertain`), `evidence` (the exact official sentence), `source_url` (must be one of `sources`), `checked` (date you checked); a warning appears after 90 days. Leave it out otherwise |
 | `last_verified` | yes | date you last checked every fact; a warning appears after 180 days |
 
 ## Rules
