@@ -1,0 +1,73 @@
+{
+  "id": "pmjdy",
+  
+"name": {
+  "en": "Pradhan Mantri Jan-Dhan Yojana (PMJDY)",
+  "hi": "प्रधानमंत्री जन धन योजना"
+},
+"aliases": [
+  "PMJDY",
+  "Jan Dhan",
+  "Jan Dhan Yojana",
+  "Jan-Dhan Yojana",
+  "Pradhan Mantri Jan Dhan Yojana",
+  "Pradhan Mantri Jan-Dhan Yojana",
+  "PM Jan Dhan Yojana",
+  "Jan Dhan account",
+  "Jan Dhan khata",
+  "National Mission for Financial Inclusion",
+  "Jan Dhan bank account",
+  "Zero balance bank account",
+  "Basic savings bank account",
+  "Financial inclusion scheme",
+  "प्रधानमंत्री जन धन योजना",
+  "जन धन योजना",
+  "जनधन योजना",
+  "जन धन खाता",
+  "जनधन खाता",
+  "जीरो बैलेंस बैंक खाता",
+  "बिना न्यूनतम बैलेंस वाला खाता"
+],
+  "level": "central",
+  "state_code": null,
+  "ministry": "Ministry of Finance (Department of Financial Services)",
+  "categories": [
+    "banking"
+  ],
+  "target": {
+    "occupation": [],
+    "gender": null,
+    "min_age": null,
+    "max_age": null
+  },
+  "sections": {
+    "overview": "Pradhan Mantri Jan-Dhan Yojana (PMJDY) is National Mission for Financial Inclusion to ensure access to financial services, namely, a basic savings & deposit accounts, remittance, credit, insurance, pension in an affordable manner.\nObjective of \"Pradhan Mantri Jan-Dhan Yojana (PMJDY)\" is ensuring access to various financial services like availability of basic savings bank account, access to need based credit, remittances facility, insurance and pension to the excluded sections i.e. weaker sections & low income groups.\nThe plan also envisages channeling all Government benefits (from Centre / State / Local Body) to the beneficiaries accounts and pushing the Direct Benefits Transfer (DBT) scheme of the Union Government.\nIt has been decided to continue the flagship financial inclusion program (PMJDY), with focus on opening accounts from “every household to every adult”.",
+    "eligibility": "Under the scheme, a basic savings bank deposit (BSBD) account can be opened in any bank branch or Business Correspondent (Bank Mitra) outlet, by persons not having any other account.\nOne basic savings bank account is opened for unbanked person.\nAn overdraft (OD) facility up to Rs. 10,000 to eligible account holders is available.\nAge limit for availing OD facility to be revised from 18-60 years to 18-65 years.\nOD limit after satisfactory operations / credit history of 6 months",
+    "benefits": "One basic savings bank account is opened for unbanked person.\nThere is no requirement to maintain any minimum balance in PMJDY accounts.\nInterest is earned on the deposit in PMJDY accounts.\nRupay Debit card is provided to PMJDY account holder.\nAccident Insurance Cover of Rs.1 lakh (enhanced to Rs. 2 lakh to new PMJDY accounts opened after 28.8.2018) is available with RuPay card issued to the PMJDY account holders.\nAn overdraft (OD) facility up to Rs. 10,000 to eligible account holders is available.\nThere will not be any conditions attached for OD upto Rs 2,000.\nPMJDY accounts are eligible for Direct Benefit Transfer (DBT), Pradhan Mantri Jeevan Jyoti Bima Yojana (PMJJBY), Pradhan Mantri Suraksha Bima Yojana (PMSBY), Atal Pension Yojana (APY), Micro Units Development & Refinance Agency Bank (MUDRA) scheme.",
+    "how_to_apply": "Under the scheme, a basic savings bank deposit (BSBD) account can be opened in any bank branch or Business Correspondent (Bank Mitra) outlet, by persons not having any other account.\nNational Toll Free:- 1800 11 0001 1800 180 1111"
+  },
+  "faq": [],
+  "sources": [
+    {
+      "url": "https://pmjdy.gov.in/scheme",
+      "title": "Scheme Details - Pradhan Mantri Jan-Dhan Yojana, Department of Financial Services, Ministry of Finance",
+      "accessed": "2026-12-08"
+    },
+    {
+      "url": "https://pmjdy.gov.in/about",
+      "title": "About - Pradhan Mantri Jan-Dhan Yojana, Department of Financial Services, Ministry of Finance",
+      "accessed": "2026-12-08"
+    },
+    {
+      "url": "https://pmjdy.gov.in/files/E-Documents/Continuation_of_PMJDY.pdf",
+      "title": "Continuation of Pradhan Mantri Jan Dhan Yojana (PMJDY) - Department of Financial Services",
+      "accessed": "2026-12-08"
+    },
+    {
+      "url": "https://pmjdy.gov.in/files/financial-Literacy/Mission-Document/PDF/English.pdf",
+      "title": "Pradhan Mantri Jan-Dhan Yojana: A National Mission on Financial Inclusion (Mission Document, 2014) - Department of Financial Services",
+      "accessed": "2026-12-08"
+    }
+  ],
+  "last_verified": "2026-12-08"
+}
