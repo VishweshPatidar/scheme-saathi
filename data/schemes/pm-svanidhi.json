@@ -1,0 +1,75 @@
+{
+  "id": "pm-svanidhi",
+  "name": {
+  "en": "PM Street Vendor's AtmaNirbhar Nidhi (PM SVANidhi)",
+  "hi": "प्रधानमंत्री स्ट्रीट वेंडर्स आत्मनिर्भर निधि (पीएम स्वनिधि)"
+},
+"aliases": [
+  "PM SVANidhi",
+  "PM Svanidhi",
+  "SVANidhi",
+  "Svanidhi Yojana",
+  "PM Svanidhi Yojana",
+  "Pradhan Mantri Street Vendor's AtmaNirbhar Nidhi",
+  "PM Street Vendor's AtmaNirbhar Nidhi",
+  "Street Vendor Loan",
+  "Street Vendor Scheme",
+  "Rehri Patri Loan",
+  "Rehdi Patari Loan",
+  "Hawker Loan",
+  "PM SVANidhi Credit Card",
+  "PM SVANidhi Scheme",
+  "पीएम स्वनिधि",
+  "पीएम स्वनिधि योजना",
+  "प्रधानमंत्री स्वनिधि योजना",
+  "प्रधानमंत्री स्ट्रीट वेंडर्स आत्मनिर्भर निधि",
+  "स्ट्रीट वेंडर योजना",
+  "स्ट्रीट वेंडर लोन",
+  "रेहड़ी पटरी लोन",
+  "रेहड़ी-पटरी वालों के लिए ऋण योजना",
+  "फेरीवाले लोन योजना",
+  "फेरीवालों के लिए ऋण योजना",
+  "हॉकर्स लोन योजना"
+],
+  "level": "central",
+  "state_code": null,
+  "ministry": "Ministry of Housing and Urban Affairs, Government of India",
+  "categories": [
+    "loans",
+    "business"
+  ],
+  "target": {
+    "occupation": [
+      "street vendor"
+    ],
+    "gender": null,
+    "min_age": null,
+    "max_age": null
+  },
+  "sections": {
+    "overview": "In response, the Government of India introduced the Pradhan Mantri Street Vendor’s AtmaNirbhar Nidhi (PM SVANidhi) Scheme in June 2020—the first micro-credit program designed specifically for urban street vendors.\nRecognising the positive impact and widespread adoption of the scheme, the Government of India has approved the extension of the lending period till March 31, 2030.\nImplementation and monitoring of the scheme would be the joint responsibility of Ministry of Housing & Urban Affairs (MoHUA) and Department of Financial Services (DFS), with DFS being responsible for facilitating access to loans/ credit cards through banks/ financial institutions and their ground level functionaries.\nThe objective of the scheme is to address the vulnerabilities of the street vendors through a multi-pronged approach. This includes:\na) Recognition of Street Vendors;\nb) Financial Inclusion via working capital term loan in three tranches;\nc) Access to UPI linked credit card;\nd) Promote digital adoption;\ne) Capacity Building;\nf) Linkages to social security schemes;",
+    "eligibility": "The target beneficiaries of the scheme are street vendors vending in various city-regions. The State/ UTs may adopt suitable methodology for identifying eligible vendors to ensure comprehensive coverage.\nAs per Section 2(1)(l) of the Street Vendors (Protection of Livelihood and Regulation of Street Vending) Act, 2014, a ‘Street Vendor’ means a person engaged in vending of articles, goods, wares, food items or merchandise of everyday use or offering services to the general public, in a street, lane, side walk, footpath, pavement, public park or any other public place or private area, from a temporary built-up structure or by moving from place to place and includes hawker, peddler, squatter, and all other synonyms terms which may be local or region specific.\nThe scheme extends to all the States/UTs which have notified rules and schemes under Street Vendors (Protection of Livelihood and Regulation of Street Vending) Act,2014. Further, the scheme is extended to City-Region i.e., census towns, peri urban areas, etc in graded manner for providing scheme benefits seamlessly, so as to establish cities as “growth hubs”.\na) In statutory towns, the Certificate of Vending (CoV)/Identity Card/Letter of Recommendation (LoR) to the street vendors will be issued by TVC/ ULBs.\nb) For census towns and peri urban areas, the Letter of Recommendation (LoR) to the street vendors will be issued by Block Development Offices after due verification as per Annexure A.\nii. The vendor may be engaged in either seasonal or year-round vending activities.\niii. The vendor may operate as a mobile or stationary vendor.\niv. The vendor should be vending in the respective census town or peri-urban areas.\nUpon timely or early repayment of a tranche, vendors will be eligible for the next tranche of working capital term loans, with the enhanced limit.\nA UPI linked RuPay Credit Card will be available as an additional facility for PM SVANidhi beneficiaries who have successfully repaid their 2nd tranche loan and are eligible for 3rd tranche loan under the PM SVANidhi Scheme.",
+    "benefits": "SVs will be eligible for collateral free working capital term loan in three tranches:\n1. 1st tranche loan of up to ₹15,000 to be repaid in 12 months,\n2. 2nd tranche loan of up to ₹25,000 to be repaid in 18 months and\n3. 3rd tranche loan of up to ₹50,000 to be repaid in 36 months\nFor repayment before the scheduled date, no prepayment penalty will be charged from the vendor.\na) In case of Scheduled Commercial Banks, Cooperative Banks & SHG Banks, the rates will be as per their prevailing rates of interest.\nThe vendors, availing loan under the scheme, are eligible to get an interest subsidy at 7% per annum. The interest subsidy amount will be credited into the borrower’s account quarterly.\nSubsidy will only be considered in respect of accounts of borrowers, which are standard (non-NPA as per extant RBI guidelines) on respective claim dates and only for those months during which the account has remained standard in the concerned quarter. The interest subsidy is available up to March 31, 2033.\nThis card will be a domestic card and initially the credit limit will be ₹10,000 which will be gradually increased to ₹30,000, the card will be valid for a period of 5 years.\nTo enhance digital adoption, beneficiaries would be incentivized on following:\na. Any inward and outward digital transaction - up to ₹100 per month (₹1 per transaction) with maximum cashback of ₹1,200 per year in each tranche\nb. Wholesale digital purchases – up to ₹100 per quarter (@ ₹20 per transaction for 5 such transactions) for 4 quarters for conducting digital transactions on wholesale purchases of at least ₹2,000, with a maximum cashback of ₹400 per year\nThis component facilitates linkages of beneficiary families via socio-economic profiling to various existing Government of India welfare schemes, promoting their holistic development and socio-economic upliftment.\nIn order to improve visibility and provide a sense of identity, 'SVANidhi Beneficiary Parichay Board' (SBPB) will be provided to PM SVANidhi beneficiaries, which can be displayed at their vending place.",
+    "how_to_apply": "Follow 3 STEPs before starting the online Application Process:\n1. Understand the Loan Application requirements\n2. Make sure your mobile number is linked to your Aadhaar\n3. Check your eligibility status as per scheme rules\nThe scheme is available for beneficiaries belonging to only those States/UTs which have notified rules and scheme under Street Vendors (Protection of Livelihood and Regulation of Street Vending) Act, 2014.\nYou can check your survey status whether you have been covered in the survey carried out by Urban Local Bodies(ULB)/Municipalities or not and can save your Survey Reference Number(SRN) for future Reference.\nc) The verification and issuance of LoR shall be completed within 15 days of the submission of application.\ni. For census towns and peri urban areas, LoRs would be approved and issued by the Block Development Officer (BDO).\nUpon the issuance of the LOR by the BDO, the street vendor application will be automatically sent to the bank for further processing aligning to the operational guidelines of availing loans.\nResources Persons (RPs) such as Community Resource Persons, Interns etc may be engaged by the ULBs for providing hand-holding support to the street vendors.\nPM SVANidhi Credit Card for Applicants: Eligible street vendors who have fully repaid their second-term loan or have availed their third loan can now conveniently apply for the PM SVANidhi Credit Card directly through their portal login.\nVendor Mobility (ULB Transfer) facility is now available on PM SVANidhi to enable street vendors to update their ULB details in case of migration to another vending location.",
+    "documents": "a) In statutory towns, the Certificate of Vending (CoV)/Identity Card/Letter of Recommendation (LoR) to the street vendors will be issued by TVC/ ULBs.\n2. Make sure your mobile number is linked to your Aadhaar"
+  },
+  "faq": [],
+  "sources": [
+    {
+      "url": "https://pmsvanidhi.mohua.gov.in/",
+      "title": "PM SVANidhi - Home",
+      "accessed": "2026-12-08"
+    },
+    {
+      "url": "https://pmsvanidhi.mohua.gov.in/Default/ViewFile/?id=Scheme+Guidelines.pdf&path=MiscFiles",
+      "title": "PM SVANidhi Scheme Guidelines (Scheme Operational Guidelines)",
+      "accessed": "2026-12-08"
+    },
+    {
+      "url": "https://pmsvanidhi.mohua.gov.in/Home/WhatsNew",
+      "title": "PM SVANidhi - What's New",
+      "accessed": "2026-12-08"
+    }
+  ],
+  "last_verified": "2026-12-08"
+}
