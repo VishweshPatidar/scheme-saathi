@@ -1,0 +1,133 @@
+{
+  "id": "pmmy",
+  
+"name": {
+  "en": "Pradhan Mantri MUDRA Yojana (PMMY)",
+  "hi": "प्रधानमंत्री मुद्रा योजना"
+},
+"aliases": [
+  "PMMY",
+  "MUDRA",
+  "MUDRA loan",
+  "Mudra Yojana",
+  "Pradhan Mantri Mudra Yojana",
+  "PM Mudra Yojana",
+  "Mudra business loan",
+  "Micro business loan",
+  "Small business loan under MUDRA",
+  "Shishu loan",
+  "Kishor loan",
+  "Kishore loan",
+  "Tarun loan",
+  "Tarun Plus loan",
+  "MUDRA Card",
+  "Micro Units Development & Refinance Agency",
+  "प्रधानमंत्री मुद्रा योजना",
+  "मुद्रा योजना",
+  "मुद्रा ऋण",
+  "मुद्रा लोन",
+  "पीएमएमवाई",
+  "मुद्रा बिजनेस लोन",
+  "छोटे व्यवसाय के लिए मुद्रा लोन",
+  "शिशु ऋण",
+  "किशोर ऋण",
+  "तरुण ऋण",
+  "तरुण प्लस ऋण"
+],
+  "level": "central",
+  "state_code": null,
+  "ministry": "Micro Units Development & Refinance Agency Ltd. (MUDRA), set up by Government of India",
+  "categories": [
+    "business",
+    "loans"
+  ],
+  "target": {
+    "occupation": [],
+    "gender": null,
+    "min_age": null,
+    "max_age": null
+  },
+  "sections": {
+    "overview": "Pradhan Mantri MUDRA Yojana (PMMY) is a scheme launched by the Hon’ble Prime Minister on April 8, 2015 for providing loans up to 10 lakh (20 lakh for those entrepreneurs who have availed and successfully repaid previous loans under the ‘Tarun’ category) to the non-corporate, non-farm small/micro enterprises. These loans are classified as MUDRA loans under PMMY.\nThese loans are given by Commercial Banks, RRBs, Small Finance Banks, MFIs and NBFCs.\nMUDRA is a refinancing Institution. MUDRA does not lend directly to the micro entrepreneurs / individuals.\nMUDRA which stands for Micro Units Development and Refinance Agency Ltd is a refinance agency and not a direct lending institution.",
+    "eligibility": "Any Indian Citizen who has a business plan for a non-farm income generating activity such as manufacturing, processing, trading or service sector whose credit need is up to 20 lakh can approach either a Bank, MFI or NBFC for availing of MUDRA loans under PMMY. The usual terms and conditions of the lending agency may have to be followed for availing of loans under PMMY.\nAny individual including women, proprietary concern, partnership firm, private limited company or any other entity are eligible applicant under PMMY loans, whose loan requirement is up to 20 lakh.\nAny Indian Citizen, who is eligible to avail of loan and has a business plan for income generating activity, can avail of MUDRA loan. The loan proposal should be for setting up of a new/upgrading an existing Micro business enterprises in the manufacturing, processing, trading and service sector.\nTarun Plus : covering loans above 10 lakh to 20 lakh (for those entrepreneurs who have availed and successfully repaid previous loans under the ‘Tarun’ category).\nThe primary requirement for availing a MUDRA loan is to be an income generating activity under manufacturing, processing, trading and service sector as well as agri-allied activities and the loan amount is up to 20 lakh.\nMudra loan is extended for a variety of purposes which result in income generation and employment creation. The loans are extended mainly for:\nBusiness loan for Vendors, Traders, Shopkeepers and other Service Sector activities\nWorking capital loan through MUDRA Cards\nEquipment Finance for Micro Units\nTransport Vehicle loans for commercial use only\nLoans for agri-allied non-farm income generating activities, e.g. pisciculture. bee keeping, poultry farming, etc.\nTractors, tillers as well as two wheelers used for commercial purposes only.",
+    "exclusions": "'Activities allied to agriculture', e.g. pisciculture, bee keeping, poultry, livestock-rearing, grading, sorting, aggregation agro industries, diary, fishery, agri-clinics and agribusiness centres, food & agro-processing, etc.(excluding crop loans, land improvement such as canal, irrigation and wells) and services supporting these, which promote livelihood or are income generating shall be eligible for coverage under PMMY\nTransport Vehicle loans for commercial use only\nThere is no subsidy for the loan given under PMMY. However, if the loan proposal is linked to some Government scheme, wherein the Govt. if providing capital subsidy, it will be eligible under PMMY also",
+    "benefits": "Shishu : covering loans upto 50,000/-\nKishor : covering loans above 50,000/- and upto 5 lakh\nTarun : covering loans above 5 lakh and upto 10 lakh\nTarun Plus: covering loans above 10 lakh and upto 20 lakh\nMicro units, most of the times, are unable to provide the comfort of collateral. Hence, MUDRA loans, i.e., loans up to 20 lakh, have been made collateral free, as per the RBI norms in this regard.\nTo mitigate the issue of collateral and to provide comfort to the lending institutions, a Credit Guarantee Product is extended by creation of a Fund called Credit Guarantee Fund for Micro Units [CGFMU]. All eligible micro-loans sanctioned since April 08, 2015 are covered under the above guarantee.\nIn order to encourage women entrepreneurs, the financing Banks/NBFCs/MFIs may consider extending additional facilities, including interest reduction on their loan.\nMUDRA Card is a debit card issued against the MUDRA loan account, for working capital portion of the loan.\nThe borrower can make use of MUDRA Card in multiple drawals and credits, so as to manage the working capital limit in cost-efficient manner and keep the interest burden minimum.\nMUDRA Card can be operated across the country for withdrawal of cash from any ATM / micro ATM and also make payment through any Point of Sale machines.\nThe interest rates are deregulated and the banks have been advised to charge reasonable interest rates within the overall RBI guidelines.",
+    "how_to_apply": "The borrower can approach any of the lending institutions mentioned above or can apply online through this portal www.udyamimitra.in .\nMudra loans under Pradhan Mantri Mudra Yojana (PMMY) can be availed of from nearby branch office of a bank, NBFC, MFIs etc.\nBorrowers can also now file online application for MUDRA loans on Udyamimitra portal (www.udyamimitra.in).\nIn respect of Shishu category, a one page application format has been designed which has been posted in MUDRA website. In respect of Kishor, Tarun and Tarun Plus category, a three page indicative application format has been designed and the same is also posted in MUDRA website.\nFor Shishu loans, normally the turn-around-time for processing the loan proposals on receipt of complete information is 7 to 10 days.\nNote: There are no agents or middleman engaged by MUDRA for availing of Mudra Loans. The borrowers are advised to keep away from persons posing as Agents/ facilitators of MUDRA/PMMY.",
+    "documents": "The terms and conditions of the loan will be governed by the rules of the lending institution and the broad guidelines of RBI. The guidance regarding the documents needed may be obtained from any of the lending institutions in your locality.\nPAN card is not compulsory to avail PMMY loans. However, the borrower may have to satisfy the KYC requirements of the financing institutions.\nGenerally, IT returns are not insisted for small value loans. However, the requirement of documents will be advised by the concerned lending institutions based on their internal guidelines and policies."
+  },
+  "faq": [
+    {
+      "q": "Is there any subsidy under PMMY?",
+      "a": "There is no subsidy for the loan given under PMMY. However, if the loan proposal is linked to some Government scheme, wherein the Govt. if providing capital subsidy, it will be eligible under PMMY also"
+    },
+    {
+      "q": "What is the rate of interest on MUDRA loans?",
+      "a": "The interest rates are deregulated and the banks have been advised to charge reasonable interest rates within the overall RBI guidelines."
+    },
+    {
+      "q": "Is there any requirement for a life insurance for MUDRA scheme?",
+      "a": "Life insurance is not mandatory for loans under PMMY. However, the terms and conditions of lending under PMMY are based on the lending policy of the respective lending institution."
+    },
+    {
+      "q": "Is obtention of PAN card a must to avail PMMY loans?",
+      "a": "PAN card is not compulsory to avail PMMY loans. However, the borrower may have to satisfy the KYC requirements of the financing institutions."
+    },
+    {
+      "q": "If the lending institutions do not give PMMY loans, what can I do to get it?",
+      "a": "The matter may be escalated within the respective bank’s higher authorities. The applicant can also approach another bank or NBFC/MFI operating in the area for the loan requirement."
+    },
+    {
+      "q": "What is the grievance mechanism available against bank officials, in the event of non sanction of loan?",
+      "a": "Any grievance against non-consideration of MUDRA loan can be registered with the higher authorities in the respective Bank like Regional Manager/Zonal Manager of the Bank, provided there is any lapse from the bank officials in sanctioning the loan."
+    },
+    {
+      "q": "Where should complaint against the bank be made when bank demand security/collateral for loans under PMMY?",
+      "a": "Compliant against any bank branch can be registered with the Regional Office/Zonal Office/Head office of the respective bank. The details of the Grievance Redressal Mechanism of each bank will be available at the Bank branch."
+    },
+    {
+      "q": "Can U elaborate on the details of security to be deposited for MUDRA loans?",
+      "a": "As per the recommendations of the Working Group constituted by RBI for reviewing the Credit Guarantee Schemes for Micro Small Enterprises and accepted by RBI, Banks have been mandated not to insist for collateral security in the case of loans upto 20 lakh extended to the units in the Micro Small Enterprises sector."
+    },
+    {
+      "q": "Are MUDRA loans available for purchase of CNG Tempo/Taxi?",
+      "a": "MUDRA loans would be available for purchase of CNG Tempo/Taxi, in case the applicant intends to use the vehicle for commercial purposes."
+    },
+    {
+      "q": "Is Khadi activity eligible under PMMY loans?",
+      "a": "Yes. MUDRA loans are applicable for any activity which results in income generation. As Khadi is one of the eligible activities under Textile sector and in case MUDRA loans are taken for income generation, the same can be covered."
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.mudra.org.in/",
+      "title": "MUDRA - Home",
+      "accessed": "2026-12-08",
+      "allow_non_gov": true
+    },
+    {
+      "url": "https://www.mudra.org.in/AboutUs/Vision",
+      "title": "MUDRA - Vision",
+      "accessed": "2026-12-08",
+      "allow_non_gov": true
+    },
+    {
+      "url": "https://www.mudra.org.in/AboutUs/Genesis",
+      "title": "MUDRA - Genesis",
+      "accessed": "2026-12-08",
+      "allow_non_gov": true
+    },
+    {
+      "url": "https://www.mudra.org.in/Offerings",
+      "title": "MUDRA - Offerings",
+      "accessed": "2026-12-08",
+      "allow_non_gov": true
+    },
+    {
+      "url": "https://www.mudra.org.in/FAQ",
+      "title": "MUDRA - FAQ",
+      "accessed": "2026-12-08",
+      "allow_non_gov": true
+    }
+  ],
+  "last_verified": "2026-12-08"
+}
