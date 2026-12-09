@@ -2,7 +2,7 @@
 
 Telegram bot that answers questions about Indian government schemes in Hindi and English, using only verified scheme data and citing official sources.
 
-Current state: the backend runs a Telegram **echo bot** (S1.2) on top of Postgres + pgvector with Flyway migrations, all started with Docker Compose (S1.3). The Python **rag-service** runs with a `/health` endpoint that checks the database (S3.1). A validator checks scheme data files (S2.1), and another checks the golden question set (S2.2). Questions are not answered yet.
+Current state: the backend runs a Telegram **echo bot** (S1.2) on top of Postgres + pgvector with Flyway migrations, all started with Docker Compose (S1.3). The Python **rag-service** runs with a `/health` endpoint that checks the database (S3.1), and a loader puts the verified schemes and their embeddings into Postgres (S3.2). A validator checks scheme data files (S2.1), and another checks the golden question set (S2.2). Questions are not answered yet.
 
 ## Requirements
 - Java 21
@@ -98,7 +98,45 @@ Run the Python tests:
 cd rag-service
 .\.venv\Scripts\python -m pytest
 ```
-Expected: `40 passed`.
+Expected: `68 passed, 9 skipped`. The 9 loader tests need a database and are skipped without one (see below).
+
+To also run the loader tests against the compose database (`docker compose up -d db` first):
+```powershell
+cd rag-service
+$env:TEST_DATABASE_URL = 'postgresql://saathi:<POSTGRES_PASSWORD from .env>@localhost:5432/saathi'
+.\.venv\Scripts\python -m pytest
+```
+Expected: `77 passed`. These tests use their own throwaway schema, so your loaded data is not touched.
+
+## Load schemes into the database (embeddings)
+The loader cuts each scheme into small pieces ("chunks", one per section and FAQ), asks the embedding model for a list of numbers that captures each piece's meaning, and stores both in Postgres. Search (S3.3) compares a question's numbers with these.
+
+One-time: get a free API key at [Google AI Studio](https://aistudio.google.com/) and put it in `.env` as `EMBEDDING_API_KEY=...`. Then:
+```powershell
+docker compose up -d db backend          # backend creates the tables (Flyway), once
+docker compose build rag-service
+docker compose run --rm rag-service python -m ingest.load /data/schemes --dry-run
+docker compose run --rm rag-service python -m ingest.load /data/schemes
+```
+Expected: the dry run prints `DRY RUN (nothing written) schemes=19 changed=19 chunks=276 embedded=276 deleted=0 pruned=0`. The real run takes about 3 minutes, because it waits now and then to stay under the free tier's per-minute limit (you see `waited 50s for the provider's per-minute limit`), then prints the same counts without the prefix. **Run it again**: `changed=0 ... embedded=0`, because only new or edited chunks are sent to the provider. After you edit one section of one file, the next run shows `changed=1 ... embedded=1`.
+
+Check the database:
+```powershell
+docker compose exec db psql -U saathi -d saathi -c "select count(*) from scheme_chunk"
+```
+Expected: `276`.
+
+- `--prune` also deletes schemes whose file you removed (without it you get a `WARN` naming them).
+- Without a key the loader stops with `ERROR EMBEDDING_API_KEY is required`. If the provider fails (quota, network), it prints `FAILED embedding provider: ...` and `Saved before the failure: ...`. Schemes finished before the failure are kept, so running it again later continues from there.
+
+| Env var | Default | Meaning |
+|---|---|---|
+| `EMBEDDING_API_KEY` | *(required, except `--dry-run`)* | Provider API key. Only in `.env`, never committed. |
+| `EMBEDDING_BASE_URL` | Gemini's OpenAI-compatible URL | Any OpenAI-compatible API. |
+| `EMBEDDING_MODEL` | `gemini-embedding-2` | Changing it re-embeds every chunk on the next run. |
+| `EMBEDDING_DIM` | `768` | Numbers per vector; must match `vector(768)` in the database. |
+| `EMBEDDING_TIMEOUT_S`, `EMBEDDING_MAX_RETRIES` | `15`, `2` | Per-request timeout, and retries on 429/5xx/timeouts. |
+| `EMBEDDING_MAX_TEXTS_PER_MIN`, `EMBEDDING_MAX_TOKENS_PER_MIN` | `80`, `24000` | Pacing: 80% of the free tier (100 texts and 30K tokens per minute). Gemini counts **every text** as one request, even inside a batch. |
 
 ## Run the rag-service outside Docker (for development)
 Start the database (`docker compose up -d db`), then:

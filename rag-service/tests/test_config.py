@@ -2,7 +2,7 @@
 
 import pytest
 
-from app.config import ConfigError, Settings
+from app.config import GEMINI_OPENAI_BASE_URL, ConfigError, EmbeddingSettings, Settings
 
 URL = "postgresql://saathi:secret@localhost:5432/saathi"
 
@@ -46,3 +46,33 @@ def test_pool_size_out_of_range_is_an_error(value):
 
 def test_repr_hides_the_password():
     assert "secret" not in repr(Settings.from_env({"DATABASE_URL": URL}))
+
+
+def test_embedding_defaults_point_at_gemini():
+    settings = EmbeddingSettings.from_env({"EMBEDDING_API_KEY": "k"})
+
+    assert settings.base_url == GEMINI_OPENAI_BASE_URL
+    assert settings.model == "gemini-embedding-2"
+    assert settings.dim == 768  # must match vector(768) in V1__init.sql
+
+
+def test_embedding_key_required_except_for_dry_run():
+    with pytest.raises(ConfigError, match="EMBEDDING_API_KEY is required"):
+        EmbeddingSettings.from_env({})
+
+    assert EmbeddingSettings.from_env({}, require_key=False).api_key == ""
+
+
+def test_embedding_bad_values_are_all_reported():
+    env = {"EMBEDDING_API_KEY": "k", "EMBEDDING_DIM": "abc", "EMBEDDING_MAX_RETRIES": "9",
+           "EMBEDDING_BASE_URL": "http://insecure", "EMBEDDING_DOC_TEMPLATE": "no placeholder"}
+
+    with pytest.raises(ConfigError) as err:
+        EmbeddingSettings.from_env(env)
+
+    for name in ("EMBEDDING_DIM", "EMBEDDING_MAX_RETRIES", "EMBEDDING_BASE_URL", "EMBEDDING_DOC_TEMPLATE"):
+        assert name in str(err.value)
+
+
+def test_embedding_repr_hides_the_key():
+    assert "secret-key" not in repr(EmbeddingSettings.from_env({"EMBEDDING_API_KEY": "secret-key"}))

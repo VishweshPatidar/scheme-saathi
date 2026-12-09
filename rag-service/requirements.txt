@@ -6,3 +6,5 @@ uvicorn==0.56.0
 # Postgres driver (like JDBC; "binary" ships the C library, no compiler needed) and its connection pool (like HikariCP).
 psycopg[binary]==3.3.10
 psycopg-pool==3.3.4
+# HTTP client for the AI provider (like Spring's RestClient). Also used by FastAPI's TestClient in tests.
+httpx==0.29.0

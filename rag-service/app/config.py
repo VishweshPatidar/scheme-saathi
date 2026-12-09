@@ -53,3 +53,76 @@ class Settings:
     def __repr__(self) -> str:
         # Never print the database password, even by accident in a log or traceback.
         return f"Settings(database_url='<hidden>', log_level='{self.log_level}', db_pool_max={self.db_pool_max})"
+
+
+GEMINI_OPENAI_BASE_URL = "https://generativelanguage.googleapis.com/v1beta/openai/"
+# gemini-embedding-2 has no task_type setting; Google's docs say to put the task in the text instead.
+# A document is embedded as "title: ... | text: ...". Another provider may need a different template.
+DEFAULT_DOC_TEMPLATE = "title: {title} | text: {text}"
+
+
+def _number(env: Mapping[str, str], key: str, default: str, kind: type, low: float, high: float,
+            problems: list[str]):
+    """Read one numeric setting, or add a readable problem and return None."""
+    raw = env.get(key, default).strip()
+    try:
+        value = kind(raw)
+    except ValueError:
+        value = None
+    if value is None or not low <= value <= high:
+        problems.append(f"{key} must be a number from {low} to {high} (got '{raw}')")
+        return None
+    return value
+
+
+@dataclass(frozen=True)
+class EmbeddingSettings:
+    """How to reach the embedding model. All values come from EMBEDDING_* environment variables."""
+
+    api_key: str
+    base_url: str = GEMINI_OPENAI_BASE_URL
+    model: str = "gemini-embedding-2"
+    dim: int = 768  # must match the vector(768) column in V1__init.sql
+    timeout_s: float = 15.0
+    max_retries: int = 2
+    doc_template: str = DEFAULT_DOC_TEMPLATE
+    # Pacing budget per minute. Defaults are 80% of Gemini's free tier for gemini-embedding-2 (seen in AI Studio
+    # on 2026-12-09: 100 requests and 30,000 tokens per minute, where every text counts as one request).
+    max_texts_per_min: int = 80
+    max_tokens_per_min: int = 24000
+
+    @classmethod
+    def from_env(cls, env: Mapping[str, str] | None = None, require_key: bool = True) -> "EmbeddingSettings":
+        # require_key=False is for --dry-run, which never calls the provider.
+        env = os.environ if env is None else env
+        problems: list[str] = []
+
+        api_key = env.get("EMBEDDING_API_KEY", "").strip()
+        if require_key and not api_key:
+            problems.append("EMBEDDING_API_KEY is required (put it in .env, never in code)")
+        base_url = env.get("EMBEDDING_BASE_URL", GEMINI_OPENAI_BASE_URL).strip()
+        if not base_url.startswith("https://"):
+            problems.append("EMBEDDING_BASE_URL must start with https://")
+        model = env.get("EMBEDDING_MODEL", cls.model).strip()
+        if not model:
+            problems.append("EMBEDDING_MODEL must not be empty")
+        doc_template = env.get("EMBEDDING_DOC_TEMPLATE", DEFAULT_DOC_TEMPLATE)
+        if "{text}" not in doc_template:
+            problems.append("EMBEDDING_DOC_TEMPLATE must contain {text}")
+
+        dim = _number(env, "EMBEDDING_DIM", "768", int, 1, 4096, problems)
+        timeout_s = _number(env, "EMBEDDING_TIMEOUT_S", "15", float, 1, 120, problems)
+        max_retries = _number(env, "EMBEDDING_MAX_RETRIES", "2", int, 0, 5, problems)
+        max_texts = _number(env, "EMBEDDING_MAX_TEXTS_PER_MIN", "80", int, 1, 100000, problems)
+        max_tokens = _number(env, "EMBEDDING_MAX_TOKENS_PER_MIN", "24000", int, 100, 100000000, problems)
+
+        if problems:
+            raise ConfigError("; ".join(problems))
+        return cls(api_key=api_key, base_url=base_url, model=model, dim=dim, timeout_s=timeout_s,
+                   max_retries=max_retries, doc_template=doc_template, max_texts_per_min=max_texts,
+                   max_tokens_per_min=max_tokens)
+
+    def __repr__(self) -> str:
+        # Never print the API key.
+        return (f"EmbeddingSettings(api_key='<hidden>', base_url='{self.base_url}', model='{self.model}', "
+                f"dim={self.dim}, timeout_s={self.timeout_s}, max_retries={self.max_retries})")

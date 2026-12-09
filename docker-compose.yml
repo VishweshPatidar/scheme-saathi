@@ -42,6 +42,18 @@ services:
       # A password with characters like @ : / must be URL-encoded here; letters and digits are fine.
       DATABASE_URL: postgresql://${POSTGRES_USER:-saathi}:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}@db:5432/${POSTGRES_DB:-saathi}
       LOG_LEVEL: ${LOG_LEVEL:-INFO}
+      EMBEDDING_API_KEY: ${EMBEDDING_API_KEY:-}
+      EMBEDDING_BASE_URL: ${EMBEDDING_BASE_URL:-https://generativelanguage.googleapis.com/v1beta/openai/}
+      EMBEDDING_MODEL: ${EMBEDDING_MODEL:-gemini-embedding-2}
+      EMBEDDING_DIM: ${EMBEDDING_DIM:-768}
+      EMBEDDING_TIMEOUT_S: ${EMBEDDING_TIMEOUT_S:-15}
+      EMBEDDING_MAX_RETRIES: ${EMBEDDING_MAX_RETRIES:-2}
+      EMBEDDING_MAX_TEXTS_PER_MIN: ${EMBEDDING_MAX_TEXTS_PER_MIN:-80}
+      EMBEDDING_MAX_TOKENS_PER_MIN: ${EMBEDDING_MAX_TOKENS_PER_MIN:-24000}
+    # Read-only copy of the verified data, for the loader:
+    #   docker compose run --rm rag-service python -m ingest.load /data/schemes
+    volumes:
+      - ./data/schemes:/data/schemes:ro
     depends_on:
       db:
         condition: service_healthy
