@@ -5,6 +5,8 @@ The tables belong to the backend's Flyway migrations; rag-service never creates 
 """
 
 import logging
+from contextlib import contextmanager
+from typing import Iterator
 
 from psycopg_pool import ConnectionPool
 
@@ -44,3 +46,9 @@ class Database:
         except Exception as e:  # any failure means "not healthy"; the reason goes to the log, not the client
             log.warning("database ping failed", extra={"error": type(e).__name__})
             return False
+
+    @contextmanager
+    def connection(self) -> Iterator:
+        """Borrow a pooled connection for one request; it goes back to the pool afterwards."""
+        with self._pool.connection(timeout=CONNECT_TIMEOUT_S) as conn:
+            yield conn

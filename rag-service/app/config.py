@@ -59,6 +59,8 @@ GEMINI_OPENAI_BASE_URL = "https://generativelanguage.googleapis.com/v1beta/opena
 # gemini-embedding-2 has no task_type setting; Google's docs say to put the task in the text instead.
 # A document is embedded as "title: ... | text: ...". Another provider may need a different template.
 DEFAULT_DOC_TEMPLATE = "title: {title} | text: {text}"
+# A question is embedded as "task: search result | query: ..." (also from Google's embeddings docs).
+DEFAULT_QUERY_TEMPLATE = "task: search result | query: {text}"
 
 
 def _number(env: Mapping[str, str], key: str, default: str, kind: type, low: float, high: float,
@@ -86,6 +88,7 @@ class EmbeddingSettings:
     timeout_s: float = 15.0
     max_retries: int = 2
     doc_template: str = DEFAULT_DOC_TEMPLATE
+    query_template: str = DEFAULT_QUERY_TEMPLATE
     # Pacing budget per minute. Defaults are 80% of Gemini's free tier for gemini-embedding-2 (seen in AI Studio
     # on 2026-12-09: 100 requests and 30,000 tokens per minute, where every text counts as one request).
     max_texts_per_min: int = 80
@@ -109,6 +112,9 @@ class EmbeddingSettings:
         doc_template = env.get("EMBEDDING_DOC_TEMPLATE", DEFAULT_DOC_TEMPLATE)
         if "{text}" not in doc_template:
             problems.append("EMBEDDING_DOC_TEMPLATE must contain {text}")
+        query_template = env.get("EMBEDDING_QUERY_TEMPLATE", DEFAULT_QUERY_TEMPLATE)
+        if "{text}" not in query_template:
+            problems.append("EMBEDDING_QUERY_TEMPLATE must contain {text}")
 
         dim = _number(env, "EMBEDDING_DIM", "768", int, 1, 4096, problems)
         timeout_s = _number(env, "EMBEDDING_TIMEOUT_S", "15", float, 1, 120, problems)
@@ -119,10 +125,31 @@ class EmbeddingSettings:
         if problems:
             raise ConfigError("; ".join(problems))
         return cls(api_key=api_key, base_url=base_url, model=model, dim=dim, timeout_s=timeout_s,
-                   max_retries=max_retries, doc_template=doc_template, max_texts_per_min=max_texts,
+                   max_retries=max_retries, doc_template=doc_template, query_template=query_template,
+                   max_texts_per_min=max_texts,
                    max_tokens_per_min=max_tokens)
 
     def __repr__(self) -> str:
         # Never print the API key.
         return (f"EmbeddingSettings(api_key='<hidden>', base_url='{self.base_url}', model='{self.model}', "
                 f"dim={self.dim}, timeout_s={self.timeout_s}, max_retries={self.max_retries})")
+
+
+@dataclass(frozen=True)
+class RetrievalSettings:
+    """Search tuning, from RETRIEVAL_* environment variables. min_score is tuned with eval/hit_rate.py."""
+
+    min_score: float = 0.69  # tuned 2026-12-09: off-topic questions scored <= 0.663, right answers >= 0.726
+    alias_boost: float = 0.15
+    chunks_per_scheme: int = 3
+
+    @classmethod
+    def from_env(cls, env: Mapping[str, str] | None = None) -> "RetrievalSettings":
+        env = os.environ if env is None else env
+        problems: list[str] = []
+        min_score = _number(env, "RETRIEVAL_MIN_SCORE", str(cls.min_score), float, 0, 2, problems)
+        alias_boost = _number(env, "RETRIEVAL_ALIAS_BOOST", str(cls.alias_boost), float, 0, 1, problems)
+        chunks = _number(env, "RETRIEVAL_CHUNKS_PER_SCHEME", str(cls.chunks_per_scheme), int, 1, 10, problems)
+        if problems:
+            raise ConfigError("; ".join(problems))
+        return cls(min_score=min_score, alias_boost=alias_boost, chunks_per_scheme=chunks)

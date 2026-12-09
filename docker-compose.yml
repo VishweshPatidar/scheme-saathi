@@ -50,6 +50,8 @@ services:
       EMBEDDING_MAX_RETRIES: ${EMBEDDING_MAX_RETRIES:-2}
       EMBEDDING_MAX_TEXTS_PER_MIN: ${EMBEDDING_MAX_TEXTS_PER_MIN:-80}
       EMBEDDING_MAX_TOKENS_PER_MIN: ${EMBEDDING_MAX_TOKENS_PER_MIN:-24000}
+      RETRIEVAL_MIN_SCORE: ${RETRIEVAL_MIN_SCORE:-0.69}
+      RETRIEVAL_ALIAS_BOOST: ${RETRIEVAL_ALIAS_BOOST:-0.15}
     # Read-only copy of the verified data, for the loader:
     #   docker compose run --rm rag-service python -m ingest.load /data/schemes
     volumes:

@@ -28,7 +28,7 @@ class FakeDb:
 
 
 def test_health_ok_when_database_answers():
-    with TestClient(create_app(SETTINGS, FakeDb(healthy=True))) as client:
+    with TestClient(create_app(SETTINGS, FakeDb(healthy=True), retriever=object())) as client:
         response = client.get("/health")
 
     assert response.status_code == 200
@@ -36,7 +36,7 @@ def test_health_ok_when_database_answers():
 
 
 def test_health_503_when_database_is_down():
-    with TestClient(create_app(SETTINGS, FakeDb(healthy=False))) as client:
+    with TestClient(create_app(SETTINGS, FakeDb(healthy=False), retriever=object())) as client:
         response = client.get("/health")
 
     assert response.status_code == 503
@@ -46,7 +46,7 @@ def test_health_503_when_database_is_down():
 def test_database_is_opened_at_startup_and_closed_at_shutdown():
     db = FakeDb(healthy=True)
 
-    with TestClient(create_app(SETTINGS, db)):
+    with TestClient(create_app(SETTINGS, db, retriever=object())):
         assert db.opened and not db.closed
 
     assert db.closed

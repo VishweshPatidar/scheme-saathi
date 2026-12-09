@@ -2,7 +2,7 @@
 
 Telegram bot that answers questions about Indian government schemes in Hindi and English, using only verified scheme data and citing official sources.
 
-Current state: the backend runs a Telegram **echo bot** (S1.2) on top of Postgres + pgvector with Flyway migrations, all started with Docker Compose (S1.3). The Python **rag-service** runs with a `/health` endpoint that checks the database (S3.1), and a loader puts the verified schemes and their embeddings into Postgres (S3.2). A validator checks scheme data files (S2.1), and another checks the golden question set (S2.2). Questions are not answered yet.
+Current state: the backend runs a Telegram **echo bot** (S1.2) on top of Postgres + pgvector with Flyway migrations, all started with Docker Compose (S1.3). The Python **rag-service** runs with a `/health` endpoint that checks the database (S3.1), a loader puts the verified schemes and their embeddings into Postgres (S3.2), and `POST /retrieve` finds the schemes that match a question, measured with a hit-rate eval (S3.3). A validator checks scheme data files (S2.1), and another checks the golden question set (S2.2). Questions are found but not answered yet (Phase 4).
 
 ## Requirements
 - Java 21
@@ -98,7 +98,7 @@ Run the Python tests:
 cd rag-service
 .\.venv\Scripts\python -m pytest
 ```
-Expected: `68 passed, 9 skipped`. The 9 loader tests need a database and are skipped without one (see below).
+Expected: `96 passed, 15 skipped`. The 15 database tests (loader and search) need a database and are skipped without one (see below).
 
 To also run the loader tests against the compose database (`docker compose up -d db` first):
 ```powershell
@@ -106,7 +106,7 @@ cd rag-service
 $env:TEST_DATABASE_URL = 'postgresql://saathi:<POSTGRES_PASSWORD from .env>@localhost:5432/saathi'
 .\.venv\Scripts\python -m pytest
 ```
-Expected: `77 passed`. These tests use their own throwaway schema, so your loaded data is not touched.
+Expected: `111 passed`. These tests use their own throwaway schema, so your loaded data is not touched.
 
 ## Load schemes into the database (embeddings)
 The loader cuts each scheme into small pieces ("chunks", one per section and FAQ), asks the embedding model for a list of numbers that captures each piece's meaning, and stores both in Postgres. Search (S3.3) compares a question's numbers with these.
@@ -145,7 +145,7 @@ cd rag-service
 $env:DATABASE_URL = 'postgresql://saathi:<POSTGRES_PASSWORD from .env>@localhost:5432/saathi'
 .\.venv\Scripts\python -m uvicorn app.main:create_app --factory --port 8000
 ```
-Expected log line: `"msg": "rag-service started"`. Without `DATABASE_URL` it stops at once with `ConfigError: DATABASE_URL is required`. Install the new packages first if your `.venv` predates S3.1: `.\.venv\Scripts\python -m pip install -r requirements-dev.txt`.
+It also needs `$env:EMBEDDING_API_KEY` (the key from `.env`). Expected log line: `"msg": "rag-service started"`. Without `DATABASE_URL` or `EMBEDDING_API_KEY` it stops at once with a `ConfigError` naming the missing setting. Install the new packages first if your `.venv` predates S3.1: `.\.venv\Scripts\python -m pip install -r requirements-dev.txt`.
 
 | Env var | Default | Meaning |
 |---|---|---|
@@ -166,9 +166,35 @@ rag-service\.venv\Scripts\python eval\validate_golden.py
 ```
 Expected while the set is incomplete: `WARN` lines about the language/type mix, then `OK N question(s) (hi X, en Y)`. Real problems print `ERROR line N (gNNN): ...` and exit with code 1.
 
-Run its tests:
+Run its tests (golden validator and hit-rate maths):
 ```powershell
 rag-service\.venv\Scripts\python -m pytest eval
 ```
-Expected: `21 passed`.
+Expected: `25 passed`.
+
+## Search (`POST /retrieve`) and the hit-rate eval
+Search turns a question into numbers (1 embedding request), compares them with every stored chunk, and returns the best schemes, best first.
+- Only the user's state is used as a filter; age, gender and job are **not**, so "I'm 72, can I get PMSBY?" still finds PMSBY and the answer can explain the age limit.
+- A scheme named in the question (an alias like "PMJJBY" or "जन धन") gets `+0.15`.
+- A follow-up ("what documents does it need?") is searched together with the user's previous message.
+- If the best scheme scores below `RETRIEVAL_MIN_SCORE` (0.69), the result is empty: "no match" for off-topic questions.
+
+Try it (rag-service running, the PowerShell way to send Hindi text as UTF-8):
+```powershell
+$b = [Text.Encoding]::UTF8.GetBytes((@{question='पीएम किसान में कितना पैसा मिलता है?'} | ConvertTo-Json))
+(Invoke-RestMethod -Method Post -Uri http://localhost:8000/retrieve -ContentType 'application/json; charset=utf-8' -Body $b).sources | Format-Table ref, scheme_id, url
+```
+Expected: `pm-kisan` as ref 1, with its official URL from the data. An off-topic question like "How do I apply for a new PAN card?" returns no sources.
+
+Measure search quality on the 60 golden questions (uses 60 embedding requests):
+```powershell
+rag-service\.venv\Scripts\python eval\hit_rate.py
+```
+Expected (2026-12-09): `hit@1=1.00 hit@k=1.00` for both `hi` and `en`, `no-match 6 of 6`, a threshold table, and `GATE PASSED`. The gate is hit@5 >= 0.90 in each language and at least 5 of 6 off-topic questions returning nothing. Details per question are saved in `eval\out\hit_rate_<date>.csv` (not committed).
+
+| Env var | Default | Meaning |
+|---|---|---|
+| `RETRIEVAL_MIN_SCORE` | `0.69` | Below this best score, return nothing. Tuned with the threshold table: off-topic questions scored at most 0.663, right answers at least 0.726. |
+| `RETRIEVAL_ALIAS_BOOST` | `0.15` | Extra score for a scheme named in the question. |
+| `EMBEDDING_QUERY_TEMPLATE` | `task: search result \| query: {text}` | How a question is sent for embedding (Google's documented format). |
 

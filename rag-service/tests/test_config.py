@@ -76,3 +76,17 @@ def test_embedding_bad_values_are_all_reported():
 
 def test_embedding_repr_hides_the_key():
     assert "secret-key" not in repr(EmbeddingSettings.from_env({"EMBEDDING_API_KEY": "secret-key"}))
+
+
+def test_retrieval_defaults_and_overrides():
+    from app.config import RetrievalSettings
+
+    assert RetrievalSettings.from_env({}) == RetrievalSettings(min_score=0.69, alias_boost=0.15, chunks_per_scheme=3)
+    assert RetrievalSettings.from_env({"RETRIEVAL_MIN_SCORE": "0.62"}).min_score == 0.62
+    with pytest.raises(ConfigError, match="RETRIEVAL_MIN_SCORE"):
+        RetrievalSettings.from_env({"RETRIEVAL_MIN_SCORE": "high"})
+
+
+def test_query_template_needs_text_placeholder():
+    with pytest.raises(ConfigError, match="EMBEDDING_QUERY_TEMPLATE"):
+        EmbeddingSettings.from_env({"EMBEDDING_API_KEY": "k", "EMBEDDING_QUERY_TEMPLATE": "no placeholder"})

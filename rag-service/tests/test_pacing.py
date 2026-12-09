@@ -68,3 +68,16 @@ def test_batch_bigger_than_budget_goes_alone_instead_of_waiting_forever():
 
 def test_estimate_tokens_is_on_the_safe_side():
     assert estimate_tokens("x" * 300) == 101  # about 3 characters per token
+
+
+def test_max_wait_gives_up_instead_of_waiting_long():
+    import pytest
+
+    from app.pacing import BudgetExceeded
+
+    budget, clock = make(max_texts=1)
+    budget.acquire(1, 1)
+
+    with pytest.raises(BudgetExceeded):
+        budget.acquire(1, 1, max_wait=5)
+    assert clock.waits == []  # gave up at once, did not sleep

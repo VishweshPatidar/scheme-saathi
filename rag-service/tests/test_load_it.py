@@ -1,56 +1,21 @@
 """Integration tests for the loader against a real Postgres + pgvector (the compose `db` service).
 
-Needs TEST_DATABASE_URL, for example postgresql://saathi:<password>@localhost:5432/saathi.
-Without it (or if the database is down) these tests are skipped, not failed.
-
-Each test gets its own throwaway schema (a separate namespace inside the database), built from the backend's own
-V1__init.sql, so the real tables are never touched and there is only one copy of the table definitions.
+Uses the `conn` fixture from conftest.py: a throwaway schema, skipped without TEST_DATABASE_URL.
 A fake embedder replaces the provider: no internet, no API key, and it counts how many texts it was asked to embed.
 Made-up test schemes only, except test_real_data_loads, which reads data/schemes.
 """
 
 import json
-import os
-import uuid
 from pathlib import Path
 
-import psycopg
 import pytest
 
 from app.providers import ProviderError
 from ingest.load import PartialLoad, load
 
 ROOT = Path(__file__).resolve().parents[2]
-MIGRATION = ROOT / "backend" / "src" / "main" / "resources" / "db" / "migration" / "V1__init.sql"
 DIM = 768
 TEMPLATE = "title: {title} | text: {text}"
-
-
-def _database_url() -> str:
-    url = os.environ.get("TEST_DATABASE_URL", "")
-    if not url:
-        pytest.skip("TEST_DATABASE_URL not set")
-    return url
-
-
-@pytest.fixture
-def conn():
-    url = _database_url()
-    try:
-        admin = psycopg.connect(url, autocommit=True, connect_timeout=3)
-    except psycopg.OperationalError:
-        pytest.skip("test database not reachable")
-    schema = "test_load_" + uuid.uuid4().hex[:8]
-    with admin:
-        admin.execute("CREATE EXTENSION IF NOT EXISTS vector SCHEMA public")
-        admin.execute(f"CREATE SCHEMA {schema}")
-        try:
-            # search_path: unqualified table names now mean this schema; "public" still provides the vector type.
-            with psycopg.connect(url, autocommit=True, options=f"-c search_path={schema},public") as c:
-                c.execute(MIGRATION.read_text(encoding="utf-8"))
-                yield c
-        finally:
-            admin.execute(f"DROP SCHEMA {schema} CASCADE")
 
 
 class FakeEmbedder:
