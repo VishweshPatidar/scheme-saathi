@@ -154,7 +154,11 @@ Expected log line: `"msg": "rag-service started"`. Without `DATABASE_URL` it sto
 | `DB_POOL_MAX` | `4` | Most database connections the service keeps open (1-20). |
 
 ## Golden question set
-`eval/golden.jsonl` holds the evaluation questions, one JSON object per line (format in `docs/PLAN.md`, section 6). The target is 60 questions: 30 Hindi, 30 English, with every scheme covered at least once. Every `expected_scheme_ids` entry must have a verified file in `data/schemes`, and every `must_include` value must appear in that scheme's data.
+`eval/golden.jsonl` holds the evaluation questions, one JSON object per line, for example:
+```json
+{"id":"g001","lang":"hi","type":"lookup","question":"पीएम किसान में साल में कितने पैसे मिलते हैं?","profile":null,"history":[],"expected_scheme_ids":["pm-kisan"],"expected_status":"answered","must_include":["6000"],"must_not_include":[],"notes":"benefits section"}
+```
+`type` is one of `lookup`, `discovery`, `eligibility`, `followup`, `no_answer`. The target is 60 questions: 30 Hindi, 30 English, with every scheme covered at least once. Every `expected_scheme_ids` entry must have a verified file in `data/schemes`, and every `must_include` value must appear in that scheme's data.
 
 Validate it (from the repository root, using the rag-service environment):
 ```powershell
@@ -168,4 +172,3 @@ rag-service\.venv\Scripts\python -m pytest eval
 ```
 Expected: `21 passed`.
 
-See `CLAUDE.md` for architecture, rules and roadmap, and `docs/PLAN.md` for the full plan.

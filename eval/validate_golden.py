@@ -4,7 +4,7 @@ Usage (from the repository root, with the rag-service virtual environment):
     rag-service\\.venv\\Scripts\\python eval\\validate_golden.py
     rag-service\\.venv\\Scripts\\python eval\\validate_golden.py --golden eval\\golden.jsonl --schemes data\\schemes
 
-Each line of golden.jsonl is one JSON object (see docs/PLAN.md, section 6).
+Each line of golden.jsonl is one JSON object (format and example in README.md, "Golden question set").
 
 Errors (exit code 1): bad JSON, wrong fields, duplicate ids, an expected scheme id with no
 file in data/schemes, a must_include value that the expected schemes' verified data does not
@@ -27,12 +27,12 @@ from pydantic import BaseModel, ConfigDict, Field, StringConstraints, Validation
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 
-# Targets from docs/PLAN.md section 6. Only used for warnings.
+# Target mix of the golden set. Only used for warnings.
 TARGET_TOTAL = 60
 TARGET_LANG = {"hi": 30, "en": 30}
 TARGET_TYPE = {"lookup": 22, "discovery": 15, "eligibility": 12, "followup": 5, "no_answer": 6}
 
-# The bot rejects questions longer than this (PLAN section 7), so a longer golden question
+# The bot rejects questions longer than this (the input length limit), so a longer golden question
 # could never be asked.
 MAX_QUESTION_CHARS = 500
 # "≤ 3 turns" in the /ask contract: a turn is one user message plus one assistant reply.

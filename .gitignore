@@ -3,6 +3,10 @@
 .env.*
 !.env.example
 
+# Private notes, kept only on the owner's computer (not on GitHub)
+CLAUDE.md
+docs/PLAN.md
+
 # IDEs
 .idea/
 .vscode/
