@@ -2,7 +2,7 @@
 
 Telegram bot that answers questions about Indian government schemes in Hindi and English, using only verified scheme data and citing official sources.
 
-Current state: the backend runs a Telegram **echo bot** (S1.2) on top of Postgres + pgvector with Flyway migrations, all started with Docker Compose (S1.3). The Python **rag-service** runs with a `/health` endpoint that checks the database (S3.1), a loader puts the verified schemes and their embeddings into Postgres (S3.2), `POST /retrieve` finds the schemes that match a question, measured with a hit-rate eval (S3.3), and `POST /ask` writes a grounded answer with sources (S4.1). A validator checks scheme data files (S2.1), and another checks the golden question set (S2.2). The Telegram bot does not call `/ask` yet (S4.2).
+Current state: the **Telegram bot answers questions** through rag-service, with sources and a log row per question (S4.2). The backend runs on top of Postgres + pgvector with Flyway migrations, all started with Docker Compose (S1.3). The Python **rag-service** runs with a `/health` endpoint that checks the database (S3.1), a loader puts the verified schemes and their embeddings into Postgres (S3.2), `POST /retrieve` finds the schemes that match a question, measured with a hit-rate eval (S3.3), and `POST /ask` writes a grounded answer with sources (S4.1). A validator checks scheme data files (S2.1), and another checks the golden question set (S2.2).
 
 ## Requirements
 - Java 21
@@ -51,20 +51,24 @@ Docker Desktop must be running: the integration tests (`*IT`) start a throwaway 
 cd backend
 .\mvnw.cmd verify
 ```
-Expected: `BUILD SUCCESS`, `Tests run: 13` (unit tests) and then `Tests run: 6` (integration tests), 0 failures.
+Expected: `BUILD SUCCESS`, `Tests run: 60` (unit tests) and then `Tests run: 8` (integration tests), 0 failures.
 
-## Run the echo bot outside Docker (for development)
-Start only the database, then run the backend on your machine:
+## Run the bot outside Docker (for development)
+Start the database and rag-service, then run the backend on your machine:
 ```powershell
-docker compose up -d db
+docker compose up -d db rag-service
 ```
 ```powershell
 cd backend
 $env:DB_PASSWORD = '<POSTGRES_PASSWORD from .env>'
 $env:TELEGRAM_BOT_TOKEN = '<token from BotFather>'
+$env:LOG_HMAC_SECRET = '<LOG_HMAC_SECRET from .env>'
+$env:JAVA_TOOL_OPTIONS = '-Duser.timezone=Asia/Kolkata'
 .\mvnw.cmd spring-boot:run
 ```
-Expected log lines: `Schema "public" is up to date` (or `Successfully applied 1 migration`) and `Telegram polling started (timeout 30s)`. Send your bot a message in a private chat and it replies with the same text. A photo or sticker gets a "text only" reply. Stop with `Ctrl+C`.
+Expected log lines: `Schema "public" is up to date` (or `Successfully applied 1 migration`) and `Telegram polling started (timeout 30s)`. Stop with `Ctrl+C`.
+
+`JAVA_TOOL_OPTIONS` is needed on Windows: Java there reports the time zone as the old name `Asia/Calcutta`, which this Postgres image rejects (`invalid value for parameter "TimeZone"`). Inside Docker the backend runs on Linux and doesn't need it.
 
 Run only **one** instance per token: stop the compose `backend` first (`docker compose stop backend`) or leave the token empty in `.env`. A second poller makes Telegram return HTTP 409, and the log says "Another process is polling with this bot token".
 
@@ -75,6 +79,9 @@ Run only **one** instance per token: stop the compose `backend` first (`docker c
 | `DB_USER`, `DB_PASSWORD` | `saathi`, *(empty)* | Backend database login. Compose fills them from the `POSTGRES_*` values. |
 | `TELEGRAM_BOT_TOKEN` | *(unset)* | Bot token. Unset means the app starts without polling. |
 | `TELEGRAM_POLL_TIMEOUT_S` | `30` | Long-poll window in seconds. |
+| `RAG_BASE_URL` | `http://localhost:8000` | rag-service address. Compose sets `http://rag-service:8000`. |
+| `RAG_TIMEOUT_MS` | `40000` | How long the bot waits for one answer. Answers take about 3-11 s. |
+| `LOG_HMAC_SECRET` | *(required with a bot token)* | Key for `user_ref` in `query_log`. At least 32 characters; keep it stable, or old log rows can no longer be linked to a user (for `/delete`). |
 
 ## Scheme data and validator
 Scheme files live in `data/schemes/`, one `<id>.json` per scheme. The authoring guide is [data/schemes/README.md](data/schemes/README.md).
@@ -228,4 +235,31 @@ Expected: `answered`, a Hindi answer saying Rs. 6000 per year in three instalmen
 | `LLM_TEMPERATURE`, `LLM_MAX_OUTPUT_TOKENS` | `0.2`, `700` | Low temperature keeps the answer close to the texts. |
 | `LLM_REASONING_EFFORT` | *(model default)* | `minimal`, `low`, `medium` or `high`. Gemini 3/4 cannot switch thinking off. |
 | `LLM_MAX_REQUESTS_PER_MIN`, `LLM_MAX_TOKENS_PER_MIN` | `12`, `200000` | Pacing at 80% of the free tier. |
+
+## Ask the bot in Telegram (S4.2)
+Every text message goes through these steps (in `backend/.../bot/UpdateRouter.java`):
+1. **Mask:** 12-digit Aadhaar-like and 10-digit phone numbers become `[aadhaar]` / `[phone]` before the question leaves the backend.
+2. **Language:** more than 30% Devanagari letters, or a common Hinglish word (*kya, hai, kaise, chahiye*...), means a Hindi answer; otherwise English.
+3. **Ask** rag-service `POST /ask` (the bot shows "typing..." meanwhile).
+4. **Reply** with the answer, a "Sources" list (URL and verified date from the data), a fixed notice for schemes whose official site says applications may be closed, and a fixed "This is not an official decision..." line. These fixed lines come from code, so the model can never leave them out.
+5. **Log** one `query_log` row: masked question, status, sources, timings. The user is stored only as `user_ref = hmac:...` (a keyed fingerprint of the Telegram id), never the raw id.
+
+| `/ask` result | What the user sees |
+|---|---|
+| `answered` | answer + sources + notices + verify line |
+| `no_match` | "Sorry, I don't have verified information about this yet..." (no link) |
+| `degraded` (model failed) | an apology + the official links + verify line |
+| rag-service down or too slow | "Sorry, the service is temporarily unavailable..." (`query_log.status = error`) |
+
+Commands such as `/start` get a short welcome for now (real commands come in Phase 5), and messages over 500 characters get a "too long" hint; neither calls the model.
+
+Try it: put your token and `LOG_HMAC_SECRET` in `.env` (generate the secret once, see `.env.example`), then:
+```powershell
+docker compose up -d --build
+```
+Send your bot `PM Kisan kya hai?`. Expected: a Hindi answer with `[1]`, a source line with `https://pmkisan.gov.in/`, and the ⚠️ line. Then check the log row:
+```powershell
+docker compose exec db psql -U saathi -d saathi -c "select status, lang, left(user_ref, 20), timings_ms from query_log order by created_at desc limit 1"
+```
+Expected: `answered | hi | hmac:...` and timings such as `{"embed": 900, ..., "rag_total": 2400, "total": 2450}`.
 

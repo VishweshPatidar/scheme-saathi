@@ -18,6 +18,15 @@ saathi:
     base-url: https://api.telegram.org
     poll-timeout: ${TELEGRAM_POLL_TIMEOUT_S:30}s
 
+  rag:
+    # Inside compose this is http://rag-service:8000.
+    base-url: ${RAG_BASE_URL:http://localhost:8000}
+    timeout: ${RAG_TIMEOUT_MS:40000}ms
+
+  log:
+    # Key for the HMAC user_ref in query_log. Required when TELEGRAM_BOT_TOKEN is set.
+    hmac-secret: ${LOG_HMAC_SECRET:}
+
 logging:
   level:
     # Keep at INFO or above: Spring's HTTP client logs full request URLs at DEBUG,

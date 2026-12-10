@@ -53,6 +53,20 @@ public class TelegramClient {
 		call("sendMessage", Map.of("chat_id", chatId, "text", text), ANY);
 	}
 
+	/**
+	 * Sends text in Telegram's HTML mode (allows tags like {@code <b>}). The caller must escape {@code < > &}.
+	 * Link previews are off: a big preview card for the first source would push the answer off the screen.
+	 */
+	public void sendHtml(long chatId, String html) {
+		call("sendMessage", Map.of("chat_id", chatId, "text", html, "parse_mode", "HTML",
+				"link_preview_options", Map.of("is_disabled", true)), ANY);
+	}
+
+	/** Shows "typing..." in the chat for up to 5 seconds, or until the bot's next message arrives. */
+	public void sendChatAction(long chatId, String action) {
+		call("sendChatAction", Map.of("chat_id", chatId, "action", action), ANY);
+	}
+
 	private <T> TelegramResponse<T> call(String method, Object body,
 			ParameterizedTypeReference<TelegramResponse<T>> type) {
 		TelegramResponse<T> response;

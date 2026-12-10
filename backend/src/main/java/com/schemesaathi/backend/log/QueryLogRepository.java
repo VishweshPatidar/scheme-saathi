@@ -1,0 +1,47 @@
+package com.schemesaathi.backend.log;
+
+import org.springframework.jdbc.core.simple.JdbcClient;
+import org.springframework.stereotype.Repository;
+
+import tools.jackson.databind.json.JsonMapper;
+
+/** Writes {@code query_log} rows with plain SQL. Lists and maps are turned into JSON text and cast to jsonb. */
+@Repository
+public class QueryLogRepository {
+
+	private final JdbcClient jdbc;
+	private final JsonMapper json;
+
+	public QueryLogRepository(JdbcClient jdbc, JsonMapper json) {
+		this.jdbc = jdbc;
+		this.json = json;
+	}
+
+	public void save(QueryLogEntry e) {
+		jdbc.sql("""
+				INSERT INTO query_log (request_id, user_ref, lang, question, status, answer, retrieved, sources,
+				                       grounding_warnings, model, usage, timings_ms, error)
+				VALUES (:requestId, :userRef, :lang, :question, :status, :answer, CAST(:retrieved AS jsonb),
+				        CAST(:sources AS jsonb), CAST(:warnings AS jsonb), CAST(:model AS jsonb),
+				        CAST(:usage AS jsonb), CAST(:timings AS jsonb), :error)
+				""")
+				.param("requestId", e.requestId())
+				.param("userRef", e.userRef())
+				.param("lang", e.lang())
+				.param("question", e.question())
+				.param("status", e.status())
+				.param("answer", e.answer())
+				.param("retrieved", toJson(e.retrieved()))
+				.param("sources", toJson(e.sources()))
+				.param("warnings", toJson(e.groundingWarnings()))
+				.param("model", toJson(e.model()))
+				.param("usage", toJson(e.usage()))
+				.param("timings", toJson(e.timingsMs()))
+				.param("error", e.error())
+				.update();
+	}
+
+	private String toJson(Object value) {
+		return value == null ? null : json.writeValueAsString(value);
+	}
+}
