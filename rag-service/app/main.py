@@ -11,13 +11,15 @@ from typing import Protocol
 from fastapi import FastAPI
 from fastapi.responses import JSONResponse
 
-from app.config import EmbeddingSettings, RetrievalSettings, Settings
+from app.answer import Answerer
+from app.config import EmbeddingSettings, LlmSettings, RetrievalSettings, Settings
 from app.db import Database
 from app.log import setup_logging
-from app.models import RetrievedChunk, RetrieveRequest, RetrieveResponse, Source
+from app.models import (AskRequest, AskResponse, EnrolmentNote, RetrievedChunk, RetrieveRequest,
+                        RetrieveResponse, Source)
 from app.pacing import BudgetExceeded, MinuteBudget
 from app.providers import OpenAICompatClient, ProviderError
-from app.retrieval import PgRetriever, Retriever
+from app.retrieval import PgRetriever, Retriever, SchemeMatch
 
 log = logging.getLogger(__name__)
 
@@ -30,21 +32,39 @@ class Pingable(Protocol):
     def ping(self) -> bool: ...
 
 
+def _source(ref: int, match: SchemeMatch) -> Source:
+    enrolment = match.enrolment
+    note = EnrolmentNote(status=enrolment["status"], evidence=enrolment["evidence"]) if enrolment else None
+    return Source(ref=ref, scheme_id=match.scheme_id, scheme_name=match.scheme_name, url=match.url,
+                  last_verified=match.last_verified, enrolment=note)
+
+
+def _retrieved(matches: list[SchemeMatch]) -> list[RetrievedChunk]:
+    return [RetrievedChunk(chunk_id=hit.chunk_id, scheme_id=hit.scheme_id, section=hit.section,
+                           score=round(score, 4), content_hash=hit.content_hash)
+            for match in matches for hit, score in match.chunks]
+
+
 def create_app(settings: Settings | None = None, db: Pingable | None = None,
-               retriever: Retriever | None = None) -> FastAPI:
+               retriever: Retriever | None = None, answerer: Answerer | None = None) -> FastAPI:
     settings = settings or Settings.from_env()  # raises ConfigError (service stops) if a setting is missing
     setup_logging(settings.log_level)
     db = db or Database(settings.database_url, settings.db_pool_max)
 
-    client = None
+    clients: list[OpenAICompatClient] = []
     if retriever is None:
-        # Real wiring, like Spring creating beans at startup. A missing EMBEDDING_API_KEY stops the service here.
+        # Real wiring, like Spring creating beans at startup. A missing API key stops the service here.
         embedding = EmbeddingSettings.from_env()
-        client = OpenAICompatClient(embedding.base_url, embedding.api_key, embedding.timeout_s,
-                                    embedding.max_retries)
-        budget = MinuteBudget(embedding.max_texts_per_min, embedding.max_tokens_per_min)
-        retriever = PgRetriever(db, client, embedding, RetrievalSettings.from_env(), budget)
-        log.info("retrieval configured", extra={"embedding": repr(embedding)})
+        llm = LlmSettings.from_env()
+        embed_client = OpenAICompatClient(embedding.base_url, embedding.api_key, embedding.timeout_s,
+                                          embedding.max_retries)
+        llm_client = OpenAICompatClient(llm.base_url, llm.api_key, llm.timeout_s, llm.max_retries)
+        clients = [embed_client, llm_client]
+        retriever = PgRetriever(db, embed_client, embedding, RetrievalSettings.from_env(),
+                                MinuteBudget(embedding.max_texts_per_min, embedding.max_tokens_per_min))
+        answerer = Answerer(retriever, llm_client, llm,
+                            MinuteBudget(llm.max_requests_per_min, llm.max_tokens_per_min), embedding.model)
+        log.info("models configured", extra={"embedding": repr(embedding), "llm": repr(llm)})
 
     @asynccontextmanager
     async def lifespan(app: FastAPI):
@@ -52,7 +72,7 @@ def create_app(settings: Settings | None = None, db: Pingable | None = None,
         db.open()
         log.info("rag-service started", extra={"settings": repr(settings)})
         yield
-        if client is not None:
+        for client in clients:
             client.close()
         db.close()
         log.info("rag-service stopped")
@@ -87,12 +107,32 @@ def create_app(settings: Settings | None = None, db: Pingable | None = None,
             log.exception("retrieval failed", extra={"request_id": str(request.request_id)})
             return JSONResponse({"error": "retrieval_failed", "type": type(e).__name__}, status_code=503)
 
-        retrieved = [RetrievedChunk(chunk_id=hit.chunk_id, scheme_id=hit.scheme_id, section=hit.section,
-                                    score=round(score, 4), content_hash=hit.content_hash)
-                     for match in result.matches for hit, score in match.chunks]
-        sources = [Source(ref=i, scheme_id=m.scheme_id, scheme_name=m.scheme_name, url=m.url,
-                          last_verified=m.last_verified) for i, m in enumerate(result.matches, start=1)]
-        return RetrieveResponse(request_id=request.request_id, retrieved=retrieved, sources=sources,
+        return RetrieveResponse(request_id=request.request_id, retrieved=_retrieved(result.matches),
+                                sources=[_source(i, m) for i, m in enumerate(result.matches, start=1)],
                                 timings_ms=result.timings_ms)
+
+    @app.post("/ask", response_model=AskResponse)
+    def ask(request: AskRequest):
+        """Answer a question from the verified data, with sources. See app/answer.py for the steps."""
+        if answerer is None:
+            return JSONResponse({"error": "answering_not_configured"}, status_code=503)
+        try:
+            result = answerer.ask(request)
+        except (ProviderError, BudgetExceeded) as e:
+            # Search itself failed, so there are no sources to offer either.
+            log.warning("embedding unavailable", extra={"request_id": str(request.request_id),
+                                                        "error": type(e).__name__, "detail": str(e)})
+            return JSONResponse({"error": "embedding_unavailable"}, status_code=503)
+        except Exception as e:
+            log.exception("ask failed", extra={"request_id": str(request.request_id)})
+            return JSONResponse({"error": "ask_failed", "type": type(e).__name__}, status_code=503)
+
+        # One log line per question, without the question text (user data): ids, status and warnings only.
+        log.info("ask", extra={"request_id": str(request.request_id), "status": result.status,
+                               "lang": result.lang, "warnings": result.warnings, "timings_ms": result.timings_ms})
+        return AskResponse(request_id=request.request_id, status=result.status, lang=result.lang,
+                           answer=result.answer, sources=[_source(ref, m) for ref, m in result.sources],
+                           retrieved=_retrieved(result.matches), grounding_warnings=result.warnings,
+                           model=result.model, usage=result.usage, timings_ms=result.timings_ms)
 
     return app

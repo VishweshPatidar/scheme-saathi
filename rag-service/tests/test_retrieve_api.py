@@ -53,7 +53,8 @@ def test_returns_chunks_and_sources_from_the_data():
     assert data["retrieved"] == [{"chunk_id": 12, "scheme_id": "test-scheme", "section": "benefits",
                                   "score": 0.8, "content_hash": "sha256:abc"}]
     assert data["sources"] == [{"ref": 1, "scheme_id": "test-scheme", "scheme_name": "Test Scheme",
-                                "url": "https://example.gov.in/test", "last_verified": "2026-12-01"}]
+                                "url": "https://example.gov.in/test", "last_verified": "2026-12-01",
+                                "enrolment": None}]
     assert data["timings_ms"] == {"embed": 120, "retrieve": 5}
     assert data["request_id"]  # generated when the caller sends none
     assert retriever.calls == [("Test question?", [("user", "Earlier")], "MP", 3, 0)]

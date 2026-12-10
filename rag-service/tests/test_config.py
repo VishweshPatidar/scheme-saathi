@@ -90,3 +90,25 @@ def test_retrieval_defaults_and_overrides():
 def test_query_template_needs_text_placeholder():
     with pytest.raises(ConfigError, match="EMBEDDING_QUERY_TEMPLATE"):
         EmbeddingSettings.from_env({"EMBEDDING_API_KEY": "k", "EMBEDDING_QUERY_TEMPLATE": "no placeholder"})
+
+
+def test_llm_settings_reuse_the_embedding_key_and_default_to_flash_lite():
+    from app.config import LlmSettings
+
+    settings = LlmSettings.from_env({"EMBEDDING_API_KEY": "shared-key"})
+
+    assert settings.api_key == "shared-key"
+    assert settings.model == "gemini-3.5-flash-lite"
+    assert (settings.timeout_s, settings.max_retries, settings.reasoning_effort) == (30.0, 1, None)
+    assert "shared-key" not in repr(settings)
+    assert LlmSettings.from_env({"EMBEDDING_API_KEY": "a", "LLM_API_KEY": "b"}).api_key == "b"
+
+
+def test_llm_settings_errors():
+    from app.config import LlmSettings
+
+    with pytest.raises(ConfigError) as err:
+        LlmSettings.from_env({"LLM_REASONING_EFFORT": "max", "LLM_TIMEOUT_S": "0"})
+
+    for name in ("LLM_API_KEY", "LLM_REASONING_EFFORT", "LLM_TIMEOUT_S"):
+        assert name in str(err.value)

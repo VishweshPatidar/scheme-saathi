@@ -16,6 +16,7 @@ import logging
 import math
 import random
 import time
+from dataclasses import dataclass
 from typing import Callable
 
 import httpx
@@ -27,6 +28,13 @@ BACKOFF_BASE_S = 1.0
 BACKOFF_MAX_S = 20.0
 # Never wait longer than this, even if the server's Retry-After asks for more.
 RETRY_AFTER_MAX_S = 30.0
+
+
+@dataclass(frozen=True)
+class ChatReply:
+    text: str
+    prompt_tokens: int = 0
+    completion_tokens: int = 0
 
 
 class ProviderError(Exception):
@@ -118,15 +126,21 @@ class OpenAICompatClient:
         return vectors
 
     def chat(self, messages: list[dict], model: str, temperature: float = 0.2,
-             max_tokens: int | None = None) -> str:
+             max_tokens: int | None = None, reasoning_effort: str | None = None) -> ChatReply:
+        """The model's reply text plus token usage (for query_log and quota tracking)."""
         payload: dict = {"model": model, "messages": messages, "temperature": temperature}
         if max_tokens is not None:
             payload["max_tokens"] = max_tokens
+        if reasoning_effort:
+            # How much the model "thinks" before answering. Gemini 3/4 can't switch it off; unset = model default.
+            payload["reasoning_effort"] = reasoning_effort
         body = self._post("chat/completions", payload)
         try:
-            return body["choices"][0]["message"]["content"] or ""
+            text = body["choices"][0]["message"]["content"] or ""
         except (KeyError, IndexError, TypeError):
             raise ProviderError("chat/completions: reply has no message content") from None
+        usage = body.get("usage") or {}
+        return ChatReply(text, int(usage.get("prompt_tokens") or 0), int(usage.get("completion_tokens") or 0))
 
 
 def _retry_after_seconds(response: httpx.Response) -> float | None:

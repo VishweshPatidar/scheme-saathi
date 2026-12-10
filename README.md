@@ -2,7 +2,7 @@
 
 Telegram bot that answers questions about Indian government schemes in Hindi and English, using only verified scheme data and citing official sources.
 
-Current state: the backend runs a Telegram **echo bot** (S1.2) on top of Postgres + pgvector with Flyway migrations, all started with Docker Compose (S1.3). The Python **rag-service** runs with a `/health` endpoint that checks the database (S3.1), a loader puts the verified schemes and their embeddings into Postgres (S3.2), and `POST /retrieve` finds the schemes that match a question, measured with a hit-rate eval (S3.3). A validator checks scheme data files (S2.1), and another checks the golden question set (S2.2). Questions are found but not answered yet (Phase 4).
+Current state: the backend runs a Telegram **echo bot** (S1.2) on top of Postgres + pgvector with Flyway migrations, all started with Docker Compose (S1.3). The Python **rag-service** runs with a `/health` endpoint that checks the database (S3.1), a loader puts the verified schemes and their embeddings into Postgres (S3.2), `POST /retrieve` finds the schemes that match a question, measured with a hit-rate eval (S3.3), and `POST /ask` writes a grounded answer with sources (S4.1). A validator checks scheme data files (S2.1), and another checks the golden question set (S2.2). The Telegram bot does not call `/ask` yet (S4.2).
 
 ## Requirements
 - Java 21
@@ -98,7 +98,7 @@ Run the Python tests:
 cd rag-service
 .\.venv\Scripts\python -m pytest
 ```
-Expected: `96 passed, 15 skipped`. The 15 database tests (loader and search) need a database and are skipped without one (see below).
+Expected: `125 passed, 15 skipped`. The 15 database tests (loader and search) need a database and are skipped without one (see below).
 
 To also run the loader tests against the compose database (`docker compose up -d db` first):
 ```powershell
@@ -106,7 +106,7 @@ cd rag-service
 $env:TEST_DATABASE_URL = 'postgresql://saathi:<POSTGRES_PASSWORD from .env>@localhost:5432/saathi'
 .\.venv\Scripts\python -m pytest
 ```
-Expected: `111 passed`. These tests use their own throwaway schema, so your loaded data is not touched.
+Expected: `140 passed`. These tests use their own throwaway schema, so your loaded data is not touched.
 
 ## Load schemes into the database (embeddings)
 The loader cuts each scheme into small pieces ("chunks", one per section and FAQ), asks the embedding model for a list of numbers that captures each piece's meaning, and stores both in Postgres. Search (S3.3) compares a question's numbers with these.
@@ -145,7 +145,7 @@ cd rag-service
 $env:DATABASE_URL = 'postgresql://saathi:<POSTGRES_PASSWORD from .env>@localhost:5432/saathi'
 .\.venv\Scripts\python -m uvicorn app.main:create_app --factory --port 8000
 ```
-It also needs `$env:EMBEDDING_API_KEY` (the key from `.env`). Expected log line: `"msg": "rag-service started"`. Without `DATABASE_URL` or `EMBEDDING_API_KEY` it stops at once with a `ConfigError` naming the missing setting. Install the new packages first if your `.venv` predates S3.1: `.\.venv\Scripts\python -m pip install -r requirements-dev.txt`.
+It also needs `$env:EMBEDDING_API_KEY` (the key from `.env`; the chat model reuses it). Expected log line: `"msg": "rag-service started"`. Without `DATABASE_URL` or `EMBEDDING_API_KEY` it stops at once with a `ConfigError` naming the missing setting. Install the new packages first if your `.venv` predates S3.1: `.\.venv\Scripts\python -m pip install -r requirements-dev.txt`.
 
 | Env var | Default | Meaning |
 |---|---|---|
@@ -197,4 +197,35 @@ Expected (2026-12-09): `hit@1=1.00 hit@k=1.00` for both `hi` and `en`, `no-match
 | `RETRIEVAL_MIN_SCORE` | `0.69` | Below this best score, return nothing. Tuned with the threshold table: off-topic questions scored at most 0.663, right answers at least 0.726. |
 | `RETRIEVAL_ALIAS_BOOST` | `0.15` | Extra score for a scheme named in the question. |
 | `EMBEDDING_QUERY_TEMPLATE` | `task: search result \| query: {text}` | How a question is sent for embedding (Google's documented format). |
+
+## Answers (`POST /ask`)
+`/ask` answers a question **only from the verified scheme texts**:
+1. Search (as `/retrieve`). If nothing matches, the answer is `no_match` and the chat model is **not** called.
+2. The model (`gemini-3.5-flash-lite`) gets the found texts numbered `[1]`, `[2]`... and strict rules: use only these texts, cite `[n]`, copy numbers exactly, no links, never say for certain that someone is eligible, mention any enrolment note.
+3. Code checks the answer before returning it:
+   - links are removed (`url_removed`);
+   - citations to texts that don't exist are removed (`citation_removed:7`);
+   - numbers not found in the texts, question or chat are flagged (`number_not_in_context:5000`; warned, not blocked);
+   - a reply in the wrong language is flagged (`lang_mismatch`);
+   - if the answer cites nothing, the best match is still given as a source (`no_citation`).
+4. `sources` are the schemes the answer cites, with URL, `last_verified` and any `enrolment` note **from the data**.
+
+If the model fails (timeout, quota), the status is `degraded`: no answer text, but the sources are still returned. If search itself fails, the response is `503 {"error": "embedding_unavailable"}`.
+
+Try it (rag-service running):
+```powershell
+$b = [Text.Encoding]::UTF8.GetBytes((@{question='पीएम किसान में कितना पैसा मिलता है?'} | ConvertTo-Json))
+$r = Invoke-RestMethod -Method Post -Uri http://localhost:8000/ask -ContentType 'application/json; charset=utf-8' -Body $b
+$r.status; $r.answer; $r.sources | Format-Table ref, scheme_id, url; $r.grounding_warnings
+```
+Expected: `answered`, a Hindi answer saying Rs. 6000 per year in three instalments of Rs. 2000 with `[1]`, source `pm-kisan https://pmkisan.gov.in/`, and no warnings. It takes about 3-10 seconds. "How do I apply for a new PAN card?" gives `no_match`.
+
+| Env var | Default | Meaning |
+|---|---|---|
+| `LLM_API_KEY` | *(empty: use `EMBEDDING_API_KEY`)* | Key for the chat model. |
+| `LLM_MODEL` | `gemini-3.5-flash-lite` | Free tier: 15 requests/min, 500/day. Gemini 4 Hydrogen and 3.x Flash allow only 20/day. |
+| `LLM_TIMEOUT_S`, `LLM_MAX_RETRIES` | `30`, `1` | A user is waiting, so only one retry. |
+| `LLM_TEMPERATURE`, `LLM_MAX_OUTPUT_TOKENS` | `0.2`, `700` | Low temperature keeps the answer close to the texts. |
+| `LLM_REASONING_EFFORT` | *(model default)* | `minimal`, `low`, `medium` or `high`. Gemini 3/4 cannot switch thinking off. |
+| `LLM_MAX_REQUESTS_PER_MIN`, `LLM_MAX_TOKENS_PER_MIN` | `12`, `200000` | Pacing at 80% of the free tier. |
 

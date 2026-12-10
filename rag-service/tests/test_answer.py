@@ -1,0 +1,141 @@
+"""Tests for the answer flow with a fake search and a fake model. No database, no internet.
+
+The fake model returns whatever reply a test needs, for example an answer with an invented link,
+so we can check that our code catches it. All scheme data here is made up.
+"""
+
+from datetime import date
+
+from app.answer import Answerer
+from app.config import LlmSettings
+from app.models import AskRequest
+from app.pacing import MinuteBudget
+from app.providers import ChatReply, ProviderError
+from app.retrieval import ChunkHit, RetrievalResult, SchemeMatch
+
+ENROLMENT = {"status": "uncertain", "evidence": "Target already achieved.", "source_url": "https://b.gov.in/",
+             "checked": "2026-12-01"}
+
+
+def match(scheme_id: str, text: str, enrolment=None) -> SchemeMatch:
+    hit = ChunkHit(1, scheme_id, "benefits", text, "sha256:x", 0.8, scheme_id.upper(), (scheme_id,),
+                   f"https://{scheme_id}.gov.in/", date(2026, 12, 1), enrolment)
+    return SchemeMatch(scheme_id, scheme_id.upper(), f"https://{scheme_id}.gov.in/", date(2026, 12, 1), 0.8,
+                       [(hit, 0.8)], enrolment)
+
+
+class FakeRetriever:
+    def __init__(self, matches):
+        self.matches = matches
+
+    def retrieve(self, question, history, state_code, top_k, min_score=None):
+        return RetrievalResult(self.matches, {"embed": 100, "retrieve": 5})
+
+
+class FakeLlm:
+    def __init__(self, reply: str = "", error: Exception | None = None):
+        self.reply, self.error, self.calls = reply, error, []
+
+    def chat(self, messages, model, temperature=0.2, max_tokens=None, reasoning_effort=None):
+        self.calls.append(messages)
+        if self.error:
+            raise self.error
+        return ChatReply(self.reply, prompt_tokens=500, completion_tokens=40)
+
+
+MATCHES = [match("scheme-a", "Scheme A - Benefits\nRs 6,000 per year."),
+           match("scheme-b", "Scheme B - Benefits\nRs 3,000 per month.", ENROLMENT)]
+
+
+def ask(llm, matches=MATCHES, question="How much does Scheme A give?", **kw):
+    answerer = Answerer(FakeRetriever(matches), llm, LlmSettings(api_key="unused"), MinuteBudget(100, 10**6),
+                        "fake-embedding")
+    return answerer.ask(AskRequest(question=question, **kw))
+
+
+def test_good_answer_is_returned_with_cited_sources_only():
+    result = ask(FakeLlm("Scheme A gives Rs 6000 per year [1]."), lang="en")
+
+    assert result.status == "answered"
+    assert result.answer == "Scheme A gives Rs 6000 per year [1]."
+    assert [(ref, m.scheme_id) for ref, m in result.sources] == [(1, "scheme-a")]
+    assert result.warnings == []
+    assert result.usage == {"prompt_tokens": 500, "completion_tokens": 40}
+    assert result.model == {"llm": "gemini-3.5-flash-lite", "embedding": "fake-embedding", "prompt_version": "v1"}
+    assert set(result.timings_ms) == {"embed", "retrieve", "generate", "total"}
+
+
+def test_invented_link_is_removed():
+    result = ask(FakeLlm("Apply at https://scheme-a-fake.gov.in now [1]."), lang="en")
+
+    assert "http" not in result.answer
+    assert "url_removed" in result.warnings
+
+
+def test_citation_to_a_missing_text_is_dropped():
+    result = ask(FakeLlm("Scheme A gives Rs 6000 [1] and more [7]."), lang="en")
+
+    assert "[7]" not in result.answer
+    assert "citation_removed:7" in result.warnings
+
+
+def test_number_not_in_the_texts_gives_a_warning():
+    result = ask(FakeLlm("Scheme A gives Rs 5000 [1]."), lang="en")
+
+    assert result.status == "answered"  # decision A: warn, don't block
+    assert "number_not_in_context:5000" in result.warnings
+
+
+def test_model_failure_gives_degraded_with_all_sources():
+    result = ask(FakeLlm(error=ProviderError("timeout")), lang="en")
+
+    assert result.status == "degraded"
+    assert result.answer is None
+    assert [m.scheme_id for _, m in result.sources] == ["scheme-a", "scheme-b"]
+
+
+def test_no_search_match_means_no_model_call():
+    llm = FakeLlm("should never be used")
+
+    result = ask(llm, matches=[], question="Recipe for butter chicken?")
+
+    assert result.status == "no_match"
+    assert llm.calls == []
+    assert result.sources == []
+
+
+def test_model_saying_not_in_data_gives_no_match():
+    result = ask(FakeLlm("NOT_IN_DATA"), lang="en")
+
+    assert result.status == "no_match" and result.answer is None
+
+
+def test_answer_without_citation_falls_back_to_the_best_scheme():
+    result = ask(FakeLlm("Scheme A gives a yearly benefit."), lang="en")
+
+    assert "no_citation" in result.warnings
+    assert [m.scheme_id for _, m in result.sources] == ["scheme-a"]  # decision B
+
+
+def test_english_answer_to_a_hindi_question_is_flagged():
+    result = ask(FakeLlm("Scheme A gives Rs 6000 per year [1]."), question="स्कीम ए में कितना पैसा मिलता है?")
+
+    assert result.lang == "hi"  # detected from the question
+    assert "lang_mismatch" in result.warnings
+
+
+def test_prompt_has_numbered_texts_enrolment_note_language_rule_and_history():
+    llm = FakeLlm("ok [1]")
+
+    ask(llm, lang="hi", history=[{"role": "user", "text": "Tell me about Scheme A"},
+                                 {"role": "assistant", "text": "It is a test scheme."}])
+
+    messages = llm.calls[0]
+    assert messages[0]["role"] == "system" and "Devanagari" in messages[0]["content"]
+    assert [m["role"] for m in messages] == ["system", "user", "assistant", "user"]
+    question_message = messages[-1]["content"]
+    assert "[1] SCHEME-A\nScheme A - Benefits\nRs 6,000 per year." in question_message
+    assert '[2] SCHEME-B\nOfficial note: new applications may not be accepted. ' \
+           'The official site says: "Target already achieved."' in question_message
+    # We never add the source URLs to the prompt (links inside verified text are removed from the answer).
+    assert "https://scheme-a.gov.in/" not in question_message

@@ -183,11 +183,26 @@ def test_chat_returns_message_text():
     def handler(request):
         seen["url"] = str(request.url)
         seen["body"] = json.loads(request.content)
-        return httpx.Response(200, json={"choices": [{"message": {"role": "assistant", "content": "Namaste"}}]})
+        return httpx.Response(200, json={"choices": [{"message": {"role": "assistant", "content": "Namaste"}}],
+                                         "usage": {"prompt_tokens": 32, "completion_tokens": 19}})
 
     client, _ = make_client(handler)
-    reply = client.chat([{"role": "user", "content": "hi"}], model="chat-m", max_tokens=50)
+    reply = client.chat([{"role": "user", "content": "hi"}], model="chat-m", max_tokens=50, reasoning_effort="low")
 
-    assert reply == "Namaste"
+    assert (reply.text, reply.prompt_tokens, reply.completion_tokens) == ("Namaste", 32, 19)
     assert seen["url"].endswith("/chat/completions")
     assert seen["body"]["max_tokens"] == 50 and seen["body"]["model"] == "chat-m"
+    assert seen["body"]["reasoning_effort"] == "low"
+
+
+def test_chat_without_usage_or_reasoning_effort():
+    seen = {}
+
+    def handler(request):
+        seen["body"] = json.loads(request.content)
+        return httpx.Response(200, json={"choices": [{"message": {"content": "ok"}}]})
+
+    client, _ = make_client(handler)
+
+    assert client.chat([{"role": "user", "content": "hi"}], model="m").prompt_tokens == 0
+    assert "reasoning_effort" not in seen["body"]

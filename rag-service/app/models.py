@@ -60,12 +60,33 @@ class RetrievedChunk(StrictModel):
     content_hash: str
 
 
+class EnrolmentNote(StrictModel):
+    """Copied from the verified file: the backend shows a fixed notice when this is present."""
+
+    status: Literal["closed", "uncertain"]
+    evidence: str
+
+
 class Source(StrictModel):
-    ref: int  # 1 = best scheme; the answer cites [1], [2]... in Phase 4
+    ref: int  # 1 = best scheme; the answer cites [1], [2]...
     scheme_id: str
     scheme_name: str
     url: str  # always from the verified data, never written by a model
     last_verified: date
+    enrolment: EnrolmentNote | None = None
+
+
+class AskResponse(StrictModel):
+    request_id: uuid.UUID
+    status: Literal["answered", "no_match", "degraded"]
+    lang: Literal["hi", "en"]
+    answer: str | None  # None for no_match and degraded
+    sources: list[Source]
+    retrieved: list[RetrievedChunk]
+    grounding_warnings: list[str]
+    model: dict[str, str]  # {"llm": ..., "embedding": ..., "prompt_version": ...}
+    usage: dict[str, int]
+    timings_ms: dict[str, int]
 
 
 class RetrieveResponse(StrictModel):

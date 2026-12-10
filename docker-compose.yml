@@ -52,6 +52,17 @@ services:
       EMBEDDING_MAX_TOKENS_PER_MIN: ${EMBEDDING_MAX_TOKENS_PER_MIN:-24000}
       RETRIEVAL_MIN_SCORE: ${RETRIEVAL_MIN_SCORE:-0.69}
       RETRIEVAL_ALIAS_BOOST: ${RETRIEVAL_ALIAS_BOOST:-0.15}
+      # Chat model that writes answers. LLM_API_KEY may stay empty: then EMBEDDING_API_KEY is used.
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_BASE_URL: ${LLM_BASE_URL:-https://generativelanguage.googleapis.com/v1beta/openai/}
+      LLM_MODEL: ${LLM_MODEL:-gemini-3.5-flash-lite}
+      LLM_TIMEOUT_S: ${LLM_TIMEOUT_S:-30}
+      LLM_MAX_RETRIES: ${LLM_MAX_RETRIES:-1}
+      LLM_TEMPERATURE: ${LLM_TEMPERATURE:-0.2}
+      LLM_MAX_OUTPUT_TOKENS: ${LLM_MAX_OUTPUT_TOKENS:-700}
+      LLM_REASONING_EFFORT: ${LLM_REASONING_EFFORT:-}
+      LLM_MAX_REQUESTS_PER_MIN: ${LLM_MAX_REQUESTS_PER_MIN:-12}
+      LLM_MAX_TOKENS_PER_MIN: ${LLM_MAX_TOKENS_PER_MIN:-200000}
     # Read-only copy of the verified data, for the loader:
     #   docker compose run --rm rag-service python -m ingest.load /data/schemes
     volumes:
