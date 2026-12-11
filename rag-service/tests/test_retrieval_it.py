@@ -80,6 +80,17 @@ def test_finds_central_schemes_best_first_with_sources_from_the_data(conn):
     assert set(result.timings_ms) == {"embed", "retrieve"}
 
 
+def test_about_is_the_first_line_of_the_verified_overview(conn):
+    add_scheme(conn, "scheme-a", 0.9)
+    add_scheme(conn, "scheme-b", 0.8)  # its raw JSON has no overview
+    conn.execute("UPDATE scheme SET raw = %s WHERE id = 'scheme-a'",
+                 (Jsonb({"sections": {"overview": "A is accident insurance.\nSecond line."}}),))
+
+    result = retriever(conn).retrieve("question", [], None, top_k=5)
+
+    assert [m.about for m in result.matches] == ["A is accident insurance.", None]
+
+
 def test_state_scheme_only_for_its_own_state(conn):
     add_scheme(conn, "central-scheme", 0.6)
     add_scheme(conn, "mp-scheme", 0.9, level="state", state_code="MP")

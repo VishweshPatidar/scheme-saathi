@@ -70,6 +70,7 @@ class ChunkHit:
     url: str
     last_verified: date
     enrolment: dict | None = None  # the scheme's enrolment block from the verified file, if any
+    about: str | None = None  # first line of the scheme's verified overview: what kind of scheme it is
 
 
 @dataclass
@@ -81,6 +82,7 @@ class SchemeMatch:
     score: float  # the scheme's best chunk score
     chunks: list[tuple[ChunkHit, float]] = field(default_factory=list)  # (chunk, score), best first
     enrolment: dict | None = None
+    about: str | None = None
 
 
 def rank(hits: list[ChunkHit], normalized_query: str, top_k: int, min_score: float,
@@ -94,7 +96,7 @@ def rank(hits: list[ChunkHit], normalized_query: str, top_k: int, min_score: flo
         score = hit.similarity + boosted[hit.scheme_id]
         match = by_scheme.setdefault(hit.scheme_id, SchemeMatch(
             hit.scheme_id, hit.scheme_name, hit.url, hit.last_verified, score=float("-inf"),
-            enrolment=hit.enrolment))
+            enrolment=hit.enrolment, about=hit.about))
         match.chunks.append((hit, score))
         match.score = max(match.score, score)
 
@@ -122,7 +124,8 @@ class Retriever(Protocol):
 _SEARCH_SQL = """
     SELECT c.id, c.scheme_id, c.section, c.content, c.content_hash,
            1 - (c.embedding <=> %(q)s::vector) AS similarity,
-           s.name_en, s.name_hi, s.aliases, s.source_urls[1], s.last_verified, s.raw -> 'enrolment'
+           s.name_en, s.name_hi, s.aliases, s.source_urls[1], s.last_verified, s.raw -> 'enrolment',
+           split_part(s.raw #>> '{sections,overview}', chr(10), 1)
     FROM scheme_chunk c
     JOIN scheme s ON s.id = c.scheme_id
     WHERE c.embedding_model = %(model)s
@@ -164,7 +167,7 @@ class PgRetriever:
             log.warning("no chunks to search; run the loader with this EMBEDDING_MODEL",
                         extra={"model": self._embedding.model})
         hits = [ChunkHit(r[0], r[1], r[2], r[3], r[4], float(r[5]), r[6],
-                         tuple(n for n in (r[6], r[7], *r[8]) if n), r[9], r[10], r[11]) for r in rows]
+                         tuple(n for n in (r[6], r[7], *r[8]) if n), r[9], r[10], r[11], r[12] or None) for r in rows]
         matches = rank(hits, normalize(query), top_k,
                        self._settings.min_score if min_score is None else min_score,
                        self._settings.alias_boost, self._settings.chunks_per_scheme)

@@ -166,7 +166,7 @@ class LlmSettings:
     # A user is waiting: one retry only. The first real call took 8 s, so 30 s leaves room.
     timeout_s: float = 30.0
     max_retries: int = 1
-    temperature: float = 0.2  # low = stick to the given text instead of being creative
+    temperature: float = 0.0  # 0 = least random: the same question gets (nearly) the same answer each time
     max_output_tokens: int = 700
     reasoning_effort: str | None = None  # "minimal", "low"... unset = the model's default
     max_requests_per_min: int = 12  # 80% of 15
@@ -191,7 +191,7 @@ class LlmSettings:
             problems.append("LLM_REASONING_EFFORT must be minimal, low, medium or high (or unset)")
         timeout_s = _number(env, "LLM_TIMEOUT_S", "30", float, 1, 120, problems)
         max_retries = _number(env, "LLM_MAX_RETRIES", "1", int, 0, 5, problems)
-        temperature = _number(env, "LLM_TEMPERATURE", "0.2", float, 0, 2, problems)
+        temperature = _number(env, "LLM_TEMPERATURE", "0", float, 0, 2, problems)
         max_output = _number(env, "LLM_MAX_OUTPUT_TOKENS", "700", int, 50, 8000, problems)
         rpm = _number(env, "LLM_MAX_REQUESTS_PER_MIN", "12", int, 1, 100000, problems)
         tpm = _number(env, "LLM_MAX_TOKENS_PER_MIN", "200000", int, 1000, 100000000, problems)

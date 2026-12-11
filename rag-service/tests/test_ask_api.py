@@ -6,6 +6,7 @@ from app.answer import Answerer
 from app.config import LlmSettings, Settings
 from app.main import create_app
 from app.pacing import MinuteBudget
+from app.prompting import PROMPT_VERSION
 from app.providers import ProviderError
 from tests.test_answer import ENROLMENT, FakeLlm, FakeRetriever, match
 
@@ -43,7 +44,7 @@ def test_answered_response_matches_the_contract():
                                 "url": "https://scheme-a.gov.in/", "last_verified": "2026-12-01",
                                 "enrolment": {"status": "uncertain", "evidence": "Target already achieved."}}]
     assert data["grounding_warnings"] == []
-    assert data["model"]["prompt_version"] == "v1"
+    assert data["model"]["prompt_version"] == PROMPT_VERSION
     assert data["usage"] == {"prompt_tokens": 500, "completion_tokens": 40}
     assert len(data["retrieved"]) == 1
 

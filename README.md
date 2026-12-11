@@ -105,7 +105,7 @@ Run the Python tests:
 cd rag-service
 .\.venv\Scripts\python -m pytest
 ```
-Expected: `125 passed, 15 skipped`. The 15 database tests (loader and search) need a database and are skipped without one (see below).
+Expected: `128 passed, 16 skipped`. The 16 database tests (loader and search) need a database and are skipped without one (see below).
 
 To also run the loader tests against the compose database (`docker compose up -d db` first):
 ```powershell
@@ -113,7 +113,7 @@ cd rag-service
 $env:TEST_DATABASE_URL = 'postgresql://saathi:<POSTGRES_PASSWORD from .env>@localhost:5432/saathi'
 .\.venv\Scripts\python -m pytest
 ```
-Expected: `140 passed`. These tests use their own throwaway schema, so your loaded data is not touched.
+Expected: `144 passed`. These tests use their own throwaway schema, so your loaded data is not touched.
 
 ## Load schemes into the database (embeddings)
 The loader cuts each scheme into small pieces ("chunks", one per section and FAQ), asks the embedding model for a list of numbers that captures each piece's meaning, and stores both in Postgres. Search (S3.3) compares a question's numbers with these.
@@ -232,7 +232,7 @@ Expected: `answered`, a Hindi answer saying Rs. 6000 per year in three instalmen
 | `LLM_API_KEY` | *(empty: use `EMBEDDING_API_KEY`)* | Key for the chat model. |
 | `LLM_MODEL` | `gemini-3.5-flash-lite` | Free tier: 15 requests/min, 500/day. Gemini 4 Hydrogen and 3.x Flash allow only 20/day. |
 | `LLM_TIMEOUT_S`, `LLM_MAX_RETRIES` | `30`, `1` | A user is waiting, so only one retry. |
-| `LLM_TEMPERATURE`, `LLM_MAX_OUTPUT_TOKENS` | `0.2`, `700` | Low temperature keeps the answer close to the texts. |
+| `LLM_TEMPERATURE`, `LLM_MAX_OUTPUT_TOKENS` | `0`, `700` | 0 = least random. In our test 0.2 sometimes named the wrong scheme for the same question. |
 | `LLM_REASONING_EFFORT` | *(model default)* | `minimal`, `low`, `medium` or `high`. Gemini 3/4 cannot switch thinking off. |
 | `LLM_MAX_REQUESTS_PER_MIN`, `LLM_MAX_TOKENS_PER_MIN` | `12`, `200000` | Pacing at 80% of the free tier. |
 

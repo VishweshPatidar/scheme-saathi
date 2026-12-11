@@ -10,6 +10,7 @@ from app.answer import Answerer
 from app.config import LlmSettings
 from app.models import AskRequest
 from app.pacing import MinuteBudget
+from app.prompting import PROMPT_VERSION
 from app.providers import ChatReply, ProviderError
 from app.retrieval import ChunkHit, RetrievalResult, SchemeMatch
 
@@ -61,7 +62,8 @@ def test_good_answer_is_returned_with_cited_sources_only():
     assert [(ref, m.scheme_id) for ref, m in result.sources] == [(1, "scheme-a")]
     assert result.warnings == []
     assert result.usage == {"prompt_tokens": 500, "completion_tokens": 40}
-    assert result.model == {"llm": "gemini-3.5-flash-lite", "embedding": "fake-embedding", "prompt_version": "v1"}
+    assert result.model == {"llm": "gemini-3.5-flash-lite", "embedding": "fake-embedding",
+                            "prompt_version": PROMPT_VERSION}
     assert set(result.timings_ms) == {"embed", "retrieve", "generate", "total"}
 
 
@@ -137,5 +139,39 @@ def test_prompt_has_numbered_texts_enrolment_note_language_rule_and_history():
     assert "[1] SCHEME-A\nScheme A - Benefits\nRs 6,000 per year." in question_message
     assert '[2] SCHEME-B\nOfficial note: new applications may not be accepted. ' \
            'The official site says: "Target already achieved."' in question_message
+    # The last earlier user question sits next to the follow-up, so "it" points at the right scheme.
+    assert "Earlier question: Tell me about Scheme A\nFollow-up question: " in question_message
     # We never add the source URLs to the prompt (links inside verified text are removed from the answer).
     assert "https://scheme-a.gov.in/" not in question_message
+
+
+def test_first_question_has_no_follow_up_line():
+    llm = FakeLlm("ok [1]")
+
+    ask(llm)
+
+    question_message = llm.calls[0][-1]["content"]
+    assert "\nQuestion: " in question_message
+    assert "Earlier question" not in question_message
+
+
+def test_about_line_says_what_kind_of_scheme_it_is():
+    """Search picked only the eligibility piece, so the model needs the overview line to know the scheme's type."""
+    llm = FakeLlm("ok [1]")
+    scheme = match("scheme-a", "Scheme A - Eligibility\nAge 18 to 70.")
+    scheme.about = "Scheme A is an accident insurance scheme."
+
+    ask(llm, matches=[scheme])
+
+    assert ("[1] SCHEME-A\nAbout: Scheme A is an accident insurance scheme.\n"
+            "Scheme A - Eligibility") in llm.calls[0][-1]["content"]
+
+
+def test_about_line_is_not_repeated_when_the_overview_was_found():
+    llm = FakeLlm("ok [1]")
+    scheme = match("scheme-a", "Scheme A - Overview\nScheme A is an accident insurance scheme.")
+    scheme.about = "Scheme A is an accident insurance scheme."
+
+    ask(llm, matches=[scheme])
+
+    assert llm.calls[0][-1]["content"].count("accident insurance scheme") == 1
