@@ -173,11 +173,11 @@ rag-service\.venv\Scripts\python eval\validate_golden.py
 ```
 Expected while the set is incomplete: `WARN` lines about the language/type mix, then `OK N question(s) (hi X, en Y)`. Real problems print `ERROR line N (gNNN): ...` and exit with code 1.
 
-Run its tests (golden validator and hit-rate maths):
+Run its tests (golden validator, hit-rate maths and answer-eval checks):
 ```powershell
 rag-service\.venv\Scripts\python -m pytest eval
 ```
-Expected: `25 passed`.
+Expected: `40 passed`.
 
 ## Search (`POST /retrieve`) and the hit-rate eval
 Search turns a question into numbers (1 embedding request), compares them with every stored chunk, and returns the best schemes, best first.
@@ -235,6 +235,19 @@ Expected: `answered`, a Hindi answer saying Rs. 6000 per year in three instalmen
 | `LLM_TEMPERATURE`, `LLM_MAX_OUTPUT_TOKENS` | `0.2`, `700` | Low temperature keeps the answer close to the texts. |
 | `LLM_REASONING_EFFORT` | *(model default)* | `minimal`, `low`, `medium` or `high`. Gemini 3/4 cannot switch thinking off. |
 | `LLM_MAX_REQUESTS_PER_MIN`, `LLM_MAX_TOKENS_PER_MIN` | `12`, `200000` | Pacing at 80% of the free tier. |
+
+### Answer eval (S4.3)
+`eval/run_answers.py` asks all golden questions through `POST /ask` and writes `eval/out/answers-YYYYMMDD.csv`. The automatic columns check status, language, sources (only expected schemes) and links (only from the data), and give `must_include` hints. Then **you** score each answered row for correctness, groundedness and fluency (0-2), following [eval/RUBRIC.md](eval/RUBRIC.md).
+```powershell
+rag-service\.venv\Scripts\python eval\run_answers.py
+```
+Expected: about 6-8 minutes (it waits 6 s between questions to stay under the model's per-minute limit, and uses about 54 of the 500 daily model calls), then a summary per language, a list of "rows to look at closely", and `Saved eval\out\answers-YYYYMMDD.csv`. It never overwrites an earlier file. `--ids g017,g050` re-asks only those questions.
+
+Open the CSV in Excel, fill in `correctness`, `groundedness` and `fluency` for every `answered` row, save it as **CSV UTF-8**, then check the gate:
+```powershell
+rag-service\.venv\Scripts\python eval\run_answers.py --score eval\out\answers-YYYYMMDD.csv
+```
+Expected: the three averages, then `GATE PASSED` when no answered row has correctness 0, each average is at least 1.6, and every off-topic question got `no_match`. Unscored rows are listed and give `GATE NOT PASSED (scoring incomplete)`.
 
 ## Ask the bot in Telegram (S4.2)
 Every text message goes through these steps (in `backend/.../bot/UpdateRouter.java`):
