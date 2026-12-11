@@ -40,8 +40,8 @@ class TelegramPollerTest {
 
 	@Test
 	void survivesApiErrorThenHandlesUpdatesAndAdvancesOffset() throws Exception {
-		Update first = new Update(10, null);
-		Update second = new Update(11, null);
+		Update first = Update.ofMessage(10, null);
+		Update second = Update.ofMessage(11, null);
 		CountDownLatch thirdPoll = new CountDownLatch(1);
 		when(client.getUpdates(anyLong(), anyInt()))
 				.thenThrow(new TelegramApiException("getUpdates", 502, "Bad Gateway"))

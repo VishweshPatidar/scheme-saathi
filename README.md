@@ -2,7 +2,7 @@
 
 Telegram bot that answers questions about Indian government schemes in Hindi and English, using only verified scheme data and citing official sources.
 
-Current state: the **Telegram bot answers questions** through rag-service, with sources and a log row per question (S4.2). The backend runs on top of Postgres + pgvector with Flyway migrations, all started with Docker Compose (S1.3). The Python **rag-service** runs with a `/health` endpoint that checks the database (S3.1), a loader puts the verified schemes and their embeddings into Postgres (S3.2), `POST /retrieve` finds the schemes that match a question, measured with a hit-rate eval (S3.3), and `POST /ask` writes a grounded answer with sources (S4.1). A validator checks scheme data files (S2.1), and another checks the golden question set (S2.2).
+Current state: the **Telegram bot answers questions** through rag-service, with sources and a log row per question (S4.2). New users must agree first, and pick Hindi or English (S5.1). The backend runs on top of Postgres + pgvector with Flyway migrations, all started with Docker Compose (S1.3). The Python **rag-service** runs with a `/health` endpoint that checks the database (S3.1), a loader puts the verified schemes and their embeddings into Postgres (S3.2), `POST /retrieve` finds the schemes that match a question, measured with a hit-rate eval (S3.3), and `POST /ask` writes a grounded answer with sources (S4.1). A validator checks scheme data files (S2.1), and another checks the golden question set (S2.2).
 
 ## Requirements
 - Java 21
@@ -51,7 +51,7 @@ Docker Desktop must be running: the integration tests (`*IT`) start a throwaway 
 cd backend
 .\mvnw.cmd verify
 ```
-Expected: `BUILD SUCCESS`, `Tests run: 60` (unit tests) and then `Tests run: 8` (integration tests), 0 failures.
+Expected: `BUILD SUCCESS`, `Tests run: 84` (unit tests) and then `Tests run: 12` (integration tests), 0 failures.
 
 ## Run the bot outside Docker (for development)
 Start the database and rag-service, then run the backend on your machine:
@@ -105,7 +105,7 @@ Run the Python tests:
 cd rag-service
 .\.venv\Scripts\python -m pytest
 ```
-Expected: `128 passed, 16 skipped`. The 16 database tests (loader and search) need a database and are skipped without one (see below).
+Expected: `133 passed, 16 skipped`. The 16 database tests (loader and search) need a database and are skipped without one (see below).
 
 To also run the loader tests against the compose database (`docker compose up -d db` first):
 ```powershell
@@ -113,7 +113,7 @@ cd rag-service
 $env:TEST_DATABASE_URL = 'postgresql://saathi:<POSTGRES_PASSWORD from .env>@localhost:5432/saathi'
 .\.venv\Scripts\python -m pytest
 ```
-Expected: `144 passed`. These tests use their own throwaway schema, so your loaded data is not touched.
+Expected: `149 passed`. These tests use their own throwaway schema, so your loaded data is not touched.
 
 ## Load schemes into the database (embeddings)
 The loader cuts each scheme into small pieces ("chunks", one per section and FAQ), asks the embedding model for a list of numbers that captures each piece's meaning, and stores both in Postgres. Search (S3.3) compares a question's numbers with these.
@@ -249,10 +249,35 @@ rag-service\.venv\Scripts\python eval\run_answers.py --score eval\out\answers-YY
 ```
 Expected: the three averages, then `GATE PASSED` when no answered row has correctness 0, each average is at least 1.6, and every off-topic question got `no_match`. Unscored rows are listed and give `GATE NOT PASSED (scoring incomplete)`.
 
+## Consent, language and commands (S5.1)
+Until a user taps **I agree**, every message gets the consent question. Nothing is stored, and nothing is sent to the AI provider. The text is in `backend/.../bot/Messages.java`. It must stay true: if the bot starts storing or sharing something new, change the text and ask users again.
+
+| User does | Bot does |
+|---|---|
+| sends anything before agreeing | shows what is stored, with two buttons (Hindi / English) |
+| taps a button | saves Telegram id, language and consent time in `app_user`, then welcomes |
+| `/start` | welcome with an example question |
+| `/lang` | shows two language buttons |
+| `/lang en`, `/lang hi` | switches the language of all replies |
+| `/help`, or an unknown command | help |
+
+The saved language always wins: after `/lang en`, a question in Hindi gets an English answer.
+
+If the database is down, the bot says it is unavailable and does **not** answer, because it cannot check consent.
+
+See who agreed (there are no names, only ids):
+```powershell
+docker compose exec db psql -U saathi -d saathi -c "select user_id, lang, consent_at from app_user"
+```
+To see the consent question again on your own test bot, delete the rows (this removes every user's consent):
+```powershell
+docker compose exec db psql -U saathi -d saathi -c "delete from app_user"
+```
+
 ## Ask the bot in Telegram (S4.2)
-Every text message goes through these steps (in `backend/.../bot/UpdateRouter.java`):
+Every question from a user who agreed goes through these steps (in `backend/.../bot/UpdateRouter.java`):
 1. **Mask:** 12-digit Aadhaar-like and 10-digit phone numbers become `[aadhaar]` / `[phone]` before the question leaves the backend.
-2. **Language:** more than 30% Devanagari letters, or a common Hinglish word (*kya, hai, kaise, chahiye*...), means a Hindi answer; otherwise English.
+2. **Language:** the answer uses the user's saved language (`/lang`), whatever language the question is in.
 3. **Ask** rag-service `POST /ask` (the bot shows "typing..." meanwhile).
 4. **Reply** with the answer, a "Sources" list (URL and verified date from the data), a fixed notice for schemes whose official site says applications may be closed, and a fixed "This is not an official decision..." line. These fixed lines come from code, so the model can never leave them out.
 5. **Log** one `query_log` row: masked question, status, sources, timings. The user is stored only as `user_ref = hmac:...` (a keyed fingerprint of the Telegram id), never the raw id.
@@ -264,13 +289,13 @@ Every text message goes through these steps (in `backend/.../bot/UpdateRouter.ja
 | `degraded` (model failed) | an apology + the official links + verify line |
 | rag-service down or too slow | "Sorry, the service is temporarily unavailable..." (`query_log.status = error`) |
 
-Commands such as `/start` get a short welcome for now (real commands come in Phase 5), and messages over 500 characters get a "too long" hint; neither calls the model.
+Commands, and messages over 500 characters (they get a "too long" hint), never call the model.
 
 Try it: put your token and `LOG_HMAC_SECRET` in `.env` (generate the secret once, see `.env.example`), then:
 ```powershell
 docker compose up -d --build
 ```
-Send your bot `PM Kisan kya hai?`. Expected: a Hindi answer with `[1]`, a source line with `https://pmkisan.gov.in/`, and the ⚠️ line. Then check the log row:
+Send your bot `/start`, tap the Hindi button, then send `PM Kisan kya hai?`. Expected: a Hindi answer with `[1]`, a source line with `https://pmkisan.gov.in/`, and the ⚠️ line. Then check the log row:
 ```powershell
 docker compose exec db psql -U saathi -d saathi -c "select status, lang, left(user_ref, 20), timings_ms from query_log order by created_at desc limit 1"
 ```

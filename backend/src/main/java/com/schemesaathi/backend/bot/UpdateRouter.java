@@ -3,10 +3,12 @@ package com.schemesaathi.backend.bot;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.UUID;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.dao.DataAccessException;
 import org.springframework.stereotype.Component;
 
 import com.schemesaathi.backend.log.QueryLogEntry;
@@ -18,13 +20,17 @@ import com.schemesaathi.backend.rag.RagClient;
 import com.schemesaathi.backend.rag.RagUnavailableException;
 import com.schemesaathi.backend.telegram.TelegramApiException;
 import com.schemesaathi.backend.telegram.TelegramClient;
+import com.schemesaathi.backend.telegram.dto.CallbackQuery;
 import com.schemesaathi.backend.telegram.dto.Message;
 import com.schemesaathi.backend.telegram.dto.Update;
+import com.schemesaathi.backend.user.UserRepository;
 
 /**
- * Decides what to do with each incoming update. A text question goes:
- * mask Aadhaar/phone -> detect language -> rag-service /ask -> format reply -> save query_log -> send.
- * Commands (/start, /lang, /delete...) get real handlers in Phase 5.
+ * Decides what to do with each incoming update. Nobody gets past the consent check: until a user has agreed,
+ * every message gets the consent question, and nothing is stored or sent to the AI provider.
+ *
+ * <p>A text question from a user who agreed goes:
+ * mask Aadhaar/phone -> rag-service /ask in the user's saved language -> format reply -> save query_log -> send.
  */
 @Component
 public class UpdateRouter {
@@ -34,58 +40,88 @@ public class UpdateRouter {
 	/** Same limit as rag-service's AskRequest.question. */
 	static final int MAX_QUESTION_CHARS = 500;
 
-	static final String TEXT_ONLY_REPLY =
-			"मुझे अभी सिर्फ़ टेक्स्ट संदेश समझ आते हैं।\nFor now I can only read text messages.";
-
-	/** Reply to any /command until S5.1, so /start (sent when a user first opens the bot) doesn't spend quota. */
-	static final String COMMAND_REPLY = """
-			नमस्ते! मैं सरकारी योजनाओं के बारे में आपके सवालों के जवाब देता हूँ। अपना सवाल लिखें, जैसे: "पीएम किसान में कितना पैसा मिलता है?"
-			Hi! Ask me about Indian government schemes, for example: "How much does PM-KISAN pay?\"""";
-
 	private final TelegramClient telegram;
 	private final RagClient rag;
 	private final QueryLogRepository queryLog;
 	private final UserRef userRef;
+	private final UserRepository users;
+	private final CommandHandler commands;
 
-	public UpdateRouter(TelegramClient telegram, RagClient rag, QueryLogRepository queryLog, UserRef userRef) {
+	public UpdateRouter(TelegramClient telegram, RagClient rag, QueryLogRepository queryLog, UserRef userRef,
+			UserRepository users, CommandHandler commands) {
 		this.telegram = telegram;
 		this.rag = rag;
 		this.queryLog = queryLog;
 		this.userRef = userRef;
+		this.users = users;
+		this.commands = commands;
 	}
 
 	public void handle(Update update) {
-		Message message = update.message();
-		if (message == null || message.chat() == null) {
-			return; // not a new message (e.g. an edit); nothing to do
+		if (update.callbackQuery() != null) {
+			handleButton(update.callbackQuery());
 		}
-		if (!message.chat().isPrivate()) {
-			// The bot is for one-to-one chats only; stay silent if someone adds it to a group.
-			log.debug("Ignoring update {} from a non-private chat", update.updateId());
-			return;
+		else if (update.message() != null) {
+			handleMessage(update.message());
+		}
+		// anything else (e.g. an edit): nothing to do
+	}
+
+	private void handleMessage(Message message) {
+		if (message.chat() == null || !message.chat().isPrivate()) {
+			return; // one-to-one chats only; stay silent if someone adds the bot to a group
 		}
 		if (message.from() != null && message.from().isBot()) {
 			return;
 		}
 		long chatId = message.chat().id();
-		String text = message.text();
-		if (text == null || text.isBlank()) {
-			telegram.sendMessage(chatId, TEXT_ONLY_REPLY);
-			return;
-		}
-		if (text.startsWith("/")) {
-			telegram.sendMessage(chatId, COMMAND_REPLY);
-			return;
-		}
 		// In a private chat the user id equals the chat id; prefer the sender id when Telegram sends it.
 		long userId = message.from() != null ? message.from().id() : chatId;
-		answer(chatId, userId, text.strip());
+		String text = message.text() == null ? "" : message.text().strip();
+		withDatabase(chatId, () -> {
+			Optional<String> lang = users.touchConsentedUser(userId);
+			if (lang.isEmpty()) {
+				commands.askConsent(chatId);
+			}
+			else if (text.isEmpty()) {
+				telegram.sendMessage(chatId, Messages.textOnly(lang.get()));
+			}
+			else if (text.startsWith("/")) {
+				commands.handleCommand(chatId, userId, lang.get(), text);
+			}
+			else {
+				answer(chatId, userId, lang.get(), text);
+			}
+		});
 	}
 
-	private void answer(long chatId, long userId, String text) {
+	private void handleButton(CallbackQuery tap) {
+		if (tap.from() == null || (tap.message() != null && tap.message().chat() != null
+				&& !tap.message().chat().isPrivate())) {
+			return;
+		}
+		stopSpinner(tap.id());
+		long userId = tap.from().id(); // also the chat id: the bot only sends buttons in private chats
+		withDatabase(userId, () -> commands.handleButton(userId, userId, tap.data()));
+	}
+
+	/**
+	 * If the database is down we cannot know whether the user agreed, so the safe choice is to not answer at all:
+	 * the question must not reach the AI provider without consent.
+	 */
+	private void withDatabase(long chatId, Runnable action) {
+		try {
+			action.run();
+		}
+		catch (DataAccessException e) {
+			log.error("database unavailable while handling an update: {}", e.getClass().getSimpleName());
+			telegram.sendMessage(chatId, Messages.UNAVAILABLE);
+		}
+	}
+
+	private void answer(long chatId, long userId, String lang, String text) {
 		long start = System.nanoTime();
 		String question = PiiMasker.mask(text); // before anything leaves this method: provider, DB, logs
-		String lang = LanguageDetector.detect(question);
 		if (question.length() > MAX_QUESTION_CHARS) {
 			telegram.sendHtml(chatId, AnswerFormatter.tooLong(lang));
 			return;
@@ -127,6 +163,15 @@ public class UpdateRouter {
 		}
 		all.put("total", (int) ((System.nanoTime() - start) / 1_000_000));
 		return all;
+	}
+
+	private void stopSpinner(String callbackQueryId) {
+		try {
+			telegram.answerCallbackQuery(callbackQueryId);
+		}
+		catch (TelegramApiException e) {
+			log.debug("answerCallbackQuery failed: {}", e.getMessage()); // e.g. the tap is too old; still handle it
+		}
 	}
 
 	private void showTyping(long chatId) {

@@ -43,6 +43,7 @@ class TelegramClientTest {
 				.andExpect(jsonPath("$.offset").value(42))
 				.andExpect(jsonPath("$.timeout").value(30))
 				.andExpect(jsonPath("$.allowed_updates[0]").value("message"))
+				.andExpect(jsonPath("$.allowed_updates[1]").value("callback_query"))
 				.andRespond(withSuccess("""
 						{"ok":true,"result":[{"update_id":42,"message":{
 						  "message_id":7,"date":1700000000,
@@ -79,6 +80,49 @@ class TelegramClientTest {
 				.andRespond(withSuccess("{\"ok\":true,\"result\":{\"message_id\":8}}", MediaType.APPLICATION_JSON));
 
 		client.sendMessage(555, "hi");
+	}
+
+	@Test
+	void getUpdatesParsesButtonTaps() {
+		server.expect(requestTo(API + "/getUpdates"))
+				.andRespond(withSuccess("""
+						{"ok":true,"result":[{"update_id":43,"callback_query":{
+						  "id":"987654321","chat_instance":"-1","data":"consent:hi",
+						  "from":{"id":555,"is_bot":false,"first_name":"Asha","language_code":"hi"},
+						  "message":{"message_id":8,"date":1700000000,"chat":{"id":555,"type":"private"},
+						    "from":{"id":999,"is_bot":true,"first_name":"Saathi"},"text":"..."}}}]}
+						""", MediaType.APPLICATION_JSON));
+
+		Update update = client.getUpdates(0, 30).getFirst();
+
+		assertThat(update.message()).isNull();
+		assertThat(update.callbackQuery().id()).isEqualTo("987654321");
+		assertThat(update.callbackQuery().from().id()).isEqualTo(555);
+		assertThat(update.callbackQuery().data()).isEqualTo("consent:hi");
+	}
+
+	@Test
+	void sendButtonsPutsEachButtonOnItsOwnRow() {
+		server.expect(requestTo(API + "/sendMessage"))
+				.andExpect(jsonPath("$.chat_id").value(555))
+				.andExpect(jsonPath("$.text").value("Choose"))
+				.andExpect(jsonPath("$.reply_markup.inline_keyboard.length()").value(2))
+				.andExpect(jsonPath("$.reply_markup.inline_keyboard[0][0].text").value("हिंदी"))
+				.andExpect(jsonPath("$.reply_markup.inline_keyboard[0][0].callback_data").value("lang:hi"))
+				.andExpect(jsonPath("$.reply_markup.inline_keyboard[1][0].callback_data").value("lang:en"))
+				.andRespond(withSuccess("{\"ok\":true,\"result\":{\"message_id\":8}}", MediaType.APPLICATION_JSON));
+
+		client.sendButtons(555, "Choose",
+				List.of(new InlineButton("हिंदी", "lang:hi"), new InlineButton("English", "lang:en")));
+	}
+
+	@Test
+	void answerCallbackQuerySendsTheTapId() {
+		server.expect(requestTo(API + "/answerCallbackQuery"))
+				.andExpect(jsonPath("$.callback_query_id").value("987654321"))
+				.andRespond(withSuccess("{\"ok\":true,\"result\":true}", MediaType.APPLICATION_JSON));
+
+		client.answerCallbackQuery("987654321");
 	}
 
 	@Test

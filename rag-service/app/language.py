@@ -3,7 +3,8 @@
 Devanagari (हिंदी) letters are in the Unicode block U+0900 to U+097F. Example:
     devanagari_share("पीएम किसान kya hai") -> about 0.6 (6 of 10 letters are Devanagari)
 
-This is only a fallback: the backend normally sends `lang` (with the user's /lang choice and Hinglish handling).
+The answer's language is normally the user's saved /lang choice, which the backend sends as `lang`. This is used when
+`lang` is missing, and to notice a Hindi question that needs an English answer.
 """
 
 

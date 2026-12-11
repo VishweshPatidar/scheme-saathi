@@ -6,11 +6,13 @@ so we can check that our code catches it. All scheme data here is made up.
 
 from datetime import date
 
+import pytest
+
 from app.answer import Answerer
 from app.config import LlmSettings
 from app.models import AskRequest
 from app.pacing import MinuteBudget
-from app.prompting import PROMPT_VERSION
+from app.prompting import ENGLISH_REMINDER, PROMPT_VERSION
 from app.providers import ChatReply, ProviderError
 from app.retrieval import ChunkHit, RetrievalResult, SchemeMatch
 
@@ -153,6 +155,29 @@ def test_first_question_has_no_follow_up_line():
     question_message = llm.calls[0][-1]["content"]
     assert "\nQuestion: " in question_message
     assert "Earlier question" not in question_message
+
+
+def test_hindi_question_with_english_saved_ends_with_a_language_reminder():
+    llm = FakeLlm("ok [1]")
+
+    ask(llm, question="योजना A में कितना पैसा मिलता है?", lang="en")
+
+    assert llm.calls[0][-1]["content"].endswith(ENGLISH_REMINDER)
+
+
+@pytest.mark.parametrize(("question", "lang"), [
+    ("योजना A में कितना पैसा मिलता है?", "hi"),
+    ("How much does Scheme A give?", "hi"),
+    ("How much does Scheme A give?", "en"),
+    ("Scheme A me kitna paisa milta hai?", "en"),
+])
+def test_no_language_reminder_in_any_other_case(question, lang):
+    """These prompts must stay exactly as they were when the answer gate was passed."""
+    llm = FakeLlm("ok [1]")
+
+    ask(llm, question=question, lang=lang)
+
+    assert llm.calls[0][-1]["content"].endswith(f"Question: {question}")
 
 
 def test_about_line_says_what_kind_of_scheme_it_is():

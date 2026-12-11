@@ -1,0 +1,139 @@
+package com.schemesaathi.backend.bot;
+
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyLong;
+import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.Mockito.inOrder;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.verifyNoInteractions;
+import static org.mockito.Mockito.when;
+
+import java.nio.charset.StandardCharsets;
+import java.util.List;
+
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
+import org.junit.jupiter.params.provider.NullSource;
+import org.junit.jupiter.params.provider.ValueSource;
+import org.mockito.ArgumentCaptor;
+import org.mockito.InOrder;
+
+import com.schemesaathi.backend.telegram.InlineButton;
+import com.schemesaathi.backend.telegram.TelegramClient;
+import com.schemesaathi.backend.user.UserRepository;
+
+class CommandHandlerTest {
+
+	private static final long USER = 555;
+
+	private final TelegramClient telegram = mock(TelegramClient.class);
+	private final UserRepository users = mock(UserRepository.class);
+	private final CommandHandler commands = new CommandHandler(telegram, users);
+
+	@Test
+	void consentQuestionHasOneButtonPerLanguageAndStoresNothing() {
+		commands.askConsent(USER);
+
+		assertThat(sentButtons(Messages.CONSENT)).containsExactly(
+				new InlineButton(Messages.AGREE_HI, "consent:hi"),
+				new InlineButton(Messages.AGREE_EN, "consent:en"));
+		verifyNoInteractions(users);
+	}
+
+	@Test
+	void consentTextSaysWhatIsStoredAndThatGoogleSeesQuestions() {
+		// The promise made to users. If this fails, someone changed the text: check it is still true.
+		assertThat(Messages.CONSENT).contains("Telegram ID", "Google", "its people may read them", "Aadhaar",
+				"not a government bot", "उसके लोग इन्हें पढ़ सकते हैं", "सरकारी बॉट नहीं");
+		assertThat(Messages.CONSENT.length()).isLessThan(AnswerFormatter.TELEGRAM_MAX_CHARS);
+	}
+
+	@ParameterizedTest
+	@ValueSource(strings = { "hi", "en" })
+	void tappingAgreeSavesConsentFirstAndThenWelcomes(String lang) {
+		commands.handleButton(USER, USER, "consent:" + lang);
+
+		InOrder order = inOrder(users, telegram); // never say "welcome" before the consent is really saved
+		order.verify(users).saveConsent(USER, lang);
+		order.verify(telegram).sendMessage(USER, Messages.welcome(lang));
+	}
+
+	@ParameterizedTest
+	@NullSource
+	@ValueSource(strings = { "", "consent", "consent:", "consent:fr", "other:hi" })
+	void unknownButtonValuesDoNothing(String data) {
+		commands.handleButton(USER, USER, data);
+
+		verifyNoInteractions(users, telegram);
+	}
+
+	@ParameterizedTest
+	@CsvSource({ "/lang en, en", "/lang EN, en", "/lang english, en", "/lang hi, hi", "/lang  हिंदी, hi",
+			"/lang@SchemeSaathiBot en, en" })
+	void langCommandSwitchesLanguage(String text, String expected) {
+		when(users.setLang(USER, expected)).thenReturn(true);
+
+		commands.handleCommand(USER, USER, "hi", text);
+
+		verify(users).setLang(USER, expected);
+		verify(telegram).sendMessage(USER, Messages.langChanged(expected));
+	}
+
+	@ParameterizedTest
+	@ValueSource(strings = { "/lang", "/lang tamil" })
+	void langWithoutAKnownLanguageShowsButtons(String text) {
+		commands.handleCommand(USER, USER, "hi", text);
+
+		assertThat(sentButtons(Messages.CHOOSE_LANG)).extracting(InlineButton::data)
+				.containsExactly("lang:hi", "lang:en");
+		verify(users, never()).setLang(anyLong(), anyString());
+	}
+
+	@Test
+	void langButtonSwitchesLanguage() {
+		when(users.setLang(USER, "en")).thenReturn(true);
+
+		commands.handleButton(USER, USER, "lang:en");
+
+		verify(telegram).sendMessage(USER, Messages.langChanged("en"));
+	}
+
+	@Test
+	void langButtonWithoutConsentAsksForConsent() {
+		when(users.setLang(USER, "en")).thenReturn(false);
+
+		commands.handleButton(USER, USER, "lang:en");
+
+		verify(telegram).sendButtons(eq(USER), eq(Messages.CONSENT), any());
+		verify(telegram, never()).sendMessage(anyLong(), anyString());
+	}
+
+	@Test
+	void startWelcomesInTheSavedLanguage() {
+		commands.handleCommand(USER, USER, "en", "/start");
+
+		verify(telegram).sendMessage(USER, Messages.welcome("en"));
+	}
+
+	@ParameterizedTest
+	@ValueSource(strings = { "/help", "/something" })
+	void helpAndUnknownCommandsShowHelp(String text) {
+		commands.handleCommand(USER, USER, "hi", text);
+
+		verify(telegram).sendMessage(USER, Messages.help("hi"));
+	}
+
+	@SuppressWarnings("unchecked")
+	private List<InlineButton> sentButtons(String text) {
+		ArgumentCaptor<List<InlineButton>> buttons = ArgumentCaptor.forClass(List.class);
+		verify(telegram).sendButtons(eq(USER), eq(text), buttons.capture());
+		assertThat(buttons.getValue()).allSatisfy(b -> // Telegram rejects longer values
+				assertThat(b.data().getBytes(StandardCharsets.UTF_8).length).isLessThanOrEqualTo(64));
+		return buttons.getValue();
+	}
+}

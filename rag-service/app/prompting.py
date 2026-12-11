@@ -22,12 +22,15 @@ v2: after marking the golden set: keep "lakh"/"crore" as words (v1 turned 20 lak
     everyday Hindi.
 v3: every scheme starts with an "About" line. Search may pick only the "How to apply" and "Eligibility" pieces, and
     then v2 offered PMSBY as life insurance: nothing it was shown said that PMSBY is accident insurance.
+v3.1: a Hindi-script question from a user who chose English (/lang en) gets a reminder after the question. Without
+    it about 1 in 3 such answers came back in Hindi. Every other prompt is exactly the same as in v3.
 """
 
+from app.language import detect_lang
 from app.models import Profile
 from app.retrieval import SchemeMatch
 
-PROMPT_VERSION = "v3"
+PROMPT_VERSION = "v3.1"
 
 # The model writes exactly this when the texts don't answer the question; the code turns it into "no_match".
 NOT_IN_DATA = "NOT_IN_DATA"
@@ -40,6 +43,10 @@ LANGUAGE_RULE = {
            "Keep scheme names as they are, but use the short name if the text gives one."),
     "en": "Write the whole answer in simple English.",
 }
+
+# Put after a Hindi question, because the model tends to copy the language of the last thing it read. The other
+# direction (English question, Hindi answer) and Hinglish questions work without a reminder.
+ENGLISH_REMINDER = "Write the answer in English, even though the question is in Hindi."
 
 SYSTEM_RULES = """You are Scheme Saathi, a helper for questions about Indian government schemes.
 
@@ -106,6 +113,8 @@ def build_messages(question: str, lang: str, matches: list[SchemeMatch],
     # it?" after a PM-KISAN question was sometimes answered for PM-KMY, the next scheme in the list.
     earlier = [text for role, text in history if role == "user"]
     asked = f"Earlier question: {earlier[-1]}\nFollow-up question: {question}" if earlier else f"Question: {question}"
+    if lang == "en" and detect_lang(question) == "hi":
+        asked += f"\n\n{ENGLISH_REMINDER}"
     messages.append({"role": "user", "content": (
         f"Scheme texts:\n\n{context}\n\n"
         f"User profile (coarse, may be incomplete): {_profile_line(profile)}\n\n"

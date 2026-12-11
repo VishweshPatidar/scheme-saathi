@@ -13,7 +13,7 @@ import com.schemesaathi.backend.telegram.dto.TelegramResponse;
 import com.schemesaathi.backend.telegram.dto.Update;
 
 /**
- * Minimal Telegram Bot API client: the two methods the bot needs.
+ * Minimal Telegram Bot API client: only the methods the bot needs.
  * Every failure becomes a {@link TelegramApiException} that is safe to log.
  */
 public class TelegramClient {
@@ -35,8 +35,8 @@ public class TelegramClient {
 	}
 
 	/**
-	 * Long-polls for new messages. Telegram holds the call open for up to {@code timeoutSeconds}
-	 * and returns early as soon as a message arrives.
+	 * Long-polls for new messages and button taps. Telegram holds the call open for up to {@code timeoutSeconds}
+	 * and returns early as soon as one arrives.
 	 *
 	 * @param offset id of the first update to return; passing lastId + 1 confirms everything before it
 	 */
@@ -44,7 +44,7 @@ public class TelegramClient {
 		Map<String, Object> body = Map.of(
 				"offset", offset,
 				"timeout", timeoutSeconds,
-				"allowed_updates", List.of("message"));
+				"allowed_updates", List.of("message", "callback_query"));
 		List<Update> result = call("getUpdates", body, UPDATES).result();
 		return result == null ? List.of() : result;
 	}
@@ -60,6 +60,20 @@ public class TelegramClient {
 	public void sendHtml(long chatId, String html) {
 		call("sendMessage", Map.of("chat_id", chatId, "text", html, "parse_mode", "HTML",
 				"link_preview_options", Map.of("is_disabled", true)), ANY);
+	}
+
+	/** Sends plain text with buttons under it, one button per row (long Hindi labels get cut off side by side). */
+	public void sendButtons(long chatId, String text, List<InlineButton> buttons) {
+		List<List<Map<String, String>>> rows = buttons.stream()
+				.map(b -> List.of(Map.of("text", b.text(), "callback_data", b.data())))
+				.toList();
+		call("sendMessage", Map.of("chat_id", chatId, "text", text,
+				"reply_markup", Map.of("inline_keyboard", rows)), ANY);
+	}
+
+	/** Tells Telegram the tap was received. Without this the button keeps showing a loading spinner. */
+	public void answerCallbackQuery(String callbackQueryId) {
+		call("answerCallbackQuery", Map.of("callback_query_id", callbackQueryId), ANY);
 	}
 
 	/** Shows "typing..." in the chat for up to 5 seconds, or until the bot's next message arrives. */
