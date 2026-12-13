@@ -7,7 +7,7 @@ from datetime import date
 
 import pytest
 
-from app.retrieval import ChunkHit, build_query_text, names_scheme, normalize, rank
+from app.retrieval import ChunkHit, build_query_text, names_any_scheme, names_scheme, normalize, rank
 
 
 @pytest.mark.parametrize("text, expected", [
@@ -84,3 +84,16 @@ def test_top_k_and_chunks_per_scheme_limits():
 
 def test_no_chunks_returns_nothing():
     assert ranked_ids([]) == []
+
+
+@pytest.mark.parametrize(("question", "named"), [
+    ("What is Ayushman Bharat?", True),
+    ("उज्ज्वला योजना क्या है?", True),
+    ("PM-Kisan ke documents?", True),
+    ("इसके लिए कौन से डाक्यूमेंट्स चाहिए?", False),
+    ("How do I apply?", False),
+    ("पेंशन की कौन सी योजना है?", False),
+])
+def test_names_any_scheme_spots_a_new_topic(question, named):
+    names = ["Ayushman Bharat", "उज्ज्वला योजना", "PM Kisan", "Atal Pension Yojana"]
+    assert names_any_scheme(question, names) is named

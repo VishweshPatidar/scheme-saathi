@@ -12,7 +12,7 @@ from app.answer import Answerer
 from app.config import LlmSettings
 from app.models import AskRequest
 from app.pacing import MinuteBudget
-from app.prompting import ENGLISH_REMINDER, PROFILE_NOTE, PROMPT_VERSION
+from app.prompting import ENGLISH_REMINDER, build_messages, PROFILE_NOTE, PROMPT_VERSION
 from app.providers import ChatReply, ProviderError
 from app.retrieval import ChunkHit, RetrievalResult, SchemeMatch
 
@@ -207,6 +207,16 @@ def test_without_a_profile_there_is_no_note_and_no_age_check(profile):
     assert "Age check" not in message
     assert "How to use the user profile" not in message
     assert "may be incomplete): not given\n\nQuestion: " in message
+
+
+def test_new_topic_is_sent_as_a_plain_question_but_keeps_the_earlier_turns():
+    history = [("user", "Tell me about Scheme B"), ("assistant", "Scheme B is a test scheme.")]
+
+    messages, _ = build_messages("What is Scheme A?", "en", MATCHES, history, None, follow_up=False)
+
+    assert [m["role"] for m in messages] == ["system", "user", "assistant", "user"]
+    assert messages[-1]["content"].endswith("Question: What is Scheme A?")
+    assert "Earlier question" not in messages[-1]["content"]
 
 
 def test_about_line_says_what_kind_of_scheme_it_is():

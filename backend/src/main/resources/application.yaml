@@ -26,6 +26,10 @@ saathi:
     base-url: ${RAG_BASE_URL:http://localhost:8000}
     timeout: ${RAG_TIMEOUT_MS:40000}ms
 
+  session:
+    # How long the bot remembers recent questions for follow-ups (in memory only).
+    ttl: ${SESSION_TTL_MIN:30}m
+
   log:
     # Key for the HMAC user_ref in query_log. Required when TELEGRAM_BOT_TOKEN is set.
     hmac-secret: ${LOG_HMAC_SECRET:}

@@ -2,7 +2,7 @@
 
 Telegram bot that answers questions about Indian government schemes in Hindi and English, using only verified scheme data and citing official sources.
 
-Current state: the **Telegram bot answers questions** through rag-service, with sources and a log row per question (S4.2). New users must agree first, and pick Hindi or English (S5.1). They can add an optional age group and occupation with `/profile` (S5.2). The backend runs on top of Postgres + pgvector with Flyway migrations, all started with Docker Compose (S1.3). The Python **rag-service** runs with a `/health` endpoint that checks the database (S3.1), a loader puts the verified schemes and their embeddings into Postgres (S3.2), `POST /retrieve` finds the schemes that match a question, measured with a hit-rate eval (S3.3), and `POST /ask` writes a grounded answer with sources (S4.1). A validator checks scheme data files (S2.1), and another checks the golden question set (S2.2).
+Current state: the **Telegram bot answers questions** through rag-service, with sources and a log row per question (S4.2). New users must agree first, and pick Hindi or English (S5.1). They can add an optional age group and occupation with `/profile` (S5.2), and ask follow-up questions (S5.3). The backend runs on top of Postgres + pgvector with Flyway migrations, all started with Docker Compose (S1.3). The Python **rag-service** runs with a `/health` endpoint that checks the database (S3.1), a loader puts the verified schemes and their embeddings into Postgres (S3.2), `POST /retrieve` finds the schemes that match a question, measured with a hit-rate eval (S3.3), and `POST /ask` writes a grounded answer with sources (S4.1). A validator checks scheme data files (S2.1), and another checks the golden question set (S2.2).
 
 ## Requirements
 - Java 21
@@ -51,7 +51,7 @@ Docker Desktop must be running: the integration tests (`*IT`) start a throwaway 
 cd backend
 .\mvnw.cmd verify
 ```
-Expected: `BUILD SUCCESS`, `Tests run: 106` (unit tests) and then `Tests run: 16` (integration tests), 0 failures.
+Expected: `BUILD SUCCESS`, `Tests run: 117` (unit tests) and then `Tests run: 16` (integration tests), 0 failures.
 
 ## Run the bot outside Docker (for development)
 Start the database and rag-service, then run the backend on your machine:
@@ -79,6 +79,7 @@ Run only **one** instance per token: stop the compose `backend` first (`docker c
 | `DB_USER`, `DB_PASSWORD` | `saathi`, *(empty)* | Backend database login. Compose fills them from the `POSTGRES_*` values. |
 | `TELEGRAM_BOT_TOKEN` | *(unset)* | Bot token. Unset means the app starts without polling. |
 | `TELEGRAM_POLL_TIMEOUT_S` | `30` | Long-poll window in seconds. |
+| `SESSION_TTL_MIN` | `30` | Minutes the bot remembers recent questions for follow-ups. |
 | `RAG_BASE_URL` | `http://localhost:8000` | rag-service address. Compose sets `http://rag-service:8000`. |
 | `RAG_TIMEOUT_MS` | `40000` | How long the bot waits for one answer. Answers take about 3-11 s. |
 | `LOG_HMAC_SECRET` | *(required with a bot token)* | Key for `user_ref` in `query_log`. At least 32 characters; keep it stable, or old log rows can no longer be linked to a user (for `/delete`). |
@@ -105,7 +106,7 @@ Run the Python tests:
 cd rag-service
 .\.venv\Scripts\python -m pytest
 ```
-Expected: `154 passed, 17 skipped`. The 17 database tests (loader and search) need a database and are skipped without one (see below).
+Expected: `161 passed, 19 skipped`. The 19 database tests (loader and search) need a database and are skipped without one (see below).
 
 To also run the loader tests against the compose database (`docker compose up -d db` first):
 ```powershell
@@ -113,7 +114,7 @@ cd rag-service
 $env:TEST_DATABASE_URL = 'postgresql://saathi:<POSTGRES_PASSWORD from .env>@localhost:5432/saathi'
 .\.venv\Scripts\python -m pytest
 ```
-Expected: `171 passed`. These tests use their own throwaway schema, so your loaded data is not touched.
+Expected: `180 passed`. These tests use their own throwaway schema, so your loaded data is not touched.
 
 ## Load schemes into the database (embeddings)
 The loader cuts each scheme into small pieces ("chunks", one per section and FAQ), asks the embedding model for a list of numbers that captures each piece's meaning, and stores both in Postgres. Search (S3.3) compares a question's numbers with these.
@@ -292,6 +293,16 @@ See what is saved:
 ```powershell
 docker compose exec db psql -U saathi -d saathi -c "select age_band, occupation from user_profile"
 ```
+
+## Follow-up questions (S5.3)
+The bot remembers each user's last 3 answered questions for 30 minutes (`SESSION_TTL_MIN`), so "iske liye documents?" after "PM Kisan kya hai?" is about PM-KISAN. The backend sends these turns to `/ask` as `history`.
+
+- **Memory only** (`backend/.../bot/ConversationMemory.java`): the turns are never written to disk, so the consent promise ("questions are saved with a code, not your Telegram ID") stays true. After a restart the bot has forgotten them, and the next question is treated as new. The `chat_session` table from the first migration is therefore not used.
+- **Failed or "no information" replies are not remembered.** There is nothing to follow up on.
+- **New topic:** if the question names a scheme ("What is Ayushman Bharat?"), rag-service leaves the earlier question out of the search and the prompt (prompt v3.3). Without this, the earlier scheme was ranked first and that question got "no information".
+- **Known limit:** a new topic that names no scheme ("पेंशन की कौन सी योजना है?" after a PM-KISAN question) is still searched together with the earlier question. In tests the answer was right anyway, but the earlier scheme ranked first.
+
+Try it in Telegram: send `PM Kisan kya hai?`, then `iske liye documents?`. Expected: PM-KISAN documents (Aadhaar, bank account, eKYC). Then `What is Ayushman Bharat?` gives a PM-JAY answer, not PM-KISAN.
 
 ## Ask the bot in Telegram (S4.2)
 Every question from a user who agreed goes through these steps (in `backend/.../bot/UpdateRouter.java`):

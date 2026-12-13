@@ -62,7 +62,8 @@ class Answerer:
         if not found.matches:
             return self._finish(result, start)  # nothing close enough: no model call, nothing to invent
 
-        messages, context = build_messages(request.question, lang, found.matches, history, request.profile)
+        messages, context = build_messages(request.question, lang, found.matches, history, request.profile,
+                                           follow_up=found.used_history)
         all_refs = list(enumerate(found.matches, start=1))
         generate_start = time.perf_counter()
         try:

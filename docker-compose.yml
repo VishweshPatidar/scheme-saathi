@@ -30,6 +30,7 @@ services:
       DB_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
       TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
       TELEGRAM_POLL_TIMEOUT_S: ${TELEGRAM_POLL_TIMEOUT_S:-30}
+      SESSION_TTL_MIN: ${SESSION_TTL_MIN:-30}
       RAG_BASE_URL: http://rag-service:8000
       RAG_TIMEOUT_MS: ${RAG_TIMEOUT_MS:-40000}
       # Key for the HMAC user_ref in query_log. Required when TELEGRAM_BOT_TOKEN is set.

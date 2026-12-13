@@ -138,3 +138,21 @@ def test_query_uses_the_documented_prefix_and_the_previous_message(conn):
     retriever(conn, client).retrieve("what documents?", [("user", "Tell me about Bee Yojana")], None, 5)
 
     assert client.texts == ["task: search result | query: Tell me about Bee Yojana\nwhat documents?"]
+
+
+def test_question_that_names_a_scheme_starts_a_new_topic(conn):
+    add_scheme(conn, "scheme-a", 0.9, aliases=("Bee Yojana",))
+    add_scheme(conn, "scheme-c", 0.8, aliases=("Sea Yojana",))
+    client = FakeClient()
+
+    result = retriever(conn, client).retrieve("What is Sea Yojana?", [("user", "Tell me about Bee Yojana")], None, 5)
+
+    assert client.texts == ["task: search result | query: What is Sea Yojana?"]
+    assert result.used_history is False
+
+
+def test_follow_up_and_first_question_report_whether_history_was_used(conn):
+    add_scheme(conn, "scheme-a", 0.9, aliases=("Bee Yojana",))
+
+    assert retriever(conn).retrieve("what documents?", [("user", "Tell me about Bee Yojana")], None, 5).used_history
+    assert not retriever(conn).retrieve("Tell me about Bee Yojana", [], None, 5).used_history

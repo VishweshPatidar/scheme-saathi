@@ -33,6 +33,7 @@ import com.schemesaathi.backend.rag.AskResponse;
 import com.schemesaathi.backend.rag.AskResponse.Source;
 import com.schemesaathi.backend.rag.RagClient;
 import com.schemesaathi.backend.rag.RagUnavailableException;
+import com.schemesaathi.backend.rag.Turn;
 import com.schemesaathi.backend.telegram.TelegramApiException;
 import com.schemesaathi.backend.telegram.TelegramClient;
 import com.schemesaathi.backend.telegram.dto.CallbackQuery;
@@ -58,13 +59,42 @@ class UpdateRouterTest {
 	private final UserRepository users = mock(UserRepository.class);
 	private final ProfileRepository profiles = mock(ProfileRepository.class);
 	private final CommandHandler commands = mock(CommandHandler.class);
-	private final UpdateRouter router = new UpdateRouter(telegram, rag, queryLog, userRef, users, profiles, commands);
+	private final ConversationMemory memory = new ConversationMemory(java.time.Duration.ofMinutes(30));
+	private final UpdateRouter router = new UpdateRouter(telegram, rag, queryLog, userRef, users, profiles, commands,
+			memory);
 
 	/** Most tests are about a user who agreed and chose Hindi. */
 	@BeforeEach
 	void userHasAgreed() {
 		when(users.touchConsentedUser(555)).thenReturn(Optional.of("hi"));
 		when(profiles.find(555)).thenReturn(Profile.EMPTY);
+	}
+
+	@Test
+	void secondQuestionCarriesTheFirstQuestionAndAnswer() {
+		when(rag.ask(any())).thenReturn(ANSWER);
+
+		router.handle(update("private", false, "PM Kisan kya hai?"));
+		router.handle(update("private", false, "इसके लिए कौन से डाक्यूमेंट्स चाहिए?"));
+
+		ArgumentCaptor<AskRequest> requests = ArgumentCaptor.forClass(AskRequest.class);
+		verify(rag, times(2)).ask(requests.capture());
+		assertThat(requests.getAllValues().get(0).history()).isEmpty();
+		assertThat(requests.getAllValues().get(1).history())
+				.containsExactly(Turn.user("PM Kisan kya hai?"), Turn.assistant(ANSWER.answer()));
+	}
+
+	@Test
+	void failedAndNoMatchRepliesAreNotRemembered() {
+		when(rag.ask(any())).thenThrow(new RagUnavailableException("rag_timeout", "slow"));
+		router.handle(update("private", false, "PM Kisan kya hai?"));
+		assertThat(memory.history(555)).isEmpty();
+
+		org.mockito.Mockito.reset(rag);
+		when(rag.ask(any())).thenReturn(new AskResponse(null, "no_match", "hi", null, List.of(), null, List.of(),
+				Map.of(), Map.of(), Map.of()));
+		router.handle(update("private", false, "butter chicken recipe"));
+		assertThat(memory.history(555)).isEmpty();
 	}
 
 	@Test

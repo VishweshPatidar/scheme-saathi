@@ -13,6 +13,7 @@ import static org.springframework.test.web.client.response.MockRestResponseCreat
 import java.net.ConnectException;
 import java.net.http.HttpTimeoutException;
 import java.time.LocalDate;
+import java.util.List;
 import java.util.UUID;
 
 import org.junit.jupiter.api.AfterEach;
@@ -62,7 +63,7 @@ class RagClientTest {
 						 "some_future_field":true}
 						""", MediaType.APPLICATION_JSON));
 
-		AskResponse r = client.ask(new AskRequest(ID, "PM Kisan kya hai?", "hi", null));
+		AskResponse r = client.ask(new AskRequest(ID, "PM Kisan kya hai?", "hi", null, List.of()));
 
 		assertThat(r.status()).isEqualTo(AskResponse.ANSWERED);
 		assertThat(r.sources()).singleElement().satisfies(s -> {
@@ -76,15 +77,17 @@ class RagClientTest {
 	}
 
 	@Test
-	void profileIsSentWithExactlyTheFieldsRagServiceKnows() {
+	void profileAndHistoryAreSentWithExactlyTheFieldsRagServiceKnows() {
 		// rag-service refuses unknown fields with HTTP 422, so an extra one would break every question.
 		server.expect(requestTo("http://rag:8000/ask"))
 				.andExpect(content().json("""
-						{"request_id":"%s","question":"q","lang":"en","profile":{"age_band":"41-50"}}
+						{"request_id":"%s","question":"q","lang":"en","profile":{"age_band":"41-50"},
+						 "history":[{"role":"user","text":"PM Kisan kya hai?"},{"role":"assistant","text":"..."}]}
 						""".formatted(ID), JsonCompareMode.STRICT))
 				.andRespond(withSuccess("{\"status\":\"no_match\"}", MediaType.APPLICATION_JSON));
 
-		client.ask(new AskRequest(ID, "q", "en", new Profile("41-50", null)));
+		client.ask(new AskRequest(ID, "q", "en", new Profile("41-50", null),
+				List.of(Turn.user("PM Kisan kya hai?"), Turn.assistant("..."))));
 
 		server.verify();
 	}
@@ -95,7 +98,7 @@ class RagClientTest {
 				.andRespond(withStatus(HttpStatus.SERVICE_UNAVAILABLE).contentType(MediaType.APPLICATION_JSON)
 						.body("{\"error\":\"embedding_unavailable\"}"));
 
-		assertThatThrownBy(() -> client.ask(new AskRequest(ID, "q", "en", null)))
+		assertThatThrownBy(() -> client.ask(new AskRequest(ID, "q", "en", null, List.of())))
 				.isInstanceOfSatisfying(RagUnavailableException.class, e -> {
 					assertThat(e.reason()).isEqualTo("rag_http_503");
 					assertThat(e.getMessage()).contains("embedding_unavailable");
@@ -107,7 +110,7 @@ class RagClientTest {
 		server.expect(requestTo("http://rag:8000/ask"))
 				.andRespond(withException(new HttpTimeoutException("request timed out")));
 
-		assertThatThrownBy(() -> client.ask(new AskRequest(ID, "q", "en", null)))
+		assertThatThrownBy(() -> client.ask(new AskRequest(ID, "q", "en", null, List.of())))
 				.isInstanceOfSatisfying(RagUnavailableException.class,
 						e -> assertThat(e.reason()).isEqualTo("rag_timeout"));
 	}
@@ -116,7 +119,7 @@ class RagClientTest {
 	void connectionRefusedBecomesRagUnreachable() {
 		server.expect(requestTo("http://rag:8000/ask")).andRespond(withException(new ConnectException("refused")));
 
-		assertThatThrownBy(() -> client.ask(new AskRequest(ID, "q", "en", null)))
+		assertThatThrownBy(() -> client.ask(new AskRequest(ID, "q", "en", null, List.of())))
 				.isInstanceOfSatisfying(RagUnavailableException.class,
 						e -> assertThat(e.reason()).isEqualTo("rag_unreachable"));
 	}

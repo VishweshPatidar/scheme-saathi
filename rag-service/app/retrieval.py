@@ -112,10 +112,18 @@ def rank(hits: list[ChunkHit], normalized_query: str, top_k: int, min_score: flo
     return ranked
 
 
+def names_any_scheme(question: str, names: list[str]) -> bool:
+    """True if the question names one of our schemes, e.g. "What is Ayushman Bharat?"."""
+    return names_scheme(normalize(question), names)
+
+
 @dataclass
 class RetrievalResult:
     matches: list[SchemeMatch]
     timings_ms: dict[str, int]
+    # False when there was history but the question named a scheme, so the earlier question was left out:
+    # after "PM Kisan kya hai?", "What is Ayushman Bharat?" is a new topic, not a follow-up.
+    used_history: bool = True
 
 
 class Retriever(Protocol):
@@ -137,6 +145,9 @@ _SEARCH_SQL = """
       AND (s.level = 'central' OR s.state_code = %(state)s)
     ORDER BY c.embedding <=> %(q)s::vector
 """
+# Every name a user might type: for deciding whether a question starts a new topic.
+_NAMES_SQL = "SELECT name_en, name_hi, aliases FROM scheme"
+
 # "<=>" is pgvector's cosine distance (0 = same direction), so 1 - distance is the similarity.
 # No LIMIT: with ~300 chunks scoring all of them takes a few milliseconds. Above ~5k chunks, add an HNSW index
 # and a LIMIT (then a named scheme outside the limit could be missed by the boost; revisit then).
@@ -159,8 +170,9 @@ class PgRetriever:
 
     def retrieve(self, question: str, history: list[tuple[str, str]], state_code: str | None,
                  top_k: int, min_score: float | None = None) -> RetrievalResult:
-        query = build_query_text(question, history)
         start = time.perf_counter()
+        new_topic = bool(history) and names_any_scheme(question, self._scheme_names())
+        query = question if new_topic else build_query_text(question, history)
         vector = self._embed_query(query)
         embedded = time.perf_counter()
 
@@ -179,4 +191,11 @@ class PgRetriever:
                        self._settings.alias_boost, self._settings.chunks_per_scheme)
         done = time.perf_counter()
         return RetrievalResult(matches, {"embed": round((embedded - start) * 1000),
-                                         "retrieve": round((done - embedded) * 1000)})
+                                         "retrieve": round((done - embedded) * 1000)},
+                               used_history=bool(history) and not new_topic)
+
+    def _scheme_names(self) -> list[str]:
+        # Read on every follow-up: a few dozen short strings, and a reload of the data is seen at once.
+        with self._db.connection() as conn:
+            rows = conn.execute(_NAMES_SQL).fetchall()
+        return [n for name_en, name_hi, aliases in rows for n in (name_en, name_hi, *(aliases or [])) if n]

@@ -27,6 +27,9 @@ v3.1: a Hindi-script question from a user who chose English (/lang en) gets a re
 v3.2: only when the user has a profile (/profile): the code compares the age group with each scheme's age limits, and
     a note says how to use the profile. Before, some answers told a 41-50 year old that a scheme for ages 18 to 40
     was "available for you", or said "you are eligible". Prompts without a profile are exactly the same as in v3.1.
+v3.3: when there is history but the question names a scheme ("What is Ayushman Bharat?" after a PM-KISAN question),
+    it is sent as a new "Question", not as a "Follow-up question". Search does the same (app/retrieval.py). Before,
+    the earlier question pulled the old scheme to the top and that question got "no match".
 """
 
 from app.age_check import describe_limits, outside_age_limits
@@ -34,7 +37,7 @@ from app.language import detect_lang
 from app.models import Profile
 from app.retrieval import SchemeMatch
 
-PROMPT_VERSION = "v3.2"
+PROMPT_VERSION = "v3.3"
 
 # The model writes exactly this when the texts don't answer the question; the code turns it into "no_match".
 NOT_IN_DATA = "NOT_IN_DATA"
@@ -124,8 +127,12 @@ def _profile_line(profile: Profile | None) -> str:
 
 
 def build_messages(question: str, lang: str, matches: list[SchemeMatch],
-                   history: list[tuple[str, str]], profile: Profile | None) -> tuple[list[dict], str]:
-    """The chat messages, plus the context text (the answer checks compare numbers against it)."""
+                   history: list[tuple[str, str]], profile: Profile | None,
+                   follow_up: bool = True) -> tuple[list[dict], str]:
+    """The chat messages, plus the context text (the answer checks compare numbers against it).
+
+    follow_up=False: the question starts a new topic, so the earlier question is not put next to it.
+    """
     context = _context(matches, profile.age_band if profile else None)
     messages = [{"role": "system", "content": SYSTEM_RULES + "\n" + LANGUAGE_RULE[lang]}]
     # Earlier turns help with follow-ups ("what about its documents?"). At most 3 turns (6 messages).
@@ -134,7 +141,8 @@ def build_messages(question: str, lang: str, matches: list[SchemeMatch],
     # Repeat the last earlier question right next to the follow-up. Without it, "what documents are needed for
     # it?" after a PM-KISAN question was sometimes answered for PM-KMY, the next scheme in the list.
     earlier = [text for role, text in history if role == "user"]
-    asked = f"Earlier question: {earlier[-1]}\nFollow-up question: {question}" if earlier else f"Question: {question}"
+    asked = (f"Earlier question: {earlier[-1]}\nFollow-up question: {question}" if earlier and follow_up
+             else f"Question: {question}")
     if _profile_line(profile) != "not given":
         asked += f"\n\n{PROFILE_NOTE}"
     if lang == "en" and detect_lang(question) == "hi":

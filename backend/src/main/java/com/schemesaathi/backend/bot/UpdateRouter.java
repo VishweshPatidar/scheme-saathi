@@ -32,7 +32,7 @@ import com.schemesaathi.backend.user.UserRepository;
  * every message gets the consent question, and nothing is stored or sent to the AI provider.
  *
  * <p>A text question from a user who agreed goes:
- * mask Aadhaar/phone -> rag-service /ask with the saved language and profile -> format reply -> save query_log -> send.
+ * mask Aadhaar/phone -> rag-service /ask with the saved language, profile and recent turns -> format reply -> save query_log -> send.
  */
 @Component
 public class UpdateRouter {
@@ -49,9 +49,11 @@ public class UpdateRouter {
 	private final UserRepository users;
 	private final ProfileRepository profiles;
 	private final CommandHandler commands;
+	private final ConversationMemory memory;
 
 	public UpdateRouter(TelegramClient telegram, RagClient rag, QueryLogRepository queryLog, UserRef userRef,
-			UserRepository users, ProfileRepository profiles, CommandHandler commands) {
+			UserRepository users, ProfileRepository profiles, CommandHandler commands,
+			ConversationMemory memory) {
 		this.telegram = telegram;
 		this.rag = rag;
 		this.queryLog = queryLog;
@@ -59,6 +61,7 @@ public class UpdateRouter {
 		this.users = users;
 		this.profiles = profiles;
 		this.commands = commands;
+		this.memory = memory;
 	}
 
 	public void handle(Update update) {
@@ -139,8 +142,11 @@ public class UpdateRouter {
 		List<String> replies;
 		QueryLogEntry entry;
 		try {
-			AskResponse r = rag.ask(new AskRequest(requestId, question, lang, profile));
+			AskResponse r = rag.ask(new AskRequest(requestId, question, lang, profile, memory.history(userId)));
 			replies = AnswerFormatter.format(r, lang);
+			if (AskResponse.ANSWERED.equals(r.status()) && r.answer() != null) {
+				memory.remember(userId, question, r.answer());
+			}
 			entry = new QueryLogEntry(requestId, ref, lang, question, profile, r.status(), r.answer(),
 					r.retrieved(), r.sources(), r.groundingWarnings(), r.model(), r.usage(), timings(r.timingsMs(), start), null);
 		}
