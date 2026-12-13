@@ -14,6 +14,7 @@ import static org.mockito.Mockito.when;
 
 import java.nio.charset.StandardCharsets;
 import java.util.List;
+import java.util.Optional;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -33,7 +34,8 @@ class CommandHandlerTest {
 
 	private final TelegramClient telegram = mock(TelegramClient.class);
 	private final UserRepository users = mock(UserRepository.class);
-	private final CommandHandler commands = new CommandHandler(telegram, users);
+	private final ProfileWizard profileWizard = mock(ProfileWizard.class);
+	private final CommandHandler commands = new CommandHandler(telegram, users, profileWizard);
 
 	@Test
 	void consentQuestionHasOneButtonPerLanguageAndStoresNothing() {
@@ -111,6 +113,32 @@ class CommandHandlerTest {
 
 		verify(telegram).sendButtons(eq(USER), eq(Messages.CONSENT), any());
 		verify(telegram, never()).sendMessage(anyLong(), anyString());
+	}
+
+	@Test
+	void profileCommandOpensTheWizard() {
+		commands.handleCommand(USER, USER, "en", "/profile");
+
+		verify(profileWizard).open(USER, USER, "en");
+	}
+
+	@Test
+	void profileButtonGoesToTheWizardInTheSavedLanguage() {
+		when(users.touchConsentedUser(USER)).thenReturn(Optional.of("en"));
+
+		commands.handleButton(USER, USER, "profile:age:41-50");
+
+		verify(profileWizard).handleButton(USER, USER, "en", "profile:age:41-50");
+	}
+
+	@Test
+	void profileButtonWithoutConsentAsksForConsentAndSavesNothing() {
+		when(users.touchConsentedUser(USER)).thenReturn(Optional.empty());
+
+		commands.handleButton(USER, USER, "profile:age:41-50");
+
+		verifyNoInteractions(profileWizard);
+		verify(telegram).sendButtons(eq(USER), eq(Messages.CONSENT), any());
 	}
 
 	@Test

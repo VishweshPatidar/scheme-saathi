@@ -4,6 +4,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.springframework.test.web.client.match.MockRestRequestMatchers.jsonPath;
 import static org.springframework.test.web.client.match.MockRestRequestMatchers.method;
+import static org.springframework.test.web.client.match.MockRestRequestMatchers.content;
 import static org.springframework.test.web.client.match.MockRestRequestMatchers.requestTo;
 import static org.springframework.test.web.client.response.MockRestResponseCreators.withException;
 import static org.springframework.test.web.client.response.MockRestResponseCreators.withStatus;
@@ -19,8 +20,11 @@ import org.junit.jupiter.api.Test;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
+import org.springframework.test.json.JsonCompareMode;
 import org.springframework.test.web.client.MockRestServiceServer;
 import org.springframework.web.client.RestClient;
+
+import com.schemesaathi.backend.user.Profile;
 
 /** MockRestServiceServer plays rag-service: no network, no Python needed. Like WireMock, but built into Spring. */
 class RagClientTest {
@@ -58,7 +62,7 @@ class RagClientTest {
 						 "some_future_field":true}
 						""", MediaType.APPLICATION_JSON));
 
-		AskResponse r = client.ask(new AskRequest(ID, "PM Kisan kya hai?", "hi"));
+		AskResponse r = client.ask(new AskRequest(ID, "PM Kisan kya hai?", "hi", null));
 
 		assertThat(r.status()).isEqualTo(AskResponse.ANSWERED);
 		assertThat(r.sources()).singleElement().satisfies(s -> {
@@ -72,12 +76,26 @@ class RagClientTest {
 	}
 
 	@Test
+	void profileIsSentWithExactlyTheFieldsRagServiceKnows() {
+		// rag-service refuses unknown fields with HTTP 422, so an extra one would break every question.
+		server.expect(requestTo("http://rag:8000/ask"))
+				.andExpect(content().json("""
+						{"request_id":"%s","question":"q","lang":"en","profile":{"age_band":"41-50"}}
+						""".formatted(ID), JsonCompareMode.STRICT))
+				.andRespond(withSuccess("{\"status\":\"no_match\"}", MediaType.APPLICATION_JSON));
+
+		client.ask(new AskRequest(ID, "q", "en", new Profile("41-50", null)));
+
+		server.verify();
+	}
+
+	@Test
 	void http503BecomesRagUnavailable() {
 		server.expect(requestTo("http://rag:8000/ask"))
 				.andRespond(withStatus(HttpStatus.SERVICE_UNAVAILABLE).contentType(MediaType.APPLICATION_JSON)
 						.body("{\"error\":\"embedding_unavailable\"}"));
 
-		assertThatThrownBy(() -> client.ask(new AskRequest(ID, "q", "en")))
+		assertThatThrownBy(() -> client.ask(new AskRequest(ID, "q", "en", null)))
 				.isInstanceOfSatisfying(RagUnavailableException.class, e -> {
 					assertThat(e.reason()).isEqualTo("rag_http_503");
 					assertThat(e.getMessage()).contains("embedding_unavailable");
@@ -89,7 +107,7 @@ class RagClientTest {
 		server.expect(requestTo("http://rag:8000/ask"))
 				.andRespond(withException(new HttpTimeoutException("request timed out")));
 
-		assertThatThrownBy(() -> client.ask(new AskRequest(ID, "q", "en")))
+		assertThatThrownBy(() -> client.ask(new AskRequest(ID, "q", "en", null)))
 				.isInstanceOfSatisfying(RagUnavailableException.class,
 						e -> assertThat(e.reason()).isEqualTo("rag_timeout"));
 	}
@@ -98,7 +116,7 @@ class RagClientTest {
 	void connectionRefusedBecomesRagUnreachable() {
 		server.expect(requestTo("http://rag:8000/ask")).andRespond(withException(new ConnectException("refused")));
 
-		assertThatThrownBy(() -> client.ask(new AskRequest(ID, "q", "en")))
+		assertThatThrownBy(() -> client.ask(new AskRequest(ID, "q", "en", null)))
 				.isInstanceOfSatisfying(RagUnavailableException.class,
 						e -> assertThat(e.reason()).isEqualTo("rag_unreachable"));
 	}

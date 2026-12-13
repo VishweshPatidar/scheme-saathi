@@ -13,7 +13,7 @@ import com.schemesaathi.backend.telegram.TelegramClient;
 import com.schemesaathi.backend.user.UserRepository;
 
 /**
- * The consent question, /start, /lang, /help and the button taps that belong to them.
+ * The consent question, /start, /lang, /help and their button taps. /profile goes to {@link ProfileWizard}.
  * Button values look like "consent:hi" or "lang:en": what was asked, then the language picked.
  */
 @Component
@@ -26,10 +26,12 @@ public class CommandHandler {
 
 	private final TelegramClient telegram;
 	private final UserRepository users;
+	private final ProfileWizard profileWizard;
 
-	public CommandHandler(TelegramClient telegram, UserRepository users) {
+	public CommandHandler(TelegramClient telegram, UserRepository users, ProfileWizard profileWizard) {
 		this.telegram = telegram;
 		this.users = users;
+		this.profileWizard = profileWizard;
 	}
 
 	/** Explains what is stored and asks the user to agree. Stores nothing itself. */
@@ -51,12 +53,20 @@ public class CommandHandler {
 		switch (command) {
 			case "/start" -> telegram.sendMessage(chatId, Messages.welcome(lang));
 			case "/lang" -> chooseLang(chatId, userId, parts.length > 1 ? parts[1] : "");
+			case "/profile" -> profileWizard.open(chatId, userId, lang);
 			default -> telegram.sendMessage(chatId, Messages.help(lang)); // /help, and commands we don't know
 		}
 	}
 
 	/** @param data the tapped button's value, e.g. "consent:hi" */
 	public void handleButton(long chatId, long userId, String data) {
+		if (data != null && data.startsWith(ProfileWizard.PREFIX)) {
+			// Buttons stay in the chat for ever, so check consent here too, not only when they were sent.
+			users.touchConsentedUser(userId).ifPresentOrElse(
+					lang -> profileWizard.handleButton(chatId, userId, lang, data),
+					() -> askConsent(chatId));
+			return;
+		}
 		String[] parts = data == null ? new String[0] : data.split(":", 2);
 		Optional<String> lang = parts.length == 2 ? parseLang(parts[1]) : Optional.empty();
 		if (lang.isEmpty()) {

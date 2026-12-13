@@ -24,13 +24,17 @@ v3: every scheme starts with an "About" line. Search may pick only the "How to a
     then v2 offered PMSBY as life insurance: nothing it was shown said that PMSBY is accident insurance.
 v3.1: a Hindi-script question from a user who chose English (/lang en) gets a reminder after the question. Without
     it about 1 in 3 such answers came back in Hindi. Every other prompt is exactly the same as in v3.
+v3.2: only when the user has a profile (/profile): the code compares the age group with each scheme's age limits, and
+    a note says how to use the profile. Before, some answers told a 41-50 year old that a scheme for ages 18 to 40
+    was "available for you", or said "you are eligible". Prompts without a profile are exactly the same as in v3.1.
 """
 
+from app.age_check import describe_limits, outside_age_limits
 from app.language import detect_lang
 from app.models import Profile
 from app.retrieval import SchemeMatch
 
-PROMPT_VERSION = "v3.1"
+PROMPT_VERSION = "v3.2"
 
 # The model writes exactly this when the texts don't answer the question; the code turns it into "no_match".
 NOT_IN_DATA = "NOT_IN_DATA"
@@ -47,6 +51,21 @@ LANGUAGE_RULE = {
 # Put after a Hindi question, because the model tends to copy the language of the last thing it read. The other
 # direction (English question, Hindi answer) and Hinglish questions work without a reminder.
 ENGLISH_REMINDER = "Write the answer in English, even though the question is in Hindi."
+
+# Put after the question when there is a profile.
+PROFILE_NOTE = """How to use the user profile:
+- It is only a broad age group and a type of work. You do not know the user's income, land, family, health, or whether
+  they live in a village or a city.
+- Never write that the user is eligible, fits or meets the rules, or that a scheme is available for them or is "for
+  you" (in Hindi never "आप पात्र हैं", "नियमों पर खरे उतरते हैं" or "आपके लिए उपलब्ध है"). Write what the scheme
+  needs instead: "You can apply if ..." / "अगर ... तो आप आवेदन कर सकते हैं".
+- If a scheme has an "Age check" line, the user cannot join it: say so, with the age rule.
+- Their work helps you choose which schemes to mention first. Never say they cannot get a scheme because of their
+  work, unless a text says that work is excluded (for example "government employees are not eligible"). If no scheme
+  is made for that work, still answer the question with the schemes that give what was asked, and say who each is for.
+- If the question gives other details, or is about another person, use those and ignore the profile.
+- If the question does not ask which scheme to choose or who can join (for example "how much does it pay?"), just
+  answer it and do not mention the profile."""
 
 SYSTEM_RULES = """You are Scheme Saathi, a helper for questions about Indian government schemes.
 
@@ -78,7 +97,7 @@ Rules:
 """
 
 
-def _context(matches: list[SchemeMatch]) -> str:
+def _context(matches: list[SchemeMatch], age_band: str | None) -> str:
     blocks = []
     for ref, match in enumerate(matches, start=1):
         lines = [f"[{ref}] {match.scheme_name}"]
@@ -89,6 +108,9 @@ def _context(matches: list[SchemeMatch]) -> str:
             # The exact official sentence from the verified file, never a paraphrase.
             lines.append(f"Official note: new applications may not be accepted. "
                          f"The official site says: \"{match.enrolment.get('evidence', '')}\"")
+        if outside_age_limits(age_band, match.min_age, match.max_age):
+            lines.append(f"Age check: the age rule is {describe_limits(match.min_age, match.max_age)}. "
+                         f"The user's age group ({age_band}) is outside it.")
         lines.extend(hit.content for hit, _ in match.chunks)
         blocks.append("\n".join(lines))
     return "\n\n".join(blocks)
@@ -104,7 +126,7 @@ def _profile_line(profile: Profile | None) -> str:
 def build_messages(question: str, lang: str, matches: list[SchemeMatch],
                    history: list[tuple[str, str]], profile: Profile | None) -> tuple[list[dict], str]:
     """The chat messages, plus the context text (the answer checks compare numbers against it)."""
-    context = _context(matches)
+    context = _context(matches, profile.age_band if profile else None)
     messages = [{"role": "system", "content": SYSTEM_RULES + "\n" + LANGUAGE_RULE[lang]}]
     # Earlier turns help with follow-ups ("what about its documents?"). At most 3 turns (6 messages).
     for role, text in history[-6:]:
@@ -113,6 +135,8 @@ def build_messages(question: str, lang: str, matches: list[SchemeMatch],
     # it?" after a PM-KISAN question was sometimes answered for PM-KMY, the next scheme in the list.
     earlier = [text for role, text in history if role == "user"]
     asked = f"Earlier question: {earlier[-1]}\nFollow-up question: {question}" if earlier else f"Question: {question}"
+    if _profile_line(profile) != "not given":
+        asked += f"\n\n{PROFILE_NOTE}"
     if lang == "en" and detect_lang(question) == "hi":
         asked += f"\n\n{ENGLISH_REMINDER}"
     messages.append({"role": "user", "content": (

@@ -23,6 +23,8 @@ import com.schemesaathi.backend.telegram.TelegramClient;
 import com.schemesaathi.backend.telegram.dto.CallbackQuery;
 import com.schemesaathi.backend.telegram.dto.Message;
 import com.schemesaathi.backend.telegram.dto.Update;
+import com.schemesaathi.backend.user.Profile;
+import com.schemesaathi.backend.user.ProfileRepository;
 import com.schemesaathi.backend.user.UserRepository;
 
 /**
@@ -30,7 +32,7 @@ import com.schemesaathi.backend.user.UserRepository;
  * every message gets the consent question, and nothing is stored or sent to the AI provider.
  *
  * <p>A text question from a user who agreed goes:
- * mask Aadhaar/phone -> rag-service /ask in the user's saved language -> format reply -> save query_log -> send.
+ * mask Aadhaar/phone -> rag-service /ask with the saved language and profile -> format reply -> save query_log -> send.
  */
 @Component
 public class UpdateRouter {
@@ -45,15 +47,17 @@ public class UpdateRouter {
 	private final QueryLogRepository queryLog;
 	private final UserRef userRef;
 	private final UserRepository users;
+	private final ProfileRepository profiles;
 	private final CommandHandler commands;
 
 	public UpdateRouter(TelegramClient telegram, RagClient rag, QueryLogRepository queryLog, UserRef userRef,
-			UserRepository users, CommandHandler commands) {
+			UserRepository users, ProfileRepository profiles, CommandHandler commands) {
 		this.telegram = telegram;
 		this.rag = rag;
 		this.queryLog = queryLog;
 		this.userRef = userRef;
 		this.users = users;
+		this.profiles = profiles;
 		this.commands = commands;
 	}
 
@@ -128,21 +132,23 @@ public class UpdateRouter {
 		}
 		showTyping(chatId);
 
+		Profile saved = profiles.find(userId);
+		Profile profile = saved.hasAnswers() ? saved : null;
 		UUID requestId = UUID.randomUUID();
 		String ref = userRef.of(userId);
 		List<String> replies;
 		QueryLogEntry entry;
 		try {
-			AskResponse r = rag.ask(new AskRequest(requestId, question, lang));
+			AskResponse r = rag.ask(new AskRequest(requestId, question, lang, profile));
 			replies = AnswerFormatter.format(r, lang);
-			entry = new QueryLogEntry(requestId, ref, lang, question, r.status(), r.answer(), r.retrieved(),
-					r.sources(), r.groundingWarnings(), r.model(), r.usage(), timings(r.timingsMs(), start), null);
+			entry = new QueryLogEntry(requestId, ref, lang, question, profile, r.status(), r.answer(),
+					r.retrieved(), r.sources(), r.groundingWarnings(), r.model(), r.usage(), timings(r.timingsMs(), start), null);
 		}
 		catch (RagUnavailableException e) {
 			// Details go to the log only; the user gets a friendly sentence, never a stack trace.
 			log.warn("rag unavailable request_id={} reason={} detail={}", requestId, e.reason(), e.getMessage());
 			replies = List.of(AnswerFormatter.unavailable(lang));
-			entry = new QueryLogEntry(requestId, ref, lang, question, "error", null, null, null, null, null, null,
+			entry = new QueryLogEntry(requestId, ref, lang, question, profile, "error", null, null, null, null, null, null,
 					timings(Map.of(), start), e.reason());
 		}
 		saveQuietly(entry);

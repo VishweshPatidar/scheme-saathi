@@ -91,6 +91,16 @@ def test_about_is_the_first_line_of_the_verified_overview(conn):
     assert [m.about for m in result.matches] == ["A is accident insurance.", None]
 
 
+def test_age_limits_come_from_the_verified_target_block(conn):
+    add_scheme(conn, "scheme-a", 0.9)
+    add_scheme(conn, "scheme-b", 0.8)  # no age limits
+    conn.execute("UPDATE scheme SET target = %s WHERE id = 'scheme-a'", (Jsonb({"min_age": 18, "max_age": 40}),))
+
+    result = retriever(conn).retrieve("question", [], None, top_k=5)
+
+    assert [(m.min_age, m.max_age) for m in result.matches] == [(18, 40), (None, None)]
+
+
 def test_state_scheme_only_for_its_own_state(conn):
     add_scheme(conn, "central-scheme", 0.6)
     add_scheme(conn, "mp-scheme", 0.9, level="state", state_code="MP")

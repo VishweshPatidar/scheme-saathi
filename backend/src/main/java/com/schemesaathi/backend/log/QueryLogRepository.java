@@ -19,16 +19,17 @@ public class QueryLogRepository {
 
 	public void save(QueryLogEntry e) {
 		jdbc.sql("""
-				INSERT INTO query_log (request_id, user_ref, lang, question, status, answer, retrieved, sources,
+				INSERT INTO query_log (request_id, user_ref, lang, question, profile, status, answer, retrieved, sources,
 				                       grounding_warnings, model, usage, timings_ms, error)
-				VALUES (:requestId, :userRef, :lang, :question, :status, :answer, CAST(:retrieved AS jsonb),
-				        CAST(:sources AS jsonb), CAST(:warnings AS jsonb), CAST(:model AS jsonb),
+				VALUES (:requestId, :userRef, :lang, :question, CAST(:profile AS jsonb), :status, :answer,
+				        CAST(:retrieved AS jsonb), CAST(:sources AS jsonb), CAST(:warnings AS jsonb), CAST(:model AS jsonb),
 				        CAST(:usage AS jsonb), CAST(:timings AS jsonb), :error)
 				""")
 				.param("requestId", e.requestId())
 				.param("userRef", e.userRef())
 				.param("lang", e.lang())
 				.param("question", e.question())
+				.param("profile", toJson(e.profile()))
 				.param("status", e.status())
 				.param("answer", e.answer())
 				.param("retrieved", toJson(e.retrieved()))
@@ -38,6 +39,13 @@ public class QueryLogRepository {
 				.param("usage", toJson(e.usage()))
 				.param("timings", toJson(e.timingsMs()))
 				.param("error", e.error())
+				.update();
+	}
+
+	/** Removes the profile from all of this user's old rows; the questions stay. */
+	public void forgetProfile(String userRef) {
+		jdbc.sql("UPDATE query_log SET profile = NULL WHERE user_ref = :userRef AND profile IS NOT NULL")
+				.param("userRef", userRef)
 				.update();
 	}
 

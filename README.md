@@ -2,7 +2,7 @@
 
 Telegram bot that answers questions about Indian government schemes in Hindi and English, using only verified scheme data and citing official sources.
 
-Current state: the **Telegram bot answers questions** through rag-service, with sources and a log row per question (S4.2). New users must agree first, and pick Hindi or English (S5.1). The backend runs on top of Postgres + pgvector with Flyway migrations, all started with Docker Compose (S1.3). The Python **rag-service** runs with a `/health` endpoint that checks the database (S3.1), a loader puts the verified schemes and their embeddings into Postgres (S3.2), `POST /retrieve` finds the schemes that match a question, measured with a hit-rate eval (S3.3), and `POST /ask` writes a grounded answer with sources (S4.1). A validator checks scheme data files (S2.1), and another checks the golden question set (S2.2).
+Current state: the **Telegram bot answers questions** through rag-service, with sources and a log row per question (S4.2). New users must agree first, and pick Hindi or English (S5.1). They can add an optional age group and occupation with `/profile` (S5.2). The backend runs on top of Postgres + pgvector with Flyway migrations, all started with Docker Compose (S1.3). The Python **rag-service** runs with a `/health` endpoint that checks the database (S3.1), a loader puts the verified schemes and their embeddings into Postgres (S3.2), `POST /retrieve` finds the schemes that match a question, measured with a hit-rate eval (S3.3), and `POST /ask` writes a grounded answer with sources (S4.1). A validator checks scheme data files (S2.1), and another checks the golden question set (S2.2).
 
 ## Requirements
 - Java 21
@@ -51,7 +51,7 @@ Docker Desktop must be running: the integration tests (`*IT`) start a throwaway 
 cd backend
 .\mvnw.cmd verify
 ```
-Expected: `BUILD SUCCESS`, `Tests run: 84` (unit tests) and then `Tests run: 12` (integration tests), 0 failures.
+Expected: `BUILD SUCCESS`, `Tests run: 106` (unit tests) and then `Tests run: 16` (integration tests), 0 failures.
 
 ## Run the bot outside Docker (for development)
 Start the database and rag-service, then run the backend on your machine:
@@ -105,7 +105,7 @@ Run the Python tests:
 cd rag-service
 .\.venv\Scripts\python -m pytest
 ```
-Expected: `133 passed, 16 skipped`. The 16 database tests (loader and search) need a database and are skipped without one (see below).
+Expected: `154 passed, 17 skipped`. The 17 database tests (loader and search) need a database and are skipped without one (see below).
 
 To also run the loader tests against the compose database (`docker compose up -d db` first):
 ```powershell
@@ -113,7 +113,7 @@ cd rag-service
 $env:TEST_DATABASE_URL = 'postgresql://saathi:<POSTGRES_PASSWORD from .env>@localhost:5432/saathi'
 .\.venv\Scripts\python -m pytest
 ```
-Expected: `149 passed`. These tests use their own throwaway schema, so your loaded data is not touched.
+Expected: `171 passed`. These tests use their own throwaway schema, so your loaded data is not touched.
 
 ## Load schemes into the database (embeddings)
 The loader cuts each scheme into small pieces ("chunks", one per section and FAQ), asks the embedding model for a list of numbers that captures each piece's meaning, and stores both in Postgres. Search (S3.3) compares a question's numbers with these.
@@ -259,6 +259,7 @@ Until a user taps **I agree**, every message gets the consent question. Nothing 
 | `/start` | welcome with an example question |
 | `/lang` | shows two language buttons |
 | `/lang en`, `/lang hi` | switches the language of all replies |
+| `/profile` | optional age group and occupation, see below |
 | `/help`, or an unknown command | help |
 
 The saved language always wins: after `/lang en`, a question in Hindi gets an English answer.
@@ -272,6 +273,24 @@ docker compose exec db psql -U saathi -d saathi -c "select user_id, lang, consen
 To see the consent question again on your own test bot, delete the rows (this removes every user's consent):
 ```powershell
 docker compose exec db psql -U saathi -d saathi -c "delete from app_user"
+```
+
+## Optional profile (S5.2)
+`/profile` first says what is saved and sent, and asks **OK, continue** or **No thanks**. Then it asks two questions with buttons: age group and occupation. Each can be skipped. Every tap is saved at once in `user_profile`, and the button itself carries its step (`profile:age:41-50`), so there is no "current step" to store.
+
+- **Sent to Google:** the age group and occupation go with every question. The Telegram id never does.
+- **Change or delete:** `/profile` again. Delete also removes the profile from the user's old `query_log` rows.
+- **Why only two questions:** all schemes are central, so state changes nothing yet; gender and income would change few answers and are more personal.
+- **Age limits are checked by code** (`rag-service/app/age_check.py`), not by the AI. It compares the age group with `min_age` / `max_age` in the verified data and gives the AI the result.
+
+Known limits:
+- "Which scheme is for me?" is too general for the search. Asking about a topic ("which pension scheme can I join?") works.
+- With a profile, the AI still sometimes sounds too sure, for example "you can get it" before naming the conditions. Future improvement: code leaves out schemes whose age limits exclude the user, so the AI never sees them, and adds a fixed line naming them (for example "Not for your age group (41–50): APY, PM-SYM, PM-KMY, joining age 18–40").
+- Golden-set check for prompt v3.2 (2026-12-12): the 12 questions with a profile were run again and marked; the other 48 prompts are unchanged. Gate passed (correctness 1.89, groundedness 1.98, fluency 1.85).
+
+See what is saved:
+```powershell
+docker compose exec db psql -U saathi -d saathi -c "select age_band, occupation from user_profile"
 ```
 
 ## Ask the bot in Telegram (S4.2)

@@ -12,7 +12,7 @@ from app.answer import Answerer
 from app.config import LlmSettings
 from app.models import AskRequest
 from app.pacing import MinuteBudget
-from app.prompting import ENGLISH_REMINDER, PROMPT_VERSION
+from app.prompting import ENGLISH_REMINDER, PROFILE_NOTE, PROMPT_VERSION
 from app.providers import ChatReply, ProviderError
 from app.retrieval import ChunkHit, RetrievalResult, SchemeMatch
 
@@ -178,6 +178,35 @@ def test_no_language_reminder_in_any_other_case(question, lang):
     ask(llm, question=question, lang=lang)
 
     assert llm.calls[0][-1]["content"].endswith(f"Question: {question}")
+
+
+def test_profile_adds_the_age_check_only_to_schemes_whose_limits_exclude_the_user():
+    llm = FakeLlm("ok [1]")
+    young, open_to_all = match("scheme-a", "Scheme A - Benefits"), match("scheme-b", "Scheme B - Benefits")
+    young.min_age, young.max_age = 18, 40
+
+    ask(llm, matches=[young, open_to_all], profile={"age_band": "41-50", "occupation": "farmer"})
+
+    message = llm.calls[0][-1]["content"]
+    assert ("[1] SCHEME-A\nAge check: the age rule is 18 to 40 years. "
+            "The user's age group (41-50) is outside it.") in message
+    assert message.count("Age check:") == 1
+    assert "age_band=41-50, occupation=farmer" in message
+    assert message.endswith(PROFILE_NOTE)
+
+
+@pytest.mark.parametrize("profile", [None, {}])
+def test_without_a_profile_there_is_no_note_and_no_age_check(profile):
+    llm = FakeLlm("ok [1]")
+    young = match("scheme-a", "Scheme A - Benefits")
+    young.min_age, young.max_age = 18, 40
+
+    ask(llm, matches=[young], profile=profile)
+
+    message = llm.calls[0][-1]["content"]
+    assert "Age check" not in message
+    assert "How to use the user profile" not in message
+    assert "may be incomplete): not given\n\nQuestion: " in message
 
 
 def test_about_line_says_what_kind_of_scheme_it_is():

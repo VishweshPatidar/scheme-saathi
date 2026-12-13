@@ -40,6 +40,8 @@ import com.schemesaathi.backend.telegram.dto.Chat;
 import com.schemesaathi.backend.telegram.dto.Message;
 import com.schemesaathi.backend.telegram.dto.Update;
 import com.schemesaathi.backend.telegram.dto.User;
+import com.schemesaathi.backend.user.Profile;
+import com.schemesaathi.backend.user.ProfileRepository;
 import com.schemesaathi.backend.user.UserRepository;
 
 /** Mockito fakes for Telegram, rag-service and the DB: checks the routing decisions only. */
@@ -54,13 +56,37 @@ class UpdateRouterTest {
 	private final QueryLogRepository queryLog = mock(QueryLogRepository.class);
 	private final UserRef userRef = new UserRef("test-secret-that-is-long-enough-123456");
 	private final UserRepository users = mock(UserRepository.class);
+	private final ProfileRepository profiles = mock(ProfileRepository.class);
 	private final CommandHandler commands = mock(CommandHandler.class);
-	private final UpdateRouter router = new UpdateRouter(telegram, rag, queryLog, userRef, users, commands);
+	private final UpdateRouter router = new UpdateRouter(telegram, rag, queryLog, userRef, users, profiles, commands);
 
 	/** Most tests are about a user who agreed and chose Hindi. */
 	@BeforeEach
 	void userHasAgreed() {
 		when(users.touchConsentedUser(555)).thenReturn(Optional.of("hi"));
+		when(profiles.find(555)).thenReturn(Profile.EMPTY);
+	}
+
+	@Test
+	void savedProfileGoesToRagAndIntoTheQueryLog() {
+		Profile farmer = new Profile("41-50", "farmer");
+		when(profiles.find(555)).thenReturn(farmer);
+		when(rag.ask(any())).thenReturn(ANSWER);
+
+		router.handle(update("private", false, "पेंशन की कौन सी योजना है?"));
+
+		verify(rag).ask(argThat(r -> farmer.equals(r.profile())));
+		verify(queryLog).save(argThat(e -> farmer.equals(e.profile())));
+	}
+
+	@Test
+	void withoutAProfileNothingIsSentAboutTheUser() {
+		when(rag.ask(any())).thenReturn(ANSWER);
+
+		router.handle(update("private", false, "पेंशन की कौन सी योजना है?"));
+
+		verify(rag).ask(argThat(r -> r.profile() == null));
+		verify(queryLog).save(argThat(e -> e.profile() == null));
 	}
 
 	@Test
@@ -74,7 +100,7 @@ class UpdateRouterTest {
 
 		verify(commands, times(4)).askConsent(555);
 		verify(commands, never()).handleCommand(anyLong(), anyLong(), anyString(), anyString());
-		verifyNoInteractions(rag, queryLog, telegram);
+		verifyNoInteractions(rag, queryLog, profiles, telegram);
 	}
 
 	@Test
