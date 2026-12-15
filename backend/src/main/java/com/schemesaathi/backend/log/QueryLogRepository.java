@@ -49,6 +49,18 @@ public class QueryLogRepository {
 				.update();
 	}
 
+	/** Removes all rows of this user: questions, answers and everything else. */
+	public void deleteAllOf(String userRef) {
+		jdbc.sql("DELETE FROM query_log WHERE user_ref = :userRef").param("userRef", userRef).update();
+	}
+
+	/** Returns how many rows were removed. */
+	public int deleteOlderThanDays(int days) {
+		return jdbc.sql("DELETE FROM query_log WHERE created_at < now() - :days * interval '1 day'")
+				.param("days", days)
+				.update();
+	}
+
 	private String toJson(Object value) {
 		return value == null ? null : json.writeValueAsString(value);
 	}

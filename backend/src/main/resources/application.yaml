@@ -39,6 +39,8 @@ saathi:
   log:
     # Key for the HMAC user_ref in query_log. Required when TELEGRAM_BOT_TOKEN is set.
     hmac-secret: ${LOG_HMAC_SECRET:}
+    # Questions and answers older than this are deleted. The consent text shows this number.
+    retention-days: ${QUERY_LOG_RETENTION_DAYS:90}
 
 logging:
   level:

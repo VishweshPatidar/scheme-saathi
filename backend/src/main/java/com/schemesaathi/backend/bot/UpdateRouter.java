@@ -10,6 +10,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.dao.DataAccessException;
 import org.springframework.stereotype.Component;
+import org.springframework.transaction.TransactionException;
 
 import com.schemesaathi.backend.limits.RateLimiter;
 import com.schemesaathi.backend.log.QueryLogEntry;
@@ -30,7 +31,7 @@ import com.schemesaathi.backend.user.UserRepository;
 
 /**
  * Decides what to do with each incoming update. Nobody gets past the consent check: until a user has agreed,
- * every message gets the consent question, and nothing is stored or sent to the AI provider.
+ * every message except /delete gets the consent question, and nothing is stored or sent to the AI provider.
  *
  * <p>A text question from a user who agreed goes:
  * mask Aadhaar/phone -> check the limits -> rag-service /ask with the saved language, profile and recent turns -> format reply -> save query_log -> send.
@@ -90,7 +91,10 @@ public class UpdateRouter {
 		String text = message.text() == null ? "" : message.text().strip();
 		withDatabase(chatId, () -> {
 			Optional<String> lang = users.touchConsentedUser(userId);
-			if (lang.isEmpty()) {
+			if (lang.isEmpty() && CommandHandler.isDelete(text)) {
+				commands.askDelete(chatId, lang); // nobody has to agree first just to get their data deleted
+			}
+			else if (lang.isEmpty()) {
 				commands.askConsent(chatId);
 			}
 			else if (text.isEmpty()) {
@@ -123,7 +127,7 @@ public class UpdateRouter {
 		try {
 			action.run();
 		}
-		catch (DataAccessException e) {
+		catch (DataAccessException | TransactionException e) { // the second: no connection to start a transaction
 			log.error("database unavailable while handling an update: {}", e.getClass().getSimpleName());
 			telegram.sendMessage(chatId, Messages.UNAVAILABLE);
 		}
@@ -140,7 +144,7 @@ public class UpdateRouter {
 		RateLimiter.Decision decision = limiter.check(ref);
 		if (decision != RateLimiter.Decision.ALLOWED) {
 			// Not saved in query_log: it used no AI quota, and a saved row would count against the user.
-			log.info("qa.refused user_ref={} reason={}", ref, decision);
+			log.info("qa.refused reason={}", decision);
 			telegram.sendMessage(chatId, refusal(decision, lang));
 			return;
 		}
@@ -168,9 +172,10 @@ public class UpdateRouter {
 					timings(Map.of(), start), e.reason());
 		}
 		saveQuietly(entry);
-		// One line per question, without the question text (user data): ids, status and numbers only.
-		log.info("qa.completed request_id={} user_ref={} lang={} status={} warnings={} timings_ms={}",
-				requestId, ref, lang, entry.status(), entry.groundingWarnings(), entry.timingsMs());
+		// One line per question, without the question text or user_ref: /delete cannot reach these log lines. The
+		// request_id leads to the query_log row for as long as that row exists.
+		log.info("qa.completed request_id={} lang={} status={} warnings={} timings_ms={}",
+				requestId, lang, entry.status(), entry.groundingWarnings(), entry.timingsMs());
 		for (String reply : replies) {
 			telegram.sendHtml(chatId, reply);
 		}

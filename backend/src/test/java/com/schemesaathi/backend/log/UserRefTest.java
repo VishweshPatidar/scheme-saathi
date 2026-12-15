@@ -38,7 +38,7 @@ class UserRefTest {
 	void startupFailsWhenBotRunsWithoutASecret() {
 		TelegramProperties withToken = new TelegramProperties("123:abc", "https://api.telegram.org", null);
 
-		assertThatThrownBy(() -> new LogConfig().userRef(new LogProperties("short"), withToken))
+		assertThatThrownBy(() -> new LogConfig().userRef(new LogProperties("short", 90), withToken))
 				.isInstanceOf(IllegalStateException.class)
 				.hasMessageContaining("LOG_HMAC_SECRET");
 	}
@@ -47,12 +47,17 @@ class UserRefTest {
 	void withoutBotTokenAThrowawaySecretIsUsed() {
 		TelegramProperties noToken = new TelegramProperties("", "https://api.telegram.org", null);
 
-		assertThat(new LogConfig().userRef(new LogProperties(""), noToken).of(1L)).startsWith("hmac:");
+		assertThat(new LogConfig().userRef(new LogProperties("", 90), noToken).of(1L)).startsWith("hmac:");
 	}
 
 	@Test
 	void toStringHidesTheSecret() {
 		assertThat(new UserRef(SECRET).toString()).doesNotContain(SECRET);
-		assertThat(new LogProperties(SECRET).toString()).doesNotContain(SECRET);
+		assertThat(new LogProperties(SECRET, 90).toString()).doesNotContain(SECRET);
+	}
+
+	@Test
+	void retentionOfZeroDaysIsRefusedBecauseItWouldDeleteEverything() {
+		assertThatThrownBy(() -> new LogProperties(SECRET, 0)).hasMessageContaining("QUERY_LOG_RETENTION_DAYS");
 	}
 }

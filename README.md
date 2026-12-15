@@ -51,7 +51,7 @@ Docker Desktop must be running: the integration tests (`*IT`) start a throwaway 
 cd backend
 .\mvnw.cmd verify
 ```
-Expected: `BUILD SUCCESS`, `Tests run: 124` (unit tests) and then `Tests run: 24` (integration tests), 0 failures.
+Expected: `BUILD SUCCESS`, `Tests run: 132` (unit tests) and then `Tests run: 29` (integration tests), 0 failures.
 
 ## Run the bot outside Docker (for development)
 Start the database and rag-service, then run the backend on your machine:
@@ -86,6 +86,7 @@ Run only **one** instance per token: stop the compose `backend` first (`docker c
 | `USER_MIN_INTERVAL_S` | `5` | Seconds between two questions from one user. |
 | `GLOBAL_DAILY_LIMIT` | `300` | Questions from all users together in 24 hours. `0` stops all questions. |
 | `LOG_HMAC_SECRET` | *(required with a bot token)* | Key for `user_ref` in `query_log`. At least 32 characters; keep it stable, or old log rows can no longer be linked to a user (for `/delete`). |
+| `QUERY_LOG_RETENTION_DAYS` | `90` | Questions and answers older than this are deleted. The consent message shows this number. |
 
 ## Scheme data and validator
 Scheme files live in `data/schemes/`, one `<id>.json` per scheme. The authoring guide is [data/schemes/README.md](data/schemes/README.md).
@@ -265,6 +266,7 @@ Until a user taps **I agree**, every message gets the consent question. Nothing 
 | `/lang` | shows two language buttons |
 | `/lang en`, `/lang hi` | switches the language of all replies |
 | `/profile` | optional age group and occupation, see below |
+| `/delete` | asks "are you sure?", then deletes everything about the user, see S5.5 |
 | `/help`, or an unknown command | help |
 
 The saved language always wins: after `/lang en`, a question in Hindi gets an English answer.
@@ -275,10 +277,7 @@ See who agreed (there are no names, only ids):
 ```powershell
 docker compose exec db psql -U saathi -d saathi -c "select user_id, lang, consent_at from app_user"
 ```
-To see the consent question again on your own test bot, delete the rows (this removes every user's consent):
-```powershell
-docker compose exec db psql -U saathi -d saathi -c "delete from app_user"
-```
+To see the consent question again on your own test bot, send `/delete` and confirm. Don't delete `app_user` rows by hand: the questions in `query_log` would stay behind.
 
 ## Optional profile (S5.2)
 `/profile` first says what is saved and sent, and asks **OK, continue** or **No thanks**. Then it asks two questions with buttons: age group and occupation. Each can be skipped. Every tap is saved at once in `user_profile`, and the button itself carries its step (`profile:age:41-50`), so there is no "current step" to store.
@@ -333,6 +332,22 @@ Ask questions in Telegram, a few seconds apart. Once you have 2 in the last 24 h
 Remove-Item Env:USER_DAILY_LIMIT; docker compose up -d
 ```
 Next, `docker compose stop rag-service` and ask again: the bot says the service is unavailable. Start it with `docker compose start rag-service`.
+
+## Delete my data, and log retention (S5.5)
+`/delete` asks for confirmation and then removes the user from `app_user`, `user_profile`, `chat_session` and `query_log` in one transaction (all or nothing), plus the last questions kept in memory. It also works for someone who has not agreed to the consent message.
+
+Questions and answers older than `QUERY_LOG_RETENTION_DAYS` are deleted one minute after the backend starts and then every 24 hours. There is no fixed time such as 3 AM, because the bot's computer may be off then.
+
+- **Adding a table with user data?** Delete from it in `UserDataService`, or use a foreign key to `app_user` with `ON DELETE CASCADE`. `DeleteFlowIT` finds tables with a `user_id` or `user_ref` column by itself and fails if one is forgotten.
+- **Program logs** contain no user id and no `user_ref`, because `/delete` cannot reach them. To look up a logged question, use its `request_id` in `query_log`.
+- **Not reachable:** questions already sent to Google, and the chat in the user's own Telegram. The messages say so.
+- **Known limits:** `/delete` also lowers the 24-hour question counts (S5.4), so someone could delete, agree again and ask more. Google's free quota is then the last stop. And if `LOG_HMAC_SECRET` was changed, `/delete` no longer finds that user's older questions; they go after 90 days.
+
+Try it: ask a question, send `/delete`, tap **Yes, delete everything**, then count the rows:
+```powershell
+docker compose exec db psql -U saathi -d saathi -c "select (select count(*) from app_user) as users, (select count(*) from user_profile) as profiles, (select count(*) from query_log) as questions"
+```
+Expected: `0`, `0` and `0` if you are the only user. Your next message gets the consent question.
 
 ## Ask the bot in Telegram (S4.2)
 Every question from a user who agreed goes through these steps (in `backend/.../bot/UpdateRouter.java`):

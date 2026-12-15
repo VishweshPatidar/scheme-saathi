@@ -51,6 +51,11 @@ public class UserRepository {
 				.update();
 	}
 
+	/** Removes the user. Their profile and session go too (ON DELETE CASCADE in the schema). */
+	public void delete(long userId) {
+		jdbc.sql("DELETE FROM app_user WHERE user_id = :userId").param("userId", userId).update();
+	}
+
 	/** Changes the language of a user who has agreed. Returns false, and stores nothing, if they have not. */
 	public boolean setLang(long userId, String lang) {
 		return jdbc.sql("UPDATE app_user SET lang = :lang WHERE user_id = :userId AND consent_at IS NOT NULL")

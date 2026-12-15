@@ -72,7 +72,7 @@ public class ConversationMemory {
 		conversations.put(userId, new Conversation(last, clock.instant()));
 	}
 
-	/** For /delete (S5.5). */
+	/** For /delete. */
 	public void forget(long userId) {
 		conversations.remove(userId);
 	}

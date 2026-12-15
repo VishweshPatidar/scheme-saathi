@@ -38,6 +38,7 @@ services:
       GLOBAL_DAILY_LIMIT: ${GLOBAL_DAILY_LIMIT:-300}
       # Key for the HMAC user_ref in query_log. Required when TELEGRAM_BOT_TOKEN is set.
       LOG_HMAC_SECRET: ${LOG_HMAC_SECRET:-}
+      QUERY_LOG_RETENTION_DAYS: ${QUERY_LOG_RETENTION_DAYS:-90}
     depends_on:
       db:
         condition: service_healthy

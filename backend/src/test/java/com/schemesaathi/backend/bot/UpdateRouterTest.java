@@ -24,6 +24,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
 import org.springframework.dao.DataAccessResourceFailureException;
+import org.springframework.transaction.CannotCreateTransactionException;
 
 import com.schemesaathi.backend.limits.RateLimiter;
 import com.schemesaathi.backend.log.QueryLogEntry;
@@ -212,6 +213,26 @@ class UpdateRouterTest {
 		router.handle(tap("private", "consent:hi"));
 
 		verify(telegram).sendMessage(555, Messages.UNAVAILABLE);
+	}
+
+	@Test
+	void deleteFailingToStartATransactionSaysUnavailable() {
+		doThrow(new CannotCreateTransactionException("db down")).when(commands)
+				.handleButton(anyLong(), anyLong(), anyString());
+
+		router.handle(tap("private", "delete:yes"));
+
+		verify(telegram).sendMessage(555, Messages.UNAVAILABLE);
+	}
+
+	@Test
+	void deleteWorksWithoutConsent() {
+		when(users.touchConsentedUser(555)).thenReturn(Optional.empty());
+
+		router.handle(update("private", false, "/delete"));
+
+		verify(commands).askDelete(555, Optional.empty());
+		verify(commands, never()).askConsent(anyLong());
 	}
 
 	@Test

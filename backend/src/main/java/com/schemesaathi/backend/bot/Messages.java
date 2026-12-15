@@ -9,14 +9,17 @@ final class Messages {
 	/**
 	 * Shown before anything is stored. In both languages, because we don't know the user's language yet.
 	 * Keep it true: if the bot starts storing or sharing something new, this text must change and users must be
-	 * asked again. The optional profile has its own notice ({@link #profileNotice}), shown before it is saved. The part about Google comes from the Gemini API terms for the free tier (read 2026-12-11).
+	 * asked again. The optional profile has its own notice ({@link #profileNotice}), shown before it is saved. The part
+	 * about Google comes from the Gemini API terms for the free tier (read 2026-12-11). The number of days comes from
+	 * QUERY_LOG_RETENTION_DAYS, so text and behaviour cannot drift apart.
 	 */
-	static final String CONSENT = """
+	private static final String CONSENT = """
 			👋 नमस्ते! मैं सरकारी योजनाओं के बारे में सवालों के जवाब देता हूँ। यह सरकारी बॉट नहीं है।
 
 			• मैं आपकी Telegram ID, भाषा और सहमति का समय सेव करता हूँ।
 			• आपके सवाल और मेरे जवाब भी सेव होते हैं, पर Telegram ID की जगह एक कोड के साथ।
 			• आपके सवाल Google के AI को भेजे जाते हैं। Google इन्हें अपनी सेवाएँ सुधारने में इस्तेमाल कर सकता है, और उसके लोग इन्हें पढ़ सकते हैं।
+			• सवाल और जवाब %1$d दिन बाद हटा दिए जाते हैं। सब कुछ कभी भी हटाने के लिए /delete भेजें।
 			• अपना नाम, आधार, फ़ोन नंबर या बैंक की जानकारी न भेजें।
 
 			——————————
@@ -26,6 +29,7 @@ final class Messages {
 			• I save your Telegram ID, your language and the time you agreed.
 			• I also save your questions and my answers, but with a code instead of your Telegram ID.
 			• Your questions are sent to Google's AI. Google may use them to improve its services, and its people may read them.
+			• Questions and answers are deleted after %1$d days. Send /delete to delete everything at any time.
 			• Please don't send your name, Aadhaar, phone number or bank details.""";
 
 	static final String AGREE_HI = "✅ मैं 18+ हूँ और सहमत हूँ (हिंदी)";
@@ -39,6 +43,10 @@ final class Messages {
 	static final String UNAVAILABLE = AnswerFormatter.UNAVAILABLE_HI + "\n\n" + AnswerFormatter.UNAVAILABLE_EN;
 
 	private Messages() {
+	}
+
+	static String consent(int retentionDays) {
+		return CONSENT.formatted(retentionDays);
 	}
 
 	static String welcome(String lang) {
@@ -66,6 +74,7 @@ final class Messages {
 
 				/profile – अपनी उम्र और काम बताएँ, बदलें या हटाएँ
 				/lang – भाषा बदलें
+				/delete – अपना सारा सेव किया हुआ डेटा हटाएँ
 				/help – यह मदद दिखाएँ
 
 				अपना नाम, आधार, फ़ोन नंबर या बैंक की जानकारी न भेजें।"""
@@ -76,6 +85,7 @@ final class Messages {
 
 				/profile – add, change or delete your age group and work
 				/lang – change the language
+				/delete – delete everything saved about you
 				/help – show this help
 
 				Please don't send your name, Aadhaar, phone number or bank details.""";
@@ -87,6 +97,36 @@ final class Messages {
 
 	static String textOnly(String lang) {
 		return isHindi(lang) ? "मुझे अभी सिर्फ़ टेक्स्ट संदेश समझ आते हैं।" : "For now I can only read text messages.";
+	}
+
+	// --- /delete
+
+	static String deleteConfirm(String lang) {
+		return isHindi(lang)
+				? "मैंने आपके बारे में जो कुछ सेव किया है, वह सब हट जाएगा: Telegram ID, भाषा, प्रोफ़ाइल, आपके सवाल और "
+						+ "मेरे जवाब। इसे वापस नहीं लाया जा सकता। जो सवाल Google को भेजे जा चुके हैं, उन्हें मैं वापस नहीं ले सकता।"
+				: "This deletes everything I have saved about you: your Telegram ID, language, profile, questions and my "
+						+ "answers. It can't be undone. I can't take back questions already sent to Google.";
+	}
+
+	static String deleteYes(String lang) {
+		return isHindi(lang) ? "हाँ, सब हटाएँ" : "Yes, delete everything";
+	}
+
+	static String deleteNo(String lang) {
+		return isHindi(lang) ? "नहीं, रहने दें" : "No, keep it";
+	}
+
+	static String deleted(String lang) {
+		return isHindi(lang)
+				? "हो गया, आपका सेव किया हुआ डेटा हट गया है। यह चैट आपके Telegram में अब भी है, आप इसे वहाँ से हटा सकते हैं। "
+						+ "बॉट फिर से इस्तेमाल करने के लिए /start भेजें।"
+				: "Done, your saved data is deleted. This chat is still in your Telegram; you can delete it there. "
+						+ "To use the bot again, send /start.";
+	}
+
+	static String deleteCancelled(String lang) {
+		return isHindi(lang) ? "ठीक है, कुछ नहीं हटाया गया।" : "OK, nothing was deleted.";
 	}
 
 	// --- limits
