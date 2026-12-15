@@ -163,14 +163,17 @@ class LlmSettings:
     base_url: str = GEMINI_OPENAI_BASE_URL
     # Free tier seen 2026-12-09: 15 requests/min, 500/day (Gemini 4 Hydrogen and 3.x Flash only allow 20/day).
     model: str = "gemini-3.5-flash-lite"
-    # A user is waiting: one retry only. The first real call took 8 s, so 30 s leaves room.
-    timeout_s: float = 30.0
+    # A user is waiting: one retry only. Half the eval answers took about 2 s and 95% under 8 s.
+    timeout_s: float = 15.0
     max_retries: int = 1
     temperature: float = 0.0  # 0 = least random: the same question gets (nearly) the same answer each time
     max_output_tokens: int = 700
     reasoning_effort: str | None = None  # "minimal", "low"... unset = the model's default
     max_requests_per_min: int = 12  # 80% of 15
     max_tokens_per_min: int = 200000  # 80% of 250K
+    # Seconds for one whole /ask: search, waits, retries and answer. Keep it a few seconds below the backend's
+    # RAG_TIMEOUT_MS, so the backend never gives up first.
+    ask_deadline_s: float = 30.0
 
     @classmethod
     def from_env(cls, env: Mapping[str, str] | None = None) -> "LlmSettings":
@@ -189,19 +192,20 @@ class LlmSettings:
         effort = env.get("LLM_REASONING_EFFORT", "").strip().lower() or None
         if effort not in (None, "minimal", "low", "medium", "high"):
             problems.append("LLM_REASONING_EFFORT must be minimal, low, medium or high (or unset)")
-        timeout_s = _number(env, "LLM_TIMEOUT_S", "30", float, 1, 120, problems)
+        timeout_s = _number(env, "LLM_TIMEOUT_S", "15", float, 1, 120, problems)
         max_retries = _number(env, "LLM_MAX_RETRIES", "1", int, 0, 5, problems)
         temperature = _number(env, "LLM_TEMPERATURE", "0", float, 0, 2, problems)
         max_output = _number(env, "LLM_MAX_OUTPUT_TOKENS", "700", int, 50, 8000, problems)
         rpm = _number(env, "LLM_MAX_REQUESTS_PER_MIN", "12", int, 1, 100000, problems)
         tpm = _number(env, "LLM_MAX_TOKENS_PER_MIN", "200000", int, 1000, 100000000, problems)
+        ask_deadline = _number(env, "ASK_DEADLINE_S", "30", float, 5, 120, problems)
         if problems:
             raise ConfigError("; ".join(problems))
         return cls(api_key=api_key, base_url=base_url, model=model, timeout_s=timeout_s, max_retries=max_retries,
                    temperature=temperature, max_output_tokens=max_output, reasoning_effort=effort,
-                   max_requests_per_min=rpm, max_tokens_per_min=tpm)
+                   max_requests_per_min=rpm, max_tokens_per_min=tpm, ask_deadline_s=ask_deadline)
 
     def __repr__(self) -> str:
         return (f"LlmSettings(api_key='<hidden>', base_url='{self.base_url}', model='{self.model}', "
-                f"timeout_s={self.timeout_s}, max_retries={self.max_retries}, "
+                f"timeout_s={self.timeout_s}, max_retries={self.max_retries}, ask_deadline_s={self.ask_deadline_s}, "
                 f"reasoning_effort={self.reasoning_effort!r})")

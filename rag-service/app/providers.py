@@ -10,6 +10,7 @@ Java comparison: a small service class around Spring's RestClient, with a hand-w
 Retry rules:
   429 (too many requests) and 5xx (server trouble), timeouts and network errors -> wait, then try again
   any other 4xx (bad key, bad request)                                         -> stop at once, retrying won't help
+  a Deadline was passed (a user is waiting) and a full try no longer fits      -> stop, don't start another try
 """
 
 import logging
@@ -21,6 +22,8 @@ from typing import Callable
 
 import httpx
 
+from app.deadline import Deadline
+
 log = logging.getLogger(__name__)
 
 EMBED_BATCH_SIZE = 50
@@ -28,6 +31,8 @@ BACKOFF_BASE_S = 1.0
 BACKOFF_MAX_S = 20.0
 # Never wait longer than this, even if the server's Retry-After asks for more.
 RETRY_AFTER_MAX_S = 30.0
+# With less time left than this, a call has no real chance: don't spend quota on it.
+MIN_TRY_S = 1.0
 
 
 @dataclass(frozen=True)
@@ -73,6 +78,7 @@ class OpenAICompatClient:
             timeout=timeout_s,
             transport=transport,
         )
+        self._timeout_s = timeout_s
         self._max_retries = max_retries
         self._sleep = sleep
 
@@ -85,13 +91,24 @@ class OpenAICompatClient:
     def __exit__(self, *exc) -> None:
         self.close()
 
-    def _post(self, path: str, payload: dict) -> dict:
-        """POST with retries. Returns the parsed JSON body or raises ProviderError."""
+    def _post(self, path: str, payload: dict, deadline: Deadline | None = None) -> dict:
+        """POST with retries. Returns the parsed JSON body or raises ProviderError.
+
+        deadline: the time left for the whole question. It shortens the timeout of a try, and stops retries that
+        would not fit. None (the loader) means: no hurry, use every retry.
+        """
+        timeout = self._timeout_s
+        if deadline is not None:
+            # httpx counts this per step (connecting, then each wait for data), so a try can run slightly over;
+            # the backend waits a few seconds longer than the deadline for that reason.
+            timeout = min(timeout, deadline.remaining())
+            if timeout < MIN_TRY_S:
+                raise ProviderError(f"{path} not called: no time left for this question")
         attempts = 1 + self._max_retries
         for attempt in range(1, attempts + 1):
             wait = None
             try:
-                response = self._http.post(path, json=payload)
+                response = self._http.post(path, json=payload, timeout=timeout)
             except httpx.TransportError as e:  # timeouts, refused connections, DNS failures
                 problem, status = f"network error {type(e).__name__}", None
             else:
@@ -110,15 +127,18 @@ class OpenAICompatClient:
                 # Exponential backoff with "full jitter": 0-1 s, then 0-2 s, 0-4 s ...
                 # The randomness stops many clients from retrying at the same moment.
                 wait = random.uniform(0, min(BACKOFF_MAX_S, BACKOFF_BASE_S * 2 ** (attempt - 1)))
+            if deadline is not None and wait + self._timeout_s > deadline.remaining():
+                raise ProviderError(f"{path} failed, no time left for another try: {problem}", status)
             self._sleep(wait)
         raise AssertionError("unreachable")
 
-    def embed(self, texts: list[str], model: str, dim: int) -> list[list[float]]:
+    def embed(self, texts: list[str], model: str, dim: int,
+              deadline: Deadline | None = None) -> list[list[float]]:
         """One vector of exactly `dim` numbers per text, in the same order as `texts`."""
         vectors: list[list[float]] = []
         for start in range(0, len(texts), EMBED_BATCH_SIZE):
             batch = texts[start:start + EMBED_BATCH_SIZE]
-            body = self._post("embeddings", {"model": model, "input": batch, "dimensions": dim})
+            body = self._post("embeddings", {"model": model, "input": batch, "dimensions": dim}, deadline)
             items = sorted(body.get("data", []), key=lambda item: item.get("index", 0))
             if len(items) != len(batch):
                 raise ProviderError(f"embeddings: sent {len(batch)} texts but got {len(items)} vectors back")
@@ -126,7 +146,8 @@ class OpenAICompatClient:
         return vectors
 
     def chat(self, messages: list[dict], model: str, temperature: float = 0.2,
-             max_tokens: int | None = None, reasoning_effort: str | None = None) -> ChatReply:
+             max_tokens: int | None = None, reasoning_effort: str | None = None,
+             deadline: Deadline | None = None) -> ChatReply:
         """The model's reply text plus token usage (for query_log and quota tracking)."""
         payload: dict = {"model": model, "messages": messages, "temperature": temperature}
         if max_tokens is not None:
@@ -134,7 +155,7 @@ class OpenAICompatClient:
         if reasoning_effort:
             # How much the model "thinks" before answering. Gemini 3/4 can't switch it off; unset = model default.
             payload["reasoning_effort"] = reasoning_effort
-        body = self._post("chat/completions", payload)
+        body = self._post("chat/completions", payload, deadline)
         try:
             text = body["choices"][0]["message"]["content"] or ""
         except (KeyError, IndexError, TypeError):

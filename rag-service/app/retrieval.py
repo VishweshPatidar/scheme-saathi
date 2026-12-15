@@ -21,6 +21,7 @@ from datetime import date
 from typing import Protocol
 
 from app.config import EmbeddingSettings, RetrievalSettings
+from app.deadline import Deadline
 from app.pacing import MinuteBudget, estimate_tokens
 from app.providers import OpenAICompatClient
 
@@ -130,7 +131,8 @@ class Retriever(Protocol):
     """What the web app needs. Tests pass a fake with the same method."""
 
     def retrieve(self, question: str, history: list[tuple[str, str]], state_code: str | None,
-                 top_k: int, min_score: float | None = None) -> RetrievalResult: ...
+                 top_k: int, min_score: float | None = None,
+                 deadline: Deadline | None = None) -> RetrievalResult: ...
 
 
 _SEARCH_SQL = """
@@ -163,17 +165,18 @@ class PgRetriever:
         self._settings = settings
         self._budget = budget
 
-    def _embed_query(self, text: str) -> list[float]:
+    def _embed_query(self, text: str, deadline: Deadline | None) -> list[float]:
         prompt = self._embedding.query_template.replace("{text}", text)
         self._budget.acquire(1, estimate_tokens(prompt), max_wait=QUERY_MAX_WAIT_S)
-        return self._client.embed([prompt], self._embedding.model, self._embedding.dim)[0]
+        return self._client.embed([prompt], self._embedding.model, self._embedding.dim, deadline=deadline)[0]
 
     def retrieve(self, question: str, history: list[tuple[str, str]], state_code: str | None,
-                 top_k: int, min_score: float | None = None) -> RetrievalResult:
+                 top_k: int, min_score: float | None = None,
+                 deadline: Deadline | None = None) -> RetrievalResult:
         start = time.perf_counter()
         new_topic = bool(history) and names_any_scheme(question, self._scheme_names())
         query = question if new_topic else build_query_text(question, history)
-        vector = self._embed_query(query)
+        vector = self._embed_query(query, deadline)
         embedded = time.perf_counter()
 
         literal = "[" + ",".join(repr(float(x)) for x in vector) + "]"

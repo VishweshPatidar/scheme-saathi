@@ -32,7 +32,10 @@ services:
       TELEGRAM_POLL_TIMEOUT_S: ${TELEGRAM_POLL_TIMEOUT_S:-30}
       SESSION_TTL_MIN: ${SESSION_TTL_MIN:-30}
       RAG_BASE_URL: http://rag-service:8000
-      RAG_TIMEOUT_MS: ${RAG_TIMEOUT_MS:-40000}
+      RAG_TIMEOUT_MS: ${RAG_TIMEOUT_MS:-35000}
+      USER_DAILY_LIMIT: ${USER_DAILY_LIMIT:-20}
+      USER_MIN_INTERVAL_S: ${USER_MIN_INTERVAL_S:-5}
+      GLOBAL_DAILY_LIMIT: ${GLOBAL_DAILY_LIMIT:-300}
       # Key for the HMAC user_ref in query_log. Required when TELEGRAM_BOT_TOKEN is set.
       LOG_HMAC_SECRET: ${LOG_HMAC_SECRET:-}
     depends_on:
@@ -63,8 +66,9 @@ services:
       LLM_API_KEY: ${LLM_API_KEY:-}
       LLM_BASE_URL: ${LLM_BASE_URL:-https://generativelanguage.googleapis.com/v1beta/openai/}
       LLM_MODEL: ${LLM_MODEL:-gemini-3.5-flash-lite}
-      LLM_TIMEOUT_S: ${LLM_TIMEOUT_S:-30}
+      LLM_TIMEOUT_S: ${LLM_TIMEOUT_S:-15}
       LLM_MAX_RETRIES: ${LLM_MAX_RETRIES:-1}
+      ASK_DEADLINE_S: ${ASK_DEADLINE_S:-30}
       LLM_TEMPERATURE: ${LLM_TEMPERATURE:-0}
       LLM_MAX_OUTPUT_TOKENS: ${LLM_MAX_OUTPUT_TOKENS:-700}
       LLM_REASONING_EFFORT: ${LLM_REASONING_EFFORT:-}

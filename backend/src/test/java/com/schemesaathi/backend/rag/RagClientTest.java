@@ -11,7 +11,9 @@ import static org.springframework.test.web.client.response.MockRestResponseCreat
 import static org.springframework.test.web.client.response.MockRestResponseCreators.withSuccess;
 
 import java.net.ConnectException;
+import java.net.ServerSocket;
 import java.net.http.HttpTimeoutException;
+import java.time.Duration;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.UUID;
@@ -34,7 +36,7 @@ class RagClientTest {
 
 	private final RestClient.Builder builder = RestClient.builder().baseUrl("http://rag:8000");
 	private final MockRestServiceServer server = MockRestServiceServer.bindTo(builder).build();
-	private final RagClient client = new RagClient(builder.build());
+	private final RagClient client = new RagClient(builder.build(), Duration.ZERO);
 
 	@AfterEach
 	void verifyAllRequestsMade() {
@@ -116,7 +118,57 @@ class RagClientTest {
 	}
 
 	@Test
-	void connectionRefusedBecomesRagUnreachable() {
+	void refusedConnectionIsTriedOnceMore() {
+		server.expect(requestTo("http://rag:8000/ask")).andRespond(withException(new ConnectException("refused")));
+		server.expect(requestTo("http://rag:8000/ask"))
+				.andRespond(withSuccess("{\"status\":\"no_match\"}", MediaType.APPLICATION_JSON));
+
+		assertThat(client.ask(new AskRequest(ID, "q", "en", null, List.of())).status()).isEqualTo("no_match");
+	}
+
+	/** The mock above throws what we tell it to. These two use real sockets, to see what Java really throws. */
+	@Test
+	void nothingListeningIsReportedAsUnreachable() throws Exception {
+		int closedPort;
+		try (ServerSocket s = new ServerSocket(0)) {
+			closedPort = s.getLocalPort();
+		}
+		RagClient real = new RagConfig().ragClient(new RagProperties("http://localhost:" + closedPort, Duration.ofSeconds(5)));
+
+		assertThatThrownBy(() -> real.ask(new AskRequest(ID, "q", "en", null, List.of())))
+				.isInstanceOfSatisfying(RagUnavailableException.class,
+						e -> assertThat(e.reason()).isEqualTo("rag_unreachable"));
+	}
+
+	/** In Docker, the name "rag-service" no longer exists while that container is stopped. */
+	@Test
+	void unknownHostNameIsReportedAsUnreachable() {
+		RagClient real = new RagConfig().ragClient(new RagProperties("http://rag-service.invalid:8000", Duration.ofSeconds(5)));
+
+		assertThatThrownBy(() -> real.ask(new AskRequest(ID, "q", "en", null, List.of())))
+				.isInstanceOfSatisfying(RagUnavailableException.class,
+						e -> assertThat(e.reason()).isEqualTo("rag_unreachable"));
+	}
+
+	@Test
+	void slowReplyIsATimeoutAndIsNotAskedAgain() throws Exception {
+		try (ServerSocket silent = new ServerSocket(0)) { // accepts the connection but never replies
+			RagClient real = new RagConfig()
+					.ragClient(new RagProperties("http://localhost:" + silent.getLocalPort(), Duration.ofMillis(500)));
+
+			assertThatThrownBy(() -> real.ask(new AskRequest(ID, "q", "en", null, List.of())))
+					.isInstanceOfSatisfying(RagUnavailableException.class,
+							e -> assertThat(e.reason()).isEqualTo("rag_timeout"));
+
+			silent.setSoTimeout(1500); // longer than the 1 s pause before a retry
+			silent.accept().close(); // the one question
+			assertThatThrownBy(silent::accept).isInstanceOf(java.net.SocketTimeoutException.class); // and no second
+		}
+	}
+
+	@Test
+	void connectionRefusedTwiceBecomesRagUnreachable() {
+		server.expect(requestTo("http://rag:8000/ask")).andRespond(withException(new ConnectException("refused")));
 		server.expect(requestTo("http://rag:8000/ask")).andRespond(withException(new ConnectException("refused")));
 
 		assertThatThrownBy(() -> client.ask(new AskRequest(ID, "q", "en", null, List.of())))

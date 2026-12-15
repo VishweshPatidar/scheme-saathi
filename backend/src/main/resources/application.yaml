@@ -24,7 +24,13 @@ saathi:
   rag:
     # Inside compose this is http://rag-service:8000.
     base-url: ${RAG_BASE_URL:http://localhost:8000}
-    timeout: ${RAG_TIMEOUT_MS:40000}ms
+    timeout: ${RAG_TIMEOUT_MS:35000}ms
+
+  limits:
+    # Questions per 24 hours (rolling), counted in query_log. The global one protects the free AI quota.
+    user-daily: ${USER_DAILY_LIMIT:20}
+    user-min-interval: ${USER_MIN_INTERVAL_S:5}s
+    global-daily: ${GLOBAL_DAILY_LIMIT:300}
 
   session:
     # How long the bot remembers recent questions for follow-ups (in memory only).

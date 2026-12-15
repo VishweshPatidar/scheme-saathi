@@ -25,7 +25,7 @@ class FakeRetriever:
         self.error = error
         self.calls = []
 
-    def retrieve(self, question, history, state_code, top_k, min_score=None):
+    def retrieve(self, question, history, state_code, top_k, min_score=None, deadline=None):
         self.calls.append((question, history, state_code, top_k, min_score))
         if self.error:
             raise self.error

@@ -10,6 +10,7 @@ import math
 import httpx
 import pytest
 
+from app.deadline import Deadline
 from app.providers import EMBED_BATCH_SIZE, OpenAICompatClient, ProviderError
 
 KEY = "test-key-not-real"
@@ -206,3 +207,77 @@ def test_chat_without_usage_or_reasoning_effort():
 
     assert client.chat([{"role": "user", "content": "hi"}], model="m").prompt_tokens == 0
     assert "reasoning_effort" not in seen["body"]
+
+
+# --- deadline: one time budget for the whole question. make_client uses a 5 s timeout per try.
+
+class FakeClock:
+    def __init__(self):
+        self.now = 100.0
+
+    def __call__(self):
+        return self.now
+
+
+def test_deadline_shortens_the_timeout_of_a_try():
+    seen = []
+
+    def handler(request):
+        seen.append(request.extensions["timeout"]["read"])
+        return vectors_reply(request)
+
+    client, _ = make_client(handler)
+    clock = FakeClock()
+    client.embed(["a"], model="m", dim=3, deadline=Deadline(3, clock))  # 3 s left: less than the usual 5
+    client.embed(["a"], model="m", dim=3, deadline=Deadline(30, clock))
+    client.embed(["a"], model="m", dim=3)  # the loader: no deadline
+
+    assert seen == [3.0, 5.0, 5.0]
+
+
+def test_no_retry_when_a_full_try_no_longer_fits():
+    clock, calls = FakeClock(), []
+
+    def handler(request):
+        calls.append(1)
+        clock.now += 5  # this try used its whole timeout
+        raise httpx.ReadTimeout("too slow", request=request)
+
+    client, waits = make_client(handler)
+
+    with pytest.raises(ProviderError, match="no time left for another try"):
+        client.chat([{"role": "user", "content": "hi"}], model="m", deadline=Deadline(9, clock))
+
+    assert len(calls) == 1 and waits == []  # 4 s left, a try may need 5
+
+
+def test_quick_failure_is_still_retried_within_the_deadline():
+    calls = []
+
+    def handler(request):
+        calls.append(1)
+        return httpx.Response(503) if len(calls) == 1 else vectors_reply(request)
+
+    client, _ = make_client(handler)
+    client.embed(["a"], model="m", dim=3, deadline=Deadline(30, FakeClock()))
+
+    assert len(calls) == 2
+
+
+def test_long_retry_after_does_not_keep_a_user_waiting():
+    client, waits = make_client(lambda r: httpx.Response(429, headers={"Retry-After": "30"}))
+
+    with pytest.raises(ProviderError) as err:
+        client.embed(["a"], model="m", dim=3, deadline=Deadline(30, FakeClock()))
+
+    assert waits == [] and err.value.status == 429
+
+
+def test_nothing_is_sent_when_the_time_is_over():
+    calls = []
+    client, _ = make_client(lambda r: calls.append(1) or vectors_reply(r))
+
+    with pytest.raises(ProviderError, match="no time left"):
+        client.embed(["a"], model="m", dim=3, deadline=Deadline(0, FakeClock()))
+
+    assert calls == []

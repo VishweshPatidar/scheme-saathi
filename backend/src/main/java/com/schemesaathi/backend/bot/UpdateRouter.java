@@ -11,6 +11,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.dao.DataAccessException;
 import org.springframework.stereotype.Component;
 
+import com.schemesaathi.backend.limits.RateLimiter;
 import com.schemesaathi.backend.log.QueryLogEntry;
 import com.schemesaathi.backend.log.QueryLogRepository;
 import com.schemesaathi.backend.log.UserRef;
@@ -32,7 +33,7 @@ import com.schemesaathi.backend.user.UserRepository;
  * every message gets the consent question, and nothing is stored or sent to the AI provider.
  *
  * <p>A text question from a user who agreed goes:
- * mask Aadhaar/phone -> rag-service /ask with the saved language, profile and recent turns -> format reply -> save query_log -> send.
+ * mask Aadhaar/phone -> check the limits -> rag-service /ask with the saved language, profile and recent turns -> format reply -> save query_log -> send.
  */
 @Component
 public class UpdateRouter {
@@ -50,10 +51,11 @@ public class UpdateRouter {
 	private final ProfileRepository profiles;
 	private final CommandHandler commands;
 	private final ConversationMemory memory;
+	private final RateLimiter limiter;
 
 	public UpdateRouter(TelegramClient telegram, RagClient rag, QueryLogRepository queryLog, UserRef userRef,
 			UserRepository users, ProfileRepository profiles, CommandHandler commands,
-			ConversationMemory memory) {
+			ConversationMemory memory, RateLimiter limiter) {
 		this.telegram = telegram;
 		this.rag = rag;
 		this.queryLog = queryLog;
@@ -62,6 +64,7 @@ public class UpdateRouter {
 		this.profiles = profiles;
 		this.commands = commands;
 		this.memory = memory;
+		this.limiter = limiter;
 	}
 
 	public void handle(Update update) {
@@ -133,12 +136,19 @@ public class UpdateRouter {
 			telegram.sendHtml(chatId, AnswerFormatter.tooLong(lang));
 			return;
 		}
+		String ref = userRef.of(userId);
+		RateLimiter.Decision decision = limiter.check(ref);
+		if (decision != RateLimiter.Decision.ALLOWED) {
+			// Not saved in query_log: it used no AI quota, and a saved row would count against the user.
+			log.info("qa.refused user_ref={} reason={}", ref, decision);
+			telegram.sendMessage(chatId, refusal(decision, lang));
+			return;
+		}
 		showTyping(chatId);
 
 		Profile saved = profiles.find(userId);
 		Profile profile = saved.hasAnswers() ? saved : null;
 		UUID requestId = UUID.randomUUID();
-		String ref = userRef.of(userId);
 		List<String> replies;
 		QueryLogEntry entry;
 		try {
@@ -164,6 +174,15 @@ public class UpdateRouter {
 		for (String reply : replies) {
 			telegram.sendHtml(chatId, reply);
 		}
+	}
+
+	private String refusal(RateLimiter.Decision decision, String lang) {
+		return switch (decision) {
+			case GLOBAL_LIMIT -> Messages.globalLimit(lang);
+			case USER_LIMIT -> Messages.userLimit(lang, limiter.userDailyLimit());
+			case TOO_FAST -> Messages.tooFast(lang);
+			case ALLOWED -> throw new IllegalArgumentException("not a refusal");
+		};
 	}
 
 	/** rag-service's own timings, its total renamed to rag_total, plus the backend's total. */

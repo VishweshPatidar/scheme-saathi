@@ -28,7 +28,7 @@ class FakeClient:
     def __init__(self):
         self.texts = []
 
-    def embed(self, texts, model, dim):
+    def embed(self, texts, model, dim, deadline=None):
         self.texts.extend(texts)
         return [[1.0] + [0.0] * (dim - 1) for _ in texts]
 

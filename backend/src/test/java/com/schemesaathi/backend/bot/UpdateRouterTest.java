@@ -25,6 +25,7 @@ import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
 import org.springframework.dao.DataAccessResourceFailureException;
 
+import com.schemesaathi.backend.limits.RateLimiter;
 import com.schemesaathi.backend.log.QueryLogEntry;
 import com.schemesaathi.backend.log.QueryLogRepository;
 import com.schemesaathi.backend.log.UserRef;
@@ -60,14 +61,56 @@ class UpdateRouterTest {
 	private final ProfileRepository profiles = mock(ProfileRepository.class);
 	private final CommandHandler commands = mock(CommandHandler.class);
 	private final ConversationMemory memory = new ConversationMemory(java.time.Duration.ofMinutes(30));
+	private final RateLimiter limiter = mock(RateLimiter.class);
 	private final UpdateRouter router = new UpdateRouter(telegram, rag, queryLog, userRef, users, profiles, commands,
-			memory);
+			memory, limiter);
 
 	/** Most tests are about a user who agreed and chose Hindi. */
 	@BeforeEach
 	void userHasAgreed() {
 		when(users.touchConsentedUser(555)).thenReturn(Optional.of("hi"));
 		when(profiles.find(555)).thenReturn(Profile.EMPTY);
+		when(limiter.check(userRef.of(555))).thenReturn(RateLimiter.Decision.ALLOWED);
+	}
+
+	@Test
+	void refusedQuestionGetsAFriendlyReasonAndIsNeitherAskedNorSaved() {
+		when(limiter.userDailyLimit()).thenReturn(20);
+		Map<RateLimiter.Decision, String> replies = Map.of(
+				RateLimiter.Decision.GLOBAL_LIMIT, Messages.globalLimit("hi"),
+				RateLimiter.Decision.USER_LIMIT, Messages.userLimit("hi", 20),
+				RateLimiter.Decision.TOO_FAST, Messages.tooFast("hi"));
+
+		replies.forEach((decision, reply) -> {
+			when(limiter.check(userRef.of(555))).thenReturn(decision);
+			router.handle(update("private", false, "PM Kisan kya hai?"));
+			verify(telegram).sendMessage(555, reply);
+		});
+
+		verifyNoInteractions(rag, queryLog);
+		assertThat(Messages.userLimit("hi", 20)).contains("20");
+	}
+
+	@Test
+	void commandsAndButtonsWorkEvenWhenTheLimitIsReached() {
+		when(limiter.check(anyString())).thenReturn(RateLimiter.Decision.USER_LIMIT);
+
+		router.handle(update("private", false, "/help"));
+		router.handle(tap("private", "lang:en"));
+
+		verify(commands).handleCommand(555, 555, "hi", "/help");
+		verify(commands).handleButton(555, 555, "lang:en");
+		verifyNoInteractions(limiter);
+	}
+
+	@Test
+	void limitCheckFailingMeansNoAiCall() {
+		when(limiter.check(anyString())).thenThrow(new DataAccessResourceFailureException("db down"));
+
+		router.handle(update("private", false, "PM Kisan kya hai?"));
+
+		verify(telegram).sendMessage(555, Messages.UNAVAILABLE);
+		verifyNoInteractions(rag);
 	}
 
 	@Test

@@ -89,6 +89,26 @@ final class Messages {
 		return isHindi(lang) ? "मुझे अभी सिर्फ़ टेक्स्ट संदेश समझ आते हैं।" : "For now I can only read text messages.";
 	}
 
+	// --- limits
+
+	static String globalLimit(String lang) {
+		return isHindi(lang)
+				? "आज के लिए बॉट की सीमा पूरी हो गई है। कृपया कल फिर पूछें।"
+				: "The bot has reached its limit for today. Please ask again tomorrow.";
+	}
+
+	static String userLimit(String lang, int limit) {
+		return isHindi(lang)
+				? "पिछले 24 घंटों में सवाल पूछने की आपकी सीमा (%d) पूरी हो गई है। कृपया कुछ घंटों बाद फिर पूछें।".formatted(limit)
+				: "You have reached your limit of %d questions in 24 hours. Please ask again in a few hours.".formatted(limit);
+	}
+
+	static String tooFast(String lang) {
+		return isHindi(lang)
+				? "कृपया कुछ सेकंड रुककर अपना सवाल फिर भेजें।"
+				: "Please wait a few seconds, then send your question again.";
+	}
+
 	// --- /profile
 
 	/** Shown before anything is saved. Must stay true, like {@link #CONSENT}. */

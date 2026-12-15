@@ -99,7 +99,8 @@ def test_llm_settings_reuse_the_embedding_key_and_default_to_flash_lite():
 
     assert settings.api_key == "shared-key"
     assert settings.model == "gemini-3.5-flash-lite"
-    assert (settings.timeout_s, settings.max_retries, settings.reasoning_effort) == (30.0, 1, None)
+    assert (settings.timeout_s, settings.max_retries, settings.reasoning_effort) == (15.0, 1, None)
+    assert settings.ask_deadline_s == 30.0
     assert "shared-key" not in repr(settings)
     assert LlmSettings.from_env({"EMBEDDING_API_KEY": "a", "LLM_API_KEY": "b"}).api_key == "b"
 

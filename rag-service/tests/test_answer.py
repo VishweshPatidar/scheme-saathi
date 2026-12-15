@@ -6,6 +6,7 @@ so we can check that our code catches it. All scheme data here is made up.
 
 from datetime import date
 
+import httpx
 import pytest
 
 from app.answer import Answerer
@@ -13,7 +14,7 @@ from app.config import LlmSettings
 from app.models import AskRequest
 from app.pacing import MinuteBudget
 from app.prompting import ENGLISH_REMINDER, build_messages, PROFILE_NOTE, PROMPT_VERSION
-from app.providers import ChatReply, ProviderError
+from app.providers import ChatReply, OpenAICompatClient, ProviderError
 from app.retrieval import ChunkHit, RetrievalResult, SchemeMatch
 
 ENROLMENT = {"status": "uncertain", "evidence": "Target already achieved.", "source_url": "https://b.gov.in/",
@@ -31,7 +32,8 @@ class FakeRetriever:
     def __init__(self, matches):
         self.matches = matches
 
-    def retrieve(self, question, history, state_code, top_k, min_score=None):
+    def retrieve(self, question, history, state_code, top_k, min_score=None, deadline=None):
+        self.deadline = deadline
         return RetrievalResult(self.matches, {"embed": 100, "retrieve": 5})
 
 
@@ -39,8 +41,9 @@ class FakeLlm:
     def __init__(self, reply: str = "", error: Exception | None = None):
         self.reply, self.error, self.calls = reply, error, []
 
-    def chat(self, messages, model, temperature=0.2, max_tokens=None, reasoning_effort=None):
+    def chat(self, messages, model, temperature=0.2, max_tokens=None, reasoning_effort=None, deadline=None):
         self.calls.append(messages)
+        self.deadline = deadline
         if self.error:
             raise self.error
         return ChatReply(self.reply, prompt_tokens=500, completion_tokens=40)
@@ -67,6 +70,35 @@ def test_good_answer_is_returned_with_cited_sources_only():
     assert result.model == {"llm": "gemini-3.5-flash-lite", "embedding": "fake-embedding",
                             "prompt_version": PROMPT_VERSION}
     assert set(result.timings_ms) == {"embed", "retrieve", "generate", "total"}
+
+
+def test_search_and_model_share_one_deadline():
+    found, llm = FakeRetriever(MATCHES), FakeLlm("Scheme A gives Rs 6000 per year [1].")
+    settings = LlmSettings(api_key="unused", ask_deadline_s=30)
+
+    Answerer(found, llm, settings, MinuteBudget(100, 10**6), "e").ask(AskRequest(question="How much?", lang="en"))
+
+    assert found.deadline is llm.deadline  # the same clock, not a fresh 30 seconds for each step
+    assert 0 < llm.deadline.remaining() <= 30
+
+
+def test_slow_search_leaves_links_instead_of_an_answer():
+    """Search used up the time: the real client refuses to call the model, and the user gets official links."""
+    sent = []
+
+    def handler(request):
+        sent.append(request)
+        return httpx.Response(200, json={"choices": [{"message": {"content": "too late"}}]})
+
+    llm = OpenAICompatClient("https://fake.example/v1", "k", 15, 1, transport=httpx.MockTransport(handler))
+    settings = LlmSettings(api_key="unused", ask_deadline_s=0.5)
+
+    result = Answerer(FakeRetriever(MATCHES), llm, settings, MinuteBudget(100, 10**6), "e").ask(
+        AskRequest(question="How much?", lang="en"))
+
+    assert sent == []
+    assert result.status == "degraded" and result.answer is None
+    assert [m.scheme_id for _, m in result.sources] == ["scheme-a", "scheme-b"]
 
 
 def test_invented_link_is_removed():

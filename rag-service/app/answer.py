@@ -1,6 +1,6 @@
 """Answer one question from the verified data: search, ask the model, check its answer.
 
-    question
+    question  (from here on, one time limit for all steps: app/deadline.py)
       -> search (app/retrieval.py)          no match?  -> status "no_match", the model is NOT called
       -> ask the model with numbered texts  model fails? -> status "degraded": no answer, but sources
       -> checks (app/grounding.py)          fix links/citations, warn on unknown numbers or wrong language
@@ -14,6 +14,7 @@ import time
 from dataclasses import dataclass, field
 
 from app.config import LlmSettings
+from app.deadline import Deadline
 from app.grounding import fix_citations, language_mismatch, strip_urls, unknown_numbers
 from app.language import detect_lang
 from app.models import AskRequest
@@ -52,11 +53,12 @@ class Answerer:
     def ask(self, request: AskRequest) -> AskResult:
         """May raise ProviderError/BudgetExceeded from search: then nothing can be answered (the API sends 503)."""
         start = time.perf_counter()
+        deadline = Deadline(self._settings.ask_deadline_s)
         lang = request.lang or detect_lang(request.question)
         history = [(t.role, t.text) for t in request.history]
         state = request.profile.state_code if request.profile else None
 
-        found = self._retriever.retrieve(request.question, history, state, request.top_k)
+        found = self._retriever.retrieve(request.question, history, state, request.top_k, deadline=deadline)
         result = AskResult("no_match", lang, None, [], found.matches, timings_ms=dict(found.timings_ms),
                            model=dict(self._model_info))
         if not found.matches:
@@ -68,10 +70,10 @@ class Answerer:
         generate_start = time.perf_counter()
         try:
             self._budget.acquire(1, sum(estimate_tokens(m["content"]) for m in messages) + self._settings.max_output_tokens,
-                                 max_wait=LLM_MAX_WAIT_S)
+                                 max_wait=min(LLM_MAX_WAIT_S, max(0.0, deadline.remaining())))
             reply = self._llm.chat(messages, self._settings.model, temperature=self._settings.temperature,
                                    max_tokens=self._settings.max_output_tokens,
-                                   reasoning_effort=self._settings.reasoning_effort)
+                                   reasoning_effort=self._settings.reasoning_effort, deadline=deadline)
         except (ProviderError, BudgetExceeded) as e:
             log.warning("answer model unavailable", extra={"request_id": str(request.request_id),
                                                            "error": type(e).__name__, "detail": str(e)})

@@ -51,7 +51,7 @@ Docker Desktop must be running: the integration tests (`*IT`) start a throwaway 
 cd backend
 .\mvnw.cmd verify
 ```
-Expected: `BUILD SUCCESS`, `Tests run: 117` (unit tests) and then `Tests run: 16` (integration tests), 0 failures.
+Expected: `BUILD SUCCESS`, `Tests run: 124` (unit tests) and then `Tests run: 24` (integration tests), 0 failures.
 
 ## Run the bot outside Docker (for development)
 Start the database and rag-service, then run the backend on your machine:
@@ -81,7 +81,10 @@ Run only **one** instance per token: stop the compose `backend` first (`docker c
 | `TELEGRAM_POLL_TIMEOUT_S` | `30` | Long-poll window in seconds. |
 | `SESSION_TTL_MIN` | `30` | Minutes the bot remembers recent questions for follow-ups. |
 | `RAG_BASE_URL` | `http://localhost:8000` | rag-service address. Compose sets `http://rag-service:8000`. |
-| `RAG_TIMEOUT_MS` | `40000` | How long the bot waits for one answer. Answers take about 3-11 s. |
+| `RAG_TIMEOUT_MS` | `35000` | How long the bot waits for one answer. Keep it a few seconds above `ASK_DEADLINE_S`. |
+| `USER_DAILY_LIMIT` | `20` | Questions per user in 24 hours. |
+| `USER_MIN_INTERVAL_S` | `5` | Seconds between two questions from one user. |
+| `GLOBAL_DAILY_LIMIT` | `300` | Questions from all users together in 24 hours. `0` stops all questions. |
 | `LOG_HMAC_SECRET` | *(required with a bot token)* | Key for `user_ref` in `query_log`. At least 32 characters; keep it stable, or old log rows can no longer be linked to a user (for `/delete`). |
 
 ## Scheme data and validator
@@ -106,7 +109,7 @@ Run the Python tests:
 cd rag-service
 .\.venv\Scripts\python -m pytest
 ```
-Expected: `161 passed, 19 skipped`. The 19 database tests (loader and search) need a database and are skipped without one (see below).
+Expected: `168 passed, 19 skipped`. The 19 database tests (loader and search) need a database and are skipped without one (see below).
 
 To also run the loader tests against the compose database (`docker compose up -d db` first):
 ```powershell
@@ -114,7 +117,7 @@ cd rag-service
 $env:TEST_DATABASE_URL = 'postgresql://saathi:<POSTGRES_PASSWORD from .env>@localhost:5432/saathi'
 .\.venv\Scripts\python -m pytest
 ```
-Expected: `180 passed`. These tests use their own throwaway schema, so your loaded data is not touched.
+Expected: `187 passed`. These tests use their own throwaway schema, so your loaded data is not touched.
 
 ## Load schemes into the database (embeddings)
 The loader cuts each scheme into small pieces ("chunks", one per section and FAQ), asks the embedding model for a list of numbers that captures each piece's meaning, and stores both in Postgres. Search (S3.3) compares a question's numbers with these.
@@ -232,7 +235,8 @@ Expected: `answered`, a Hindi answer saying Rs. 6000 per year in three instalmen
 |---|---|---|
 | `LLM_API_KEY` | *(empty: use `EMBEDDING_API_KEY`)* | Key for the chat model. |
 | `LLM_MODEL` | `gemini-3.5-flash-lite` | Free tier: 15 requests/min, 500/day. Gemini 4 Hydrogen and 3.x Flash allow only 20/day. |
-| `LLM_TIMEOUT_S`, `LLM_MAX_RETRIES` | `30`, `1` | A user is waiting, so only one retry. |
+| `LLM_TIMEOUT_S`, `LLM_MAX_RETRIES` | `15`, `1` | A user is waiting, so only one retry. |
+| `ASK_DEADLINE_S` | `30` | Time for one whole question: search, waits, retries and answer. |
 | `LLM_TEMPERATURE`, `LLM_MAX_OUTPUT_TOKENS` | `0`, `700` | 0 = least random. In our test 0.2 sometimes named the wrong scheme for the same question. |
 | `LLM_REASONING_EFFORT` | *(model default)* | `minimal`, `low`, `medium` or `high`. Gemini 3/4 cannot switch thinking off. |
 | `LLM_MAX_REQUESTS_PER_MIN`, `LLM_MAX_TOKENS_PER_MIN` | `12`, `200000` | Pacing at 80% of the free tier. |
@@ -303,6 +307,32 @@ The bot remembers each user's last 3 answered questions for 30 minutes (`SESSION
 - **Known limit:** a new topic that names no scheme ("पेंशन की कौन सी योजना है?" after a PM-KISAN question) is still searched together with the earlier question. In tests the answer was right anyway, but the earlier scheme ranked first.
 
 Try it in Telegram: send `PM Kisan kya hai?`, then `iske liye documents?`. Expected: PM-KISAN documents (Aadhaar, bank account, eKYC). Then `What is Ayushman Bharat?` gives a PM-JAY answer, not PM-KISAN.
+
+## Limits and fallbacks (S5.4)
+Before a question goes to the AI, the backend counts rows in `query_log` (`backend/.../limits/RateLimiter.java`). A refused question gets a friendly reason, is not saved and does not count. Commands and buttons are never limited.
+
+| Situation | What the user gets |
+|---|---|
+| `GLOBAL_DAILY_LIMIT` reached | "The bot has reached its limit for today..." |
+| `USER_DAILY_LIMIT` reached | "You have reached your limit of 20 questions in 24 hours..." |
+| Less than `USER_MIN_INTERVAL_S` since the last question | "Please wait a few seconds..." |
+| The AI is slow or fails | Official links, without an answer |
+| rag-service or the database is down | "Temporarily unavailable" |
+
+- **"Daily" means the last 24 hours.** Google's free quota (500 a day) resets in the early afternoon in India, so counting per Indian calendar day could allow 600 questions within one Google day.
+- **One time budget per question** (`ASK_DEADLINE_S`, `rag-service/app/deadline.py`). All steps share 30 seconds, and a retry only starts if a full try still fits. The backend waits 35 seconds, so it does not give up while rag-service is still spending quota.
+- **One retry in the backend**, only when no connection could be made. After a timeout there is none, because the question may already have used quota.
+- **Known limits:** eval runs use the same Google quota but are not counted here. A question that failed during an outage counts towards the user's limit. The limits rely on the bot handling one message at a time.
+
+Try it (PowerShell), with a limit of 2 for this run only:
+```powershell
+$env:USER_DAILY_LIMIT = '2'; docker compose up -d --build
+```
+Ask questions in Telegram, a few seconds apart. Once you have 2 in the last 24 hours (earlier ones count too), the next one is refused. Then go back to the normal limit:
+```powershell
+Remove-Item Env:USER_DAILY_LIMIT; docker compose up -d
+```
+Next, `docker compose stop rag-service` and ask again: the bot says the service is unavailable. Start it with `docker compose start rag-service`.
 
 ## Ask the bot in Telegram (S4.2)
 Every question from a user who agreed goes through these steps (in `backend/.../bot/UpdateRouter.java`):
