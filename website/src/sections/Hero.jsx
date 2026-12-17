@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { BOT_NOTE } from '../config.js';
 import TelegramLink from '../TelegramLink.jsx';
 import { itemById } from '../chat/chatState.js';
 import PhoneStill from './PhoneStill.jsx';
@@ -65,7 +66,7 @@ export default function Hero() {
             <a className="button button--main" href="#demo">Try the demo</a>
             <TelegramLink className="button button--quiet" />
           </div>
-          <p className="fineprint">Not a government service.</p>
+          <p className="fineprint">Not a government service. {BOT_NOTE}</p>
         </div>
         <div className="phone-slot" ref={slot}>
           {view === 'still' && <PhoneStill chat={chats[0]} />}

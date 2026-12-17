@@ -1,0 +1,56 @@
+# Puts the website online at https://vishweshpatidar.github.io/scheme-saathi/
+# Runs after a push to main that changes the website, or something its tests compare it with.
+# One-time setup on GitHub: Settings > Pages > Source: "GitHub Actions".
+name: Website
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - website/**
+      - data/schemes/**
+      - backend/src/main/java/com/schemesaathi/backend/bot/**
+      - backend/src/main/resources/application.yaml
+      - .github/workflows/website.yml
+  workflow_dispatch: # a "Run workflow" button on GitHub
+
+permissions:
+  contents: read
+
+concurrency:
+  group: website
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: website
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: website/package-lock.json
+      - run: npm ci
+      - run: npm test # a failing test stops here, and the old version stays online
+      - run: npm run build
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: website/dist
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write # proves to GitHub Pages that this workflow built the site
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - id: pages
+        uses: actions/deploy-pages@v5

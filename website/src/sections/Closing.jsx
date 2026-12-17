@@ -1,4 +1,4 @@
-import { REPO_URL } from '../config.js';
+import { BOT_NOTE, REPO_URL } from '../config.js';
 import TelegramLink from '../TelegramLink.jsx';
 import Marigold from './Marigold.jsx';
 
@@ -11,7 +11,10 @@ export default function Closing() {
             <span lang="hi">अब अपना सवाल पूछें</span>
             <span className="closing-en">Now ask your own question</span>
           </h2>
-          <TelegramLink className="button button--main" />
+          <div>
+            <TelegramLink className="button button--main" />
+            <p className="fineprint">{BOT_NOTE}</p>
+          </div>
         </div>
         <Marigold />
       </div>
