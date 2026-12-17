@@ -7,7 +7,10 @@ import { chatReducer, itemById, newChat, questionsLeft } from './chat/chatState.
 import { formatAnswer } from './chat/formatAnswer.js';
 import items from './data/demo.json';
 import how from './data/how.json';
+import { MARGIN, movePetal, newPetal } from './petals/petalMotion.js';
 import groups from './data/schemes.json';
+import { splitName } from './sections/schemeName.js';
+import TelegramLink from './TelegramLink.jsx';
 import Trust from './sections/Trust.jsx';
 
 const ROOT = new URL('../../', import.meta.url);
@@ -77,6 +80,21 @@ describe('demo data matches the project', () => {
   });
 });
 
+describe('page', () => {
+  it('the Telegram button opens the bot', () => {
+    expect(renderToStaticMarkup(<TelegramLink />)).toContain('href="https://t.me/SchemeSaathiBot"');
+  });
+
+  it.each([
+    ['Pradhan Mantri Kisan Samman Nidhi (PM-KISAN)', 'PM-KISAN', 'Pradhan Mantri Kisan Samman Nidhi'],
+    ['Kisan Credit Card (KCC) Scheme', 'KCC', 'Kisan Credit Card Scheme'],
+    ['Guarantee Mission (Gramin): VB—G RAM G', 'VB—G RAM G', 'Guarantee Mission (Gramin)'],
+    ['PM Vishwakarma', 'PM Vishwakarma', null],
+  ])('splits the scheme name "%s"', (name, short, full) => {
+    expect(splitName(name)).toEqual({ short, full });
+  });
+});
+
 describe('formatAnswer', () => {
   it('turns list stars into bullets and double stars into bold', () => {
     expect(formatAnswer('Rules:\n* Pay **Rs. 20** [1]\n- Age 18')).toEqual([
@@ -88,6 +106,31 @@ describe('formatAnswer', () => {
 
   it('writes dates like the bot does', () => {
     expect(verifiedNote('2026-12-05', 'en')).toBe(' (verified: 05-12-2026)');
+  });
+});
+
+describe('petals', () => {
+  const step = { dt: 1 / 60, time: 0, width: 1000, height: 800, scrolled: 0, mouse: null };
+
+  it('stay on the screen however far the visitor scrolls', () => {
+    const petal = newPetal(500, 400);
+    for (const scrolled of [860, 5000, -3000, 33]) {
+      movePetal(petal, { ...step, scrolled });
+      expect(petal.y).toBeGreaterThanOrEqual(-MARGIN);
+      expect(petal.y).toBeLessThanOrEqual(step.height + MARGIN);
+    }
+  });
+
+  it('are pushed away by a near mouse, not by a far one, and calm down afterwards', () => {
+    const push = (mouseX) => {
+      const petal = newPetal(500, 400, () => 0.5);
+      for (let i = 0; i < 20; i++) movePetal(petal, { ...step, mouse: { x: mouseX, y: 400, vx: 0, vy: 0 } });
+      return petal;
+    };
+    const near = push(450);
+    expect(near.vx).toBeGreaterThan(push(50).vx + 50);
+    for (let i = 0; i < 300; i++) movePetal(near, step);
+    expect(Math.abs(near.vx)).toBeLessThan(60);
   });
 });
 

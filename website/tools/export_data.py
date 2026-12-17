@@ -72,7 +72,7 @@ def scheme_groups() -> list[dict]:
 
 
 def how_it_works(answer: dict) -> dict:
-    """The question, the line of scheme data it is answered from (first line of "benefits"), and the answer."""
+    """The example answer and the line of scheme data it comes from (first line of "benefits")."""
     scheme_id = answer["sources"][0]["schemeId"]
     line = load(SCHEMES / f"{scheme_id}.json")["sections"]["benefits"].split("\n")[0]
     return {"answerId": answer["id"], "dataLine": line}
