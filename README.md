@@ -125,3 +125,7 @@ Found a wrong answer or an outdated scheme? Please [open an issue](https://githu
 ## Disclaimer
 
 This is a personal project, not a government service. Its answers are not official decisions. Always check the official website before you apply.
+
+## License
+
+The code is available under the [MIT License](LICENSE). The scheme texts in `data/schemes/` come from official government sources, which are listed in each file, and are not covered by this license.
