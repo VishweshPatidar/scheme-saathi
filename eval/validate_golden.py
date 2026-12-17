@@ -4,7 +4,7 @@ Usage (from the repository root, with the rag-service virtual environment):
     rag-service\\.venv\\Scripts\\python eval\\validate_golden.py
     rag-service\\.venv\\Scripts\\python eval\\validate_golden.py --golden eval\\golden.jsonl --schemes data\\schemes
 
-Each line of golden.jsonl is one JSON object (format and example in README.md, "Golden question set").
+Each line of golden.jsonl is one JSON object (example in docs/DEVELOPMENT.md, "Measuring quality").
 
 Errors (exit code 1): bad JSON, wrong fields, duplicate ids, an expected scheme id with no
 file in data/schemes, a must_include value that the expected schemes' verified data does not
