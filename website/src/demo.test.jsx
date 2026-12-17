@@ -11,6 +11,7 @@ import { MARGIN, movePetal, newPetal } from './petals/petalMotion.js';
 import groups from './data/schemes.json';
 import { splitName } from './sections/schemeName.js';
 import TelegramLink from './TelegramLink.jsx';
+import Closing from './sections/Closing.jsx';
 import Trust from './sections/Trust.jsx';
 
 const ROOT = new URL('../../', import.meta.url);
@@ -83,6 +84,12 @@ describe('demo data matches the project', () => {
 describe('page', () => {
   it('the Telegram button opens the bot', () => {
     expect(renderToStaticMarkup(<TelegramLink />)).toContain('href="https://t.me/SchemeSaathiBot"');
+  });
+
+  it('the footer links to the code and the feedback page', () => {
+    const html = renderToStaticMarkup(<Closing />);
+    expect(html).toContain('href="https://github.com/VishweshPatidar/scheme-saathi"');
+    expect(html).toContain('href="https://github.com/VishweshPatidar/scheme-saathi/issues/new"');
   });
 
   it.each([

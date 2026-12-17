@@ -12,6 +12,7 @@ export default function Trust() {
             <li>It is not a government service, and its answers are not official decisions.</li>
             <li>It can make mistakes. Check the official website before you apply.</li>
             <li>It can't apply for you or check the status of an application.</li>
+            <li>It can answer only a limited number of questions a day, for everyone together. When they run out, ask again tomorrow.</li>
           </ul>
         </div>
         <div>

@@ -2,3 +2,5 @@
 export const BOT_USERNAME = 'SchemeSaathiBot';
 
 export const BOT_URL = BOT_USERNAME ? `https://t.me/${BOT_USERNAME}` : null;
+
+export const REPO_URL = 'https://github.com/VishweshPatidar/scheme-saathi';

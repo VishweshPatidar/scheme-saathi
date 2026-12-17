@@ -96,7 +96,7 @@ cd website
 npm install
 npm run dev
 ```
-Expected: `Local: http://localhost:5173/`. Open that address. `npm test` should show `Tests 26 passed`, and `npm run build` checks that the site can be packaged.
+Expected: `Local: http://localhost:5173/`. Open that address. `npm test` should show `Tests 27 passed`, and `npm run build` checks that the site can be packaged.
 
 - **Website data:** the files in `website/src/data/` are made by a script, so don't edit them by hand. Demo answers are copied word for word from a reviewed eval run (only those scored 2/2/2); scheme names, links and dates come from `data/schemes/`. After you add or change a scheme, `npm test` fails until you run `python website/tools/export_data.py` from the repository root. The script needs `eval/out/answers-20261212-v3.2.csv`, which is not in git.
 - **Privacy text:** `website/src/sections/Trust.jsx` says the same as the bot's consent message in `Messages.java`. Change both together.
