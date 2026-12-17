@@ -24,3 +24,7 @@ eval/out/
 # OS
 .DS_Store
 Thumbs.db
+
+# Website
+node_modules/
+website/dist/

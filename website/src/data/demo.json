@@ -1,0 +1,110 @@
+[
+  {
+    "id": "g001",
+    "lang": "hi",
+    "status": "answered",
+    "question": "पीएम किसान में साल में कितने पैसे मिलते हैं?",
+    "answer": "प्रधानमंत्री किसान सम्मान निधि (पीएम-किसान) योजना में पात्र किसानों को साल में कुल 6000/- रुपये की वित्तीय सहायता दी जाती है [1]। यह राशि 2000/- रुपये की तीन किस्तों में हर 4 महीने (यानी अप्रैल-जुलाई, अगस्त-नवंबर और दिसंबर-मार्च) में दी जाती है [1]।",
+    "sources": [
+      {
+        "ref": 1,
+        "schemeId": "pm-kisan",
+        "name": "प्रधानमंत्री किसान सम्मान निधि (पीएम-किसान)",
+        "url": "https://pmkisan.gov.in/",
+        "verified": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "g018",
+    "lang": "hi",
+    "status": "answered",
+    "question": "मेरी उम्र 72 वर्ष है, क्या मैं PMSBY दुर्घटना बीमा ले सकता हूँ?",
+    "answer": "आपकी उम्र 72 वर्ष होने के कारण आप प्रधानमंत्री सुरक्षा बीमा योजना (पीएमएसबीवाई) नहीं ले सकते हैं [1]। इस योजना में शामिल होने के लिए आयु सीमा 18 से 70 वर्ष है [1]। 70 वर्ष की आयु प्राप्त करने पर सदस्य का दुर्घटना बीमा समाप्त या प्रतिबंधित हो जाता है [1]।",
+    "sources": [
+      {
+        "ref": 1,
+        "schemeId": "pmsby",
+        "name": "प्रधानमंत्री सुरक्षा बीमा योजना (पीएमएसबीवाई)",
+        "url": "https://jansuraksha.gov.in/Files/PMSBY/ENGLISH/Rules.pdf",
+        "verified": "2026-12-06"
+      }
+    ]
+  },
+  {
+    "id": "g045",
+    "lang": "hi",
+    "status": "answered",
+    "question": "उज्ज्वला योजना में पहला सिलेंडर रिफिल और चूल्हा मुफ्त मिलता है क्या?",
+    "answer": "प्रधानमंत्री उज्ज्वला योजना (PMUY) के तहत सभी लाभार्थियों को पहला एलपीजी रिफिल और चूल्हा दोनों मुफ्त मिलते हैं [1]। इसके लिए किसी भी डिस्ट्रीब्यूटर को कोई राशि नहीं चुकानी पड़ती है [1]।",
+    "sources": [
+      {
+        "ref": 1,
+        "schemeId": "pmuy",
+        "name": "प्रधानमंत्री उज्ज्वला योजना (पीएमयूवाई)",
+        "url": "https://www.pmuy.gov.in/ujjwala2.html",
+        "verified": "2026-12-08"
+      }
+    ]
+  },
+  {
+    "id": "g039",
+    "lang": "hi",
+    "status": "no_match",
+    "question": "IRCTC पर तत्काल ट्रेन टिकट कैसे बुक करें?"
+  },
+  {
+    "id": "g002",
+    "lang": "en",
+    "status": "answered",
+    "question": "What is the maximum free treatment limit per family under PM-JAY?",
+    "answer": "The maximum free treatment limit under Ayushman Bharat Pradhan Mantri Jan Arogya Yojana (AB PM-JAY) is Rs. 5 lakh per family per year [1]. Senior citizens aged 70 or above receive an additional ₹5 lakh coverage on a family basis [1].",
+    "sources": [
+      {
+        "ref": 1,
+        "schemeId": "pm-jay",
+        "name": "Ayushman Bharat Pradhan Mantri Jan Arogya Yojana (AB PM-JAY)",
+        "url": "https://pmjay.nha.gov.in/about-ayushman-bharat",
+        "verified": "2026-12-06"
+      }
+    ]
+  },
+  {
+    "id": "g015",
+    "lang": "en",
+    "status": "answered",
+    "question": "I’m 30 and I pay income tax. Can I open an APY account?",
+    "answer": "You cannot open a new Atal Pension Yojana account if you are an income-tax payer [1]. \n\nThe rules for the Atal Pension Yojana state:\n* Your age must be between 18 and 40 years [1].\n* You must have a savings bank account or post office savings bank account [1].\n* Any citizen who is or has been an income-tax payer under the Income-tax Act, 1961 is not eligible to open a new account from 1st October 2022 [1]. \n* You can open only one account, as multiple accounts are not permitted [1].",
+    "sources": [
+      {
+        "ref": 1,
+        "schemeId": "apy",
+        "name": "Atal Pension Yojana (APY)",
+        "url": "https://financialservices.gov.in/atal-pension-yojana-apy",
+        "verified": "2026-12-07"
+      }
+    ]
+  },
+  {
+    "id": "g046",
+    "lang": "en",
+    "status": "answered",
+    "question": "What are the minimum and maximum amounts I can deposit in a Sukanya Samriddhi account in one year?",
+    "answer": "In the Sukanya Samriddhi Account Scheme, the minimum deposit is ₹ 250/- and the maximum deposit is ₹ 1.5 Lakh in a financial year [1].",
+    "sources": [
+      {
+        "ref": 1,
+        "schemeId": "ssy",
+        "name": "Sukanya Samriddhi Account Scheme (Sukanya Samriddhi Yojana)",
+        "url": "https://www.nsiindia.gov.in/InternalPage.aspx?Id_Pk=171",
+        "verified": "2026-12-08"
+      }
+    ]
+  },
+  {
+    "id": "g060",
+    "lang": "en",
+    "status": "no_match",
+    "question": "How do I apply for a new PAN card?"
+  }
+]

@@ -1,0 +1,227 @@
+[
+  {
+    "title": "Farming",
+    "schemes": [
+      {
+        "id": "kcc",
+        "name": {
+          "en": "Kisan Credit Card (KCC) Scheme",
+          "hi": "किसान क्रेडिट कार्ड योजना"
+        },
+        "url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13522&Mode=0",
+        "verified": "2026-12-08",
+        "enrolmentNotice": false
+      },
+      {
+        "id": "pm-kisan",
+        "name": {
+          "en": "Pradhan Mantri Kisan Samman Nidhi (PM-KISAN)",
+          "hi": "प्रधानमंत्री किसान सम्मान निधि (पीएम-किसान)"
+        },
+        "url": "https://pmkisan.gov.in/",
+        "verified": "2026-12-05",
+        "enrolmentNotice": false
+      },
+      {
+        "id": "pm-kmy",
+        "name": {
+          "en": "Pradhan Mantri Kisan Maan-Dhan Yojana (PM-KMY)",
+          "hi": "प्रधानमंत्री किसान मान-धन योजना (पीएम-किसान मानधन योजना)"
+        },
+        "url": "https://pmkisan.gov.in/Documents/PM-KMY%20-%20Operational%20Guidelines.pdf",
+        "verified": "2026-12-05",
+        "enrolmentNotice": false
+      },
+      {
+        "id": "pmfby",
+        "name": {
+          "en": "Pradhan Mantri Fasal Bima Yojana (PMFBY)",
+          "hi": "प्रधानमंत्री फसल बीमा योजना (पीएमएफबीवाई)"
+        },
+        "url": "https://pmfby.gov.in/guidelines",
+        "verified": "2026-12-05",
+        "enrolmentNotice": false
+      }
+    ]
+  },
+  {
+    "title": "Pension",
+    "schemes": [
+      {
+        "id": "apy",
+        "name": {
+          "en": "Atal Pension Yojana (APY)",
+          "hi": "अटल पेंशन योजना (एपीवाई)"
+        },
+        "url": "https://financialservices.gov.in/atal-pension-yojana-apy",
+        "verified": "2026-12-07",
+        "enrolmentNotice": false
+      },
+      {
+        "id": "pm-sym",
+        "name": {
+          "en": "Pradhan Mantri Shram Yogi Maan-dhan Yojana (PM-SYM)",
+          "hi": "प्रधानमंत्री श्रम योगी मानधन योजना (पीएम-एसवाईएम)"
+        },
+        "url": "https://www.labour.gov.in/offerings/schemes-and-services/details/pm-sym-QTOzATMtQWa",
+        "verified": "2026-12-07",
+        "enrolmentNotice": false
+      }
+    ]
+  },
+  {
+    "title": "Health and motherhood",
+    "schemes": [
+      {
+        "id": "pm-jay",
+        "name": {
+          "en": "Ayushman Bharat Pradhan Mantri Jan Arogya Yojana (AB PM-JAY)",
+          "hi": "आयुष्मान भारत प्रधानमंत्री जन आरोग्य योजना (आयुष्मान भारत पीएम-जय)"
+        },
+        "url": "https://pmjay.nha.gov.in/about-ayushman-bharat",
+        "verified": "2026-12-06",
+        "enrolmentNotice": false
+      },
+      {
+        "id": "pmmvy",
+        "name": {
+          "en": "Pradhan Mantri Matru Vandana Yojana (PMMVY)",
+          "hi": "प्रधानमंत्री मातृ वंदना योजना (पीएमएमवीवाई)"
+        },
+        "url": "https://pmmvy.wcd.gov.in/Content/assets/PDF/MissionShaktiGuidelines.pdf",
+        "verified": "2026-12-08",
+        "enrolmentNotice": false
+      }
+    ]
+  },
+  {
+    "title": "Life and accident insurance",
+    "schemes": [
+      {
+        "id": "pmjjby",
+        "name": {
+          "en": "Pradhan Mantri Jeevan Jyoti Bima Yojana (PMJJBY)",
+          "hi": "प्रधानमंत्री जीवन ज्योति बीमा योजना (पीएमजेजेबीवाई)"
+        },
+        "url": "https://jansuraksha.gov.in/Files/PMJJBY/ENGLISH/Rules.pdf",
+        "verified": "2026-12-06",
+        "enrolmentNotice": false
+      },
+      {
+        "id": "pmsby",
+        "name": {
+          "en": "Pradhan Mantri Suraksha Bima Yojana (PMSBY)",
+          "hi": "प्रधानमंत्री सुरक्षा बीमा योजना (पीएमएसबीवाई)"
+        },
+        "url": "https://jansuraksha.gov.in/Files/PMSBY/ENGLISH/Rules.pdf",
+        "verified": "2026-12-06",
+        "enrolmentNotice": false
+      }
+    ]
+  },
+  {
+    "title": "Home and cooking gas",
+    "schemes": [
+      {
+        "id": "pmay-g",
+        "name": {
+          "en": "Pradhan Mantri Awaas Yojana - Gramin (PMAY-G)",
+          "hi": "प्रधान मंत्री आवास योजना-ग्रामीण"
+        },
+        "url": "https://www.dord.gov.in/offerings/schemes-and-services/details/pradhan-mantri-awaas-yojana-gramin-pmay-g-gM3cTNtQWa",
+        "verified": "2026-12-07",
+        "enrolmentNotice": false
+      },
+      {
+        "id": "pmay-u",
+        "name": {
+          "en": "Pradhan Mantri Awas Yojana - Urban 2.0 (PMAY-U 2.0)",
+          "hi": "प्रधानमंत्री आवास योजना - शहरी 2.0 (पीएमएवाई-यू 2.0)"
+        },
+        "url": "https://pmaymis.gov.in/PMAYMIS2_2024/img/Operational-Guidelines-of-PMAY-U-2.pdf",
+        "verified": "2026-12-07",
+        "enrolmentNotice": false
+      },
+      {
+        "id": "pmuy",
+        "name": {
+          "en": "Pradhan Mantri Ujjwala Yojana (PMUY)",
+          "hi": "प्रधानमंत्री उज्ज्वला योजना (पीएमयूवाई)"
+        },
+        "url": "https://www.pmuy.gov.in/ujjwala2.html",
+        "verified": "2026-12-08",
+        "enrolmentNotice": false
+      }
+    ]
+  },
+  {
+    "title": "Work and business",
+    "schemes": [
+      {
+        "id": "pm-svanidhi",
+        "name": {
+          "en": "PM Street Vendor's AtmaNirbhar Nidhi (PM SVANidhi)",
+          "hi": "प्रधानमंत्री स्ट्रीट वेंडर्स आत्मनिर्भर निधि (पीएम स्वनिधि)"
+        },
+        "url": "https://pmsvanidhi.mohua.gov.in/",
+        "verified": "2026-12-08",
+        "enrolmentNotice": false
+      },
+      {
+        "id": "pm-vishwakarma",
+        "name": {
+          "en": "PM Vishwakarma",
+          "hi": "पीएम विश्वकर्मा"
+        },
+        "url": "https://pmvishwakarma.gov.in/",
+        "verified": "2026-12-08",
+        "enrolmentNotice": true
+      },
+      {
+        "id": "pmmy",
+        "name": {
+          "en": "Pradhan Mantri MUDRA Yojana (PMMY)",
+          "hi": "प्रधानमंत्री मुद्रा योजना"
+        },
+        "url": "https://www.mudra.org.in/",
+        "verified": "2026-12-08",
+        "enrolmentNotice": false
+      },
+      {
+        "id": "vb-g-ram-g",
+        "name": {
+          "en": "Viksit Bharat—Guarantee for Rozgar and Ajeevika Mission (Gramin): VB—G RAM G",
+          "hi": "विकसित भारत—जी राम जी"
+        },
+        "url": "https://cdnbbsr.s3waas.gov.in/s3b427426b8acd2c2e53827970f2c2f526/uploads/2025/12/2025123118733044.pdf",
+        "verified": "2026-12-08",
+        "enrolmentNotice": false
+      }
+    ]
+  },
+  {
+    "title": "Banking and savings",
+    "schemes": [
+      {
+        "id": "pmjdy",
+        "name": {
+          "en": "Pradhan Mantri Jan-Dhan Yojana (PMJDY)",
+          "hi": "प्रधानमंत्री जन धन योजना"
+        },
+        "url": "https://pmjdy.gov.in/scheme",
+        "verified": "2026-12-08",
+        "enrolmentNotice": false
+      },
+      {
+        "id": "ssy",
+        "name": {
+          "en": "Sukanya Samriddhi Account Scheme (Sukanya Samriddhi Yojana)",
+          "hi": "सुकन्या समृद्धि खाता योजना (सुकन्या समृद्धि योजना)"
+        },
+        "url": "https://www.nsiindia.gov.in/InternalPage.aspx?Id_Pk=171",
+        "verified": "2026-12-08",
+        "enrolmentNotice": false
+      }
+    ]
+  }
+]

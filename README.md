@@ -88,6 +88,21 @@ Run only **one** instance per token: stop the compose `backend` first (`docker c
 | `LOG_HMAC_SECRET` | *(required with a bot token)* | Key for `user_ref` in `query_log`. At least 32 characters; keep it stable, or old log rows can no longer be linked to a user (for `/delete`). |
 | `QUERY_LOG_RETENTION_DAYS` | `90` | Questions and answers older than this are deleted. The consent message shows this number. |
 
+## Website
+`website/` is a one-page site that shows what the bot does (React + Vite, needs Node.js 22). It has a 3D phone, a demo chat where visitors tap a question and get the bot's recorded answer, how the bot works, the list of schemes, and its limits and data use. It runs on your computer only and needs neither the bot nor the database.
+
+```powershell
+cd website
+npm install
+npm run dev
+```
+Expected: `Local: http://localhost:5173/`. Open that address. `npm test` should show `Tests 19 passed`, and `npm run build` checks that the site can be packaged.
+
+- **Website data:** the files in `website/src/data/` are made by a script, so don't edit them by hand. Demo answers are copied word for word from a reviewed eval run (only those scored 2/2/2); scheme names, links and dates come from `data/schemes/`. After you add or change a scheme, `npm test` fails until you run `python website/tools/export_data.py` from the repository root. The script needs `eval/out/answers-20261212-v3.2.csv`, which is not in git.
+- **Privacy text:** `website/src/sections/Trust.jsx` says the same as the bot's consent message in `Messages.java`. Change both together.
+- **Telegram button:** put the bot's username in `website/src/config.js`. While it is empty, the button does nothing.
+- **3D:** it loads after the text. Browsers without 3D support get a plain phone, and visitors who turn animations off get a still picture.
+
 ## Scheme data and validator
 Scheme files live in `data/schemes/`, one `<id>.json` per scheme. The authoring guide is [data/schemes/README.md](data/schemes/README.md).
 
